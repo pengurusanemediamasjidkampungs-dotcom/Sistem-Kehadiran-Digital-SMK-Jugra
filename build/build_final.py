@@ -1919,6 +1919,108 @@ def main():
     html = rep(html, "      if (!state.gasUrl) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);",
                "      if (!gasUrlForAction('FETCH_TELEMETRY')) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);", "dual-url-pull-guard")
 
+    # ---------- 19. Pentadbir betulkan/padam rekod tersalah key-in (masa Masuk/Keluar + padam) ----------
+    html = rep(html,
+               '        <div class="fld">\n'
+               '          <label>Catatan Pengesahan Pentadbir *</label>\n'
+               '          <input type="text" id="ovr-remark" required placeholder="Sebab perubahan / pengesahan pentadbir" />\n'
+               '        </div>\n'
+               '        <div style="display:flex;justify-content:flex-end;gap:8px;">',
+               '        <div class="g2" style="gap:8px;">\n'
+               '          <div class="fld"><label>Masa Masuk (betulkan jika salah tekan)</label><input type="time" id="ovr-in" /></div>\n'
+               '          <div class="fld"><label>Masa Keluar</label><input type="time" id="ovr-out" /></div>\n'
+               '        </div>\n'
+               '        <p class="mut" style="font-size:11px;margin-bottom:10px;">Kosongkan masa untuk memadamkan nilai itu. Paparan laporan adalah 12-jam AM/PM.</p>\n'
+               '        <div class="fld">\n'
+               '          <label>Catatan Pengesahan Pentadbir *</label>\n'
+               '          <input type="text" id="ovr-remark" required placeholder="Sebab perubahan / pengesahan pentadbir" />\n'
+               '        </div>\n'
+               '        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">\n'
+               '          <button type="button" class="danger" onclick="deleteAdminRecord()">[PADAM REKOD INI]</button>\n'
+               '          <div style="display:flex;gap:8px;">',
+               "ovr-time-fields")
+    # Tutup div butang asal dengan struktur baharu (BATAL/SAHKAN kekal di div dalaman)
+    html = rep(html,
+               '          <button type="button" onclick="closeModal(\'modal-override\')">BATAL</button>\n'
+               '          <button type="submit" class="primary">SAHKAN PERUBAHAN</button>\n'
+               '        </div>\n'
+               '      </form>',
+               '            <button type="button" onclick="closeModal(\'modal-override\')">BATAL</button>\n'
+               '            <button type="submit" class="primary">SAHKAN PERUBAHAN</button>\n'
+               '          </div>\n'
+               '        </div>\n'
+               '      </form>',
+               "ovr-button-structure")
+    html = rep(html, "      document.getElementById('ovr-meta').textContent = `${u.position} • TARIKH: ${date}`;",
+               "      document.getElementById('ovr-meta').textContent = `${u.position} • TARIKH: ${date}`;\n"
+               "      const existingRec = state.attendance.find(a => a.staffId === u.id && a.date === date);\n"
+               "      document.getElementById('ovr-in').value = (existingRec && existingRec.checkIn) || '';\n"
+               "      document.getElementById('ovr-out').value = (existingRec && existingRec.checkOut) || '';\n"
+               "      if (existingRec) document.getElementById('ovr-status').value = existingRec.status;",
+               "ovr-populate-times")
+    html = rep(html,
+               "      const remark = document.getElementById('ovr-remark').value.trim();\n"
+               "      const u = state.users.find(x => x.id === staffId);",
+               "      const remark = document.getElementById('ovr-remark').value.trim();\n"
+               "      const checkInVal = document.getElementById('ovr-in').value;\n"
+               "      const checkOutVal = document.getElementById('ovr-out').value;\n"
+               "      if (checkInVal && checkOutVal && checkOutVal < checkInVal) return toast('Masa Keluar tidak boleh sebelum Masa Masuk.', true);\n"
+               "      const u = state.users.find(x => x.id === staffId);",
+               "ovr-read-times")
+    html = rep(html,
+               "      if (rec) {\n"
+               "        rec.status = status;\n"
+               "        rec.remark = `[Admin] ${remark}`;\n"
+               "      } else {",
+               "      if (rec) {\n"
+               "        rec.status = status;\n"
+               "        rec.checkIn = checkInVal;\n"
+               "        rec.checkOut = checkOutVal;\n"
+               "        rec.remark = `[Admin] ${remark}`;\n"
+               "      } else {",
+               "ovr-existing-times")
+    html = rep(html,
+               "          checkIn: status === 'Hadir' ? (u ? sessionPolicy(u).in : state.cms.officialTimeIn) : '',\n"
+               "          checkOut: '',",
+               "          checkIn: checkInVal || (status === 'Hadir' ? (u ? sessionPolicy(u).in : state.cms.officialTimeIn) : ''),\n"
+               "          checkOut: checkOutVal,",
+               "ovr-new-times")
+    html = rep(html, "      document.getElementById('ovr-remark').value = '';",
+               "      document.getElementById('ovr-remark').value = '';\n"
+               "      document.getElementById('ovr-in').value = '';\n"
+               "      document.getElementById('ovr-out').value = '';",
+               "ovr-clear-times")
+    html = rep(html,
+               "      await syncToGas('ADMIN_SET_ATTENDANCE', { staffId, email: u?.email || '', date, status, remark, checkIn: status === 'Hadir' ? (u ? sessionPolicy(u).in : '') : '' });",
+               "      const finalRec = state.attendance.find(a => a.staffId === staffId && a.date === date) || {};\n"
+               "      await syncToGas('ADMIN_SET_ATTENDANCE', { staffId, email: u?.email || '', date, status, remark, checkIn: finalRec.checkIn || '', checkOut: finalRec.checkOut || '' });",
+               "ovr-sync-times")
+    delete_js = r'''
+    async function deleteAdminRecord() {
+      const staffId = document.getElementById('ovr-id').value;
+      const date = document.getElementById('adm-filter-date').value || getTodayISO();
+      const remark = document.getElementById('ovr-remark').value.trim();
+      if (!remark) return toast('Sila isi Catatan Pengesahan Pentadbir terlebih dahulu sebagai sebab padam.', true);
+      const u = state.users.find(x => x.id === staffId);
+      const rec = state.attendance.find(a => a.staffId === staffId && a.date === date);
+      if (!rec) return toast('Tiada rekod untuk dipadamkan pada tarikh ini.', true);
+      if (!confirm('Padam rekod ' + staffId + ' pada ' + date + '?\nTindakan ini tidak boleh diundur dan akan direkodkan dalam telemetri.')) return;
+      state.attendance = state.attendance.filter(a => !(a.staffId === staffId && a.date === date));
+      saveLocalStore();
+      document.getElementById('ovr-remark').value = '';
+      document.getElementById('ovr-in').value = '';
+      document.getElementById('ovr-out').value = '';
+      closeModal('modal-override');
+      await syncToGas('ADMIN_DELETE_ATTENDANCE', { staffId, email: u?.email || '', date, remark });
+      logTelemetry('ADMIN_ACTION', 'DELETE_ATTENDANCE', 'SUCCESS', 'Padam rekod [' + staffId + '] ' + date + ' — ' + remark);
+      toast('Rekod [' + staffId + '] pada ' + date + ' telah dipadamkan.');
+      renderAdminMonitor();
+      if (state.activeStaffId === staffId) renderStaffView();
+    }
+
+'''
+    html = rep(html, "    async function submitAdminOverride(e) {", delete_js + "    async function submitAdminOverride(e) {", "ovr-delete-fn")
+
     # ---------- 15. Logo rasmi SMK Jugra dalam PWA ----------
     html = rep(html, '<link rel="manifest" href="manifest.webmanifest" />',
                '<link rel="manifest" href="manifest.webmanifest" />\n'

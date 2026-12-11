@@ -227,7 +227,12 @@ Google Sheets, CSV atau README.
    - **Selepas waktu masuk:** penapis Status = **Belum Direkod/Belum Hadir**. Hubungi
      setiap nama tersebut (telefon/WhatsApp kelas) — jangan biarkan senarai “belum” menjadi
      hukuman automatik; sebahagian mungkin terlupa daftar keluar/masuk sahaja.
-   - **Klasifikasikan setiap kes melalui butang UBAH** dengan catatan sebab:
+   - **Klasifikasikan setiap kes melalui butang UBAH** dengan catatan sebab.
+     Dalam modal UBAH yang sama pentadbir boleh **betulkan Masa Masuk/Keluar**
+     (cth. staf tersalah tekan di luar waktu sekolah/mengajar; masa Keluar tidak
+     boleh sebelum Masa Masuk) atau **padam rekod yang tersalah itu** dengan
+     butang `[PADAM REKOD INI]` — catatan sebab wajib dan kedua-dua tindakan
+     direkodkan dalam telemetri (`ADMIN_SET_ATTENDANCE` / `ADMIN_DELETE_ATTENDANCE`):
      - Ada urusan rasmi di luar → `Urusan Rasmi` / `Kursus / Bengkel` (catat lokasi/tempat)
      - Bersebab diluluskan → `Cuti Sakit (MC)`, `CRK`, atau `Cuti Bersebab` (catat rujukan/kecemasan)
      - Tidak bersebab → `Tidak Hadir (Tidak Bersebab)` **hanya selepas usaha menghubungi

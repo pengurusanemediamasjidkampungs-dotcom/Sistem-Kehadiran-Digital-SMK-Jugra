@@ -1315,13 +1315,21 @@
             <option value="Tidak Hadir (Tidak Bersebab)">Tidak Hadir (Tidak Bersebab)</option>
           </select>
         </div>
+        <div class="g2" style="gap:8px;">
+          <div class="fld"><label>Masa Masuk (betulkan jika salah tekan)</label><input type="time" id="ovr-in" /></div>
+          <div class="fld"><label>Masa Keluar</label><input type="time" id="ovr-out" /></div>
+        </div>
+        <p class="mut" style="font-size:11px;margin-bottom:10px;">Kosongkan masa untuk memadamkan nilai itu. Paparan laporan adalah 12-jam AM/PM.</p>
         <div class="fld">
           <label>Catatan Pengesahan Pentadbir *</label>
           <input type="text" id="ovr-remark" required placeholder="Sebab perubahan / pengesahan pentadbir" />
         </div>
-        <div style="display:flex;justify-content:flex-end;gap:8px;">
-          <button type="button" onclick="closeModal('modal-override')">BATAL</button>
-          <button type="submit" class="primary">SAHKAN PERUBAHAN</button>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="danger" onclick="deleteAdminRecord()">[PADAM REKOD INI]</button>
+          <div style="display:flex;gap:8px;">
+            <button type="button" onclick="closeModal('modal-override')">BATAL</button>
+            <button type="submit" class="primary">SAHKAN PERUBAHAN</button>
+          </div>
         </div>
       </form>
     </div>
@@ -1575,6 +1583,11 @@ function doPost(e) {
       case 'ADMIN_SET_ATTENDANCE':
         enforceRole(registeredUser, ['admin', 'developer']);
         resultData = handleAdminSetAttendance(ss, registeredUser, payload);
+        break;
+
+      case 'ADMIN_DELETE_ATTENDANCE':
+        enforceRole(registeredUser, ['admin', 'developer']);
+        resultData = handleAdminDeleteAttendance(ss, registeredUser, payload);
         break;
 
       case 'ADMIN_SAVE_CMS_CONFIG':
@@ -1874,14 +1887,42 @@ function handleAdminSetAttendance(ss, actor, payload) {
     if (String(rows[i][1]).toLowerCase() === targetEmail && rowDate === date) {
       sheet.getRange(i + 1, 6, 1, 3).setValues([[payload.status, payload.remark || '', new Date().toISOString()]]);
       if (payload.checkIn) sheet.getRange(i + 1, 4).setValue(payload.checkIn);
+      if (payload.checkOut !== undefined) sheet.getRange(i + 1, 5).setValue(payload.checkOut);
       writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'SET_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' -> ' + payload.status);
       return { updated: true };
     }
   }
 
-  sheet.appendRow(['ATT-' + Date.now(), targetEmail, date, payload.checkIn || '', '', payload.status, payload.remark || '', new Date().toISOString()]);
+  sheet.appendRow(['ATT-' + Date.now(), targetEmail, date, payload.checkIn || '', payload.checkOut || '', payload.status, payload.remark || '', new Date().toISOString()]);
   writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'SET_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' -> ' + payload.status + ' (baharu)');
   return { created: true };
+}
+
+/**
+ * Operasi Admin: Padam rekod kehadiran yang tersalah direkodkan
+ * (cth. tertekan di luar waktu sekolah). Payload: {staffId|email, date, remark}
+ */
+function handleAdminDeleteAttendance(ss, actor, payload) {
+  const tz = Session.getScriptTimeZone();
+  const date = payload.date || Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+
+  const userRows = ss.getSheetByName(SHEETS.USERS).getDataRange().getValues();
+  const uIdx = findUserRowIndex(userRows, payload.staffId, payload.email);
+  if (uIdx < 0) throw new Error('Warga sasaran tidak ditemui dalam direktori Users.');
+  const targetEmail = String(userRows[uIdx][1]).toLowerCase().trim();
+  if (!targetEmail) throw new Error('Warga ' + userRows[uIdx][0] + ' belum mempunyai Gmail berdaftar.');
+
+  const sheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const rowDate = rows[i][2] instanceof Date ? Utilities.formatDate(rows[i][2], tz, 'yyyy-MM-dd') : String(rows[i][2]);
+    if (String(rows[i][1]).toLowerCase() === targetEmail && rowDate === date) {
+      sheet.deleteRow(i + 1);
+      writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'DELETE_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' dipadam — ' + (payload.remark || 'tiada sebab'));
+      return { deleted: true };
+    }
+  }
+  throw new Error('Rekod kehadiran sasaran tidak ditemui untuk dipadamkan.');
 }
 
 /**
@@ -2597,7 +2638,34 @@ function handleFetchTelemetry(ss) {
       document.getElementById('ovr-id').value = u.id;
       document.getElementById('ovr-name').textContent = `[${u.id}] ${u.name}`;
       document.getElementById('ovr-meta').textContent = `${u.position} • TARIKH: ${date}`;
+      const existingRec = state.attendance.find(a => a.staffId === u.id && a.date === date);
+      document.getElementById('ovr-in').value = (existingRec && existingRec.checkIn) || '';
+      document.getElementById('ovr-out').value = (existingRec && existingRec.checkOut) || '';
+      if (existingRec) document.getElementById('ovr-status').value = existingRec.status;
       openModal('modal-override');
+    }
+
+
+    async function deleteAdminRecord() {
+      const staffId = document.getElementById('ovr-id').value;
+      const date = document.getElementById('adm-filter-date').value || getTodayISO();
+      const remark = document.getElementById('ovr-remark').value.trim();
+      if (!remark) return toast('Sila isi Catatan Pengesahan Pentadbir terlebih dahulu sebagai sebab padam.', true);
+      const u = state.users.find(x => x.id === staffId);
+      const rec = state.attendance.find(a => a.staffId === staffId && a.date === date);
+      if (!rec) return toast('Tiada rekod untuk dipadamkan pada tarikh ini.', true);
+      if (!confirm('Padam rekod ' + staffId + ' pada ' + date + '?\nTindakan ini tidak boleh diundur dan akan direkodkan dalam telemetri.')) return;
+      state.attendance = state.attendance.filter(a => !(a.staffId === staffId && a.date === date));
+      saveLocalStore();
+      document.getElementById('ovr-remark').value = '';
+      document.getElementById('ovr-in').value = '';
+      document.getElementById('ovr-out').value = '';
+      closeModal('modal-override');
+      await syncToGas('ADMIN_DELETE_ATTENDANCE', { staffId, email: u?.email || '', date, remark });
+      logTelemetry('ADMIN_ACTION', 'DELETE_ATTENDANCE', 'SUCCESS', 'Padam rekod [' + staffId + '] ' + date + ' — ' + remark);
+      toast('Rekod [' + staffId + '] pada ' + date + ' telah dipadamkan.');
+      renderAdminMonitor();
+      if (state.activeStaffId === staffId) renderStaffView();
     }
 
     async function submitAdminOverride(e) {
@@ -2606,11 +2674,16 @@ function handleFetchTelemetry(ss) {
       const date = document.getElementById('adm-filter-date').value || getTodayISO();
       const status = document.getElementById('ovr-status').value;
       const remark = document.getElementById('ovr-remark').value.trim();
+      const checkInVal = document.getElementById('ovr-in').value;
+      const checkOutVal = document.getElementById('ovr-out').value;
+      if (checkInVal && checkOutVal && checkOutVal < checkInVal) return toast('Masa Keluar tidak boleh sebelum Masa Masuk.', true);
       const u = state.users.find(x => x.id === staffId);
 
       let rec = state.attendance.find(a => a.staffId === staffId && a.date === date);
       if (rec) {
         rec.status = status;
+        rec.checkIn = checkInVal;
+        rec.checkOut = checkOutVal;
         rec.remark = `[Admin] ${remark}`;
       } else {
         state.attendance.push({
@@ -2618,16 +2691,19 @@ function handleFetchTelemetry(ss) {
           staffId,
           email: u?.email || '',
           date,
-          checkIn: status === 'Hadir' ? (u ? sessionPolicy(u).in : state.cms.officialTimeIn) : '',
-          checkOut: '',
+          checkIn: checkInVal || (status === 'Hadir' ? (u ? sessionPolicy(u).in : state.cms.officialTimeIn) : ''),
+          checkOut: checkOutVal,
           status,
           remark: `[Admin] ${remark}`
         });
       }
       saveLocalStore();
       document.getElementById('ovr-remark').value = '';
+      document.getElementById('ovr-in').value = '';
+      document.getElementById('ovr-out').value = '';
       closeModal('modal-override');
-      await syncToGas('ADMIN_SET_ATTENDANCE', { staffId, email: u?.email || '', date, status, remark, checkIn: status === 'Hadir' ? (u ? sessionPolicy(u).in : '') : '' });
+      const finalRec = state.attendance.find(a => a.staffId === staffId && a.date === date) || {};
+      await syncToGas('ADMIN_SET_ATTENDANCE', { staffId, email: u?.email || '', date, status, remark, checkIn: finalRec.checkIn || '', checkOut: finalRec.checkOut || '' });
       logTelemetry('ADMIN_ACTION', 'OVERRIDE_ATTENDANCE', 'SUCCESS', `Kemaskini status [${staffId}] pada ${date} -> ${status}`);
       toast(`Status kehadiran [${staffId}] dikemaskini.`);
       renderAdminMonitor();

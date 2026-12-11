@@ -242,6 +242,11 @@ function doPost(e) {
         resultData = handleAdminSetAttendance(ss, registeredUser, payload);
         break;
 
+      case 'ADMIN_DELETE_ATTENDANCE':
+        enforceRole(registeredUser, ['admin', 'developer']);
+        resultData = handleAdminDeleteAttendance(ss, registeredUser, payload);
+        break;
+
       case 'ADMIN_SAVE_CMS_CONFIG':
         enforceRole(registeredUser, ['admin']);
         resultData = handleAdminSaveCMS(ss, registeredUser, payload);
@@ -539,14 +544,42 @@ function handleAdminSetAttendance(ss, actor, payload) {
     if (String(rows[i][1]).toLowerCase() === targetEmail && rowDate === date) {
       sheet.getRange(i + 1, 6, 1, 3).setValues([[payload.status, payload.remark || '', new Date().toISOString()]]);
       if (payload.checkIn) sheet.getRange(i + 1, 4).setValue(payload.checkIn);
+      if (payload.checkOut !== undefined) sheet.getRange(i + 1, 5).setValue(payload.checkOut);
       writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'SET_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' -> ' + payload.status);
       return { updated: true };
     }
   }
 
-  sheet.appendRow(['ATT-' + Date.now(), targetEmail, date, payload.checkIn || '', '', payload.status, payload.remark || '', new Date().toISOString()]);
+  sheet.appendRow(['ATT-' + Date.now(), targetEmail, date, payload.checkIn || '', payload.checkOut || '', payload.status, payload.remark || '', new Date().toISOString()]);
   writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'SET_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' -> ' + payload.status + ' (baharu)');
   return { created: true };
+}
+
+/**
+ * Operasi Admin: Padam rekod kehadiran yang tersalah direkodkan
+ * (cth. tertekan di luar waktu sekolah). Payload: {staffId|email, date, remark}
+ */
+function handleAdminDeleteAttendance(ss, actor, payload) {
+  const tz = Session.getScriptTimeZone();
+  const date = payload.date || Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+
+  const userRows = ss.getSheetByName(SHEETS.USERS).getDataRange().getValues();
+  const uIdx = findUserRowIndex(userRows, payload.staffId, payload.email);
+  if (uIdx < 0) throw new Error('Warga sasaran tidak ditemui dalam direktori Users.');
+  const targetEmail = String(userRows[uIdx][1]).toLowerCase().trim();
+  if (!targetEmail) throw new Error('Warga ' + userRows[uIdx][0] + ' belum mempunyai Gmail berdaftar.');
+
+  const sheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const rowDate = rows[i][2] instanceof Date ? Utilities.formatDate(rows[i][2], tz, 'yyyy-MM-dd') : String(rows[i][2]);
+    if (String(rows[i][1]).toLowerCase() === targetEmail && rowDate === date) {
+      sheet.deleteRow(i + 1);
+      writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'DELETE_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' dipadam — ' + (payload.remark || 'tiada sebab'));
+      return { deleted: true };
+    }
+  }
+  throw new Error('Rekod kehadiran sasaran tidak ditemui untuk dipadamkan.');
 }
 
 /**

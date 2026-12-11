@@ -466,7 +466,7 @@ def manual_pentadbir():
     b += [("h2", "☀", "SOP pemantauan harian (inti manual ini)", ""),
           ("timeline", [("Sebelum sesi bermula", "Semak General Dashboard di Dev (hijau/oren/merah/hitam) dan buletin CMS yang perlu berjalan hari ini."),
                        ("Selepas waktu masuk PG (07:30 AM) &amp; PTG (ikut CMS)", "Tapis <b>Belum Direkod</b>. Hubungi setiap nama — jangan melabel sebelum menyiasat (ramai terlupa punch)."),
-                       ("Klasifikasikan melalui UBAH", "Tulis catatan sebab untuk setiap perubahan. Gunakan jadual status di bawah dengan konsisten."),
+                       ("Klasifikasikan melalui UBAH", "Tulis catatan sebab untuk setiap perubahan. Gunakan jadual status di bawah dengan konsisten. Dalam modal UBAH pentadbir juga boleh <b>betulkan Masa Masuk/Keluar</b> (cth. staf tersalah tekan di luar waktu sekolah) atau <b>padam rekod</b> yang salah itu dengan butang Padam Rekod Ini — catatan sebab wajib dan tindakan direkodkan dalam telemetri."),
                        ("Akhir sesi", "Semak semula: Hadir belum punch-out dan masih Belum Direkod. Selesaikan atau tandakan tertangguh dengan sebab."),
                        ("Tutup hari / mingguan", "Sahkan KPI Belum Hadir/Tidak Hadir = 0 selepas susulan (atau berbaki dengan sebab bertulis). Eksport CSV untuk arkib; jana <b>Laporan Penuh (tab 05)</b> ikut Minggu/Bulan atau individu dalam Excel (.xlsx) / PDF; semak Trend 7 Hari untuk pola berulang.")]),
           ("end",)]
@@ -477,7 +477,8 @@ def manual_pentadbir():
             ["Mesyuarat PPD ditemui kemudian", "Urusan Rasmi", "<code>[Admin] Mesyuarat PPD Kuala Langat; surat arahan dirujuk.</code>"],
             ["Kecemasan keluarga yang dibenarkan", "Cuti Bersebab", "<code>[Admin] Kecemasan; dibenarkan Pengetua.</code>"],
             ["Tak dapat dihubungi, tiada makluman selepas proses sekolah", "Tidak Hadir (Tidak Bersebab)", "<code>[Admin] Dihubungi 08:05 &amp; 08:20 AM tiada jawapan; tindakan susulan PK Pentadbiran.</code>"],
-            ["Terlupa Daftar Keluar semalam", "Hadir (kekalkan) / betulkan masa keluar", "<code>[Admin] Terlupa punch-out; disahkan bertugas hingga tamat program.</code>"]]),
+            ["Terlupa Daftar Keluar semalam", "Hadir (kekalkan) / betulkan masa keluar", "<code>[Admin] Terlupa punch-out; disahkan bertugas hingga tamat program.</code>"],
+            ["Tersalah tekan di luar waktu sekolah", "Betulkan Masa Masuk/Keluar, atau padam rekod", "<code>[Admin] Salah tekan 09:00 PM di rumah — dibetulkan kepada masa sebenar / dipadamkan.</code>"]]),
           ("warn", "<b>Peringatan:</b> <code>Tidak Hadir (Tidak Bersebab)</code> mempunyai implikasi tatatertib — hanya selepas cubaan menghubungi yang munasabah dan mengikut proses sekolah yang sewajarnya. Catatan yang samar (“tiada maklumat”) tidak mencukupi untuk audit."),
           ("end",)]
     b += [("h2", "▤", "Direktori Gmail — tadbir pemetaan ID dengan selamat", ""),
@@ -576,7 +577,8 @@ def manual_developer():
             ["<code>FETCH_WORKSPACE_DATA</code>", "Semua berdaftar", "Guru: attendance sendiri sahaja + CMS. Admin/Dev: semua users + attendance + CMS."],
             ["<code>TEACHER_CHECK_IN / OUT / SUBMIT_LEAVE</code>", "<code>teacher</code> (ikut token, bukan email payload)", "Check-in status ikut sesi pengguna dalam Users; cegah rekod berganda hari yang sama; leave ialah upsert mengikut email+tarikh."],
             ["<code>ADMIN_SAVE_USER / BULK_SAVE_USERS / DELETE_USER</code>", "<code>admin, developer</code>", "Upsert menurut ID dahulu kemudian email; bulk untuk import pukal; delete ikut ID/email."],
-            ["<code>ADMIN_SET_ATTENDANCE</code>", "<code>admin, developer</code>", "Override pentadbir mengikut staffId/email + tarikh (upsert). Sasaran tanpa Gmail berdaftar ditolak."],
+            ["<code>ADMIN_SET_ATTENDANCE</code>", "<code>admin, developer</code>", "Override pentadbir mengikut staffId/email + tarikh (upsert status, catatan, <b>masa Masuk dan Keluar boleh dibetulkan/dikosongkan</b>). Sasaran tanpa Gmail berdaftar ditolak."],
+            ["<code>ADMIN_DELETE_ATTENDANCE</code>", "<code>admin, developer</code>", "Padam satu rekod tersalah key-in ikut email+tarikh dengan sebab wajib; direkodkan sebagai telemetri <code>DELETE_ATTENDANCE</code>."],
             ["<code>ADMIN_SAVE_CMS_CONFIG / PUBLISH_ANNOUNCEMENT</code>", "<code>admin</code>", "Kemaskini identiti/masa/qrToken; terbit buletin + tarikh BM."],
             ["<code>RECORD_TELEMETRY</code>", "Semua berdaftar", "Rekod peristiwa klien ke TelemetryLogs."],
             ["<code>FETCH_TELEMETRY</code>", "<code>developer</code> sahaja", "250 log terkini terbalik."],
