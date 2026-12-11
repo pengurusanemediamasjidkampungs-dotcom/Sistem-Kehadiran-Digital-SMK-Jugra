@@ -135,8 +135,15 @@ python3 build/export-chat-md.py
 ## Deployment production (ringkas — penuh dalam README)
 
 1. Import `Users_SEED_130.csv` ke tab `Users` Google Sheet baharu.
+   **Pemilikan akaun:** Spreadsheet dan projek Apps Script mesti dimiliki **akaun rasmi
+   sekolah** yang ditetapkan Pengetua (keutamaan akaun sistem Google Workspace sekolah
+   dengan 2FA/pemulihan dikawal sekolah) — bukan akaun peribadi Dev atau Gmail peribadi
+   Pengetua. Dev hanya Editor/pembantu deployment.
 2. Tampal `Code.gs` dalam Apps Script → jalankan `initializeDatabase` → deploy Web App
-   (*Execute as: Me*, *Who has access: Anyone*).
+   (*Execute as: Me*, *Who has access: Anyone*). Pilihan dua URL: deployment kedua
+   daripada projek sama sebagai URL Pentadbir/AKP (berkongsi spreadsheet sama);
+   URL Staff/Guru pada semua peranti, URL Pentadbir hanya pada peranti pentadbir/Dev.
+   URL bukan kawalan keselamatan — RBAC backend kekal berkuat kuasa.
 3. Cipta OAuth Client ID (Web) dan tambah origin HTTPS hos; (pilihan) Script Property `CLIENT_ID`.
 4. Hoskan folder ini pada HTTPS, isi `[⚙ KONFIG GAS/OAUTH]` dalam portal,
    isi Gmail 130 warga dalam Direktori, sahkan masa PTG, dan uji empat peranan melalui PWA telefon sebenar.

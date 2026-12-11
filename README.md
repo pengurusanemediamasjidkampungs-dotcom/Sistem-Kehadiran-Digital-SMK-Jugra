@@ -294,7 +294,19 @@ kawasan sekolah. Fasa seterusnya memerlukan keputusan sekolah terlebih dahulu:
 
 ## Deploy ke Google Sheets + Apps Script (Mod Dalam Talian)
 
-1. **Cipta Google Sheet baharu.** Import `Users_SEED_130.csv`:
+> **Siapa pemilik akaun Google Sheets / projek `Code.gs`?** Spreadsheet dan projek
+> Apps Script mesti dimiliki **akaun rasmi sekolah** yang ditetapkan oleh Pengetua
+> (keutamaan: akaun sistem Google Workspace sekolah yang ditadbir sekolah, dengan 2FA
+> dan pemulihan dikawal sekolah) — **bukan akaun peribadi Dev dan bukan Gmail peribadi
+> Pengetua**. Pengetua ialah pemilik akaun/penyelia kelulusan; Dev diberi akses
+> **Editor** pada Sheet dan projek script untuk deployment/penyelenggaraan, kemudian
+> akses itu boleh disemak/ditarik selepas serahan mengikut keputusan sekolah.
+> Script berjalan sebagai pemilik (“Execute as: Me”), jadi kuota dan kebenaran
+> bergantung pada akaun pemilik ini. Jika sekolah belum ada Workspace, gunakan satu
+> akaun Gmail rasmi sekolah yang dipegang pejabat (2FA + recovery dikawal sekolah,
+> rekod dalam inventori akaun sekolah) — jangan gunakan akaun peribadi individu.
+
+1. **Cipta Google Sheet baharu menggunakan akaun rasmi sekolah di atas.** Import `Users_SEED_130.csv`:
    *Fail → Import → Upload → “Replace spreadsheet”* **atau** cipta tab `Users`, tampal
    header CSV di baris 1, kemudian import data bermula baris 2. Isi lajur `email`
    apabila Gmail warga diketahui (atau isi kemudian dalam portal Admin → Direktori).
@@ -305,13 +317,20 @@ kawasan sekolah. Fasa seterusnya memerlukan keputusan sekolah terlebih dahulu:
    tidak akan ditimpa. Tetapkan akaun Dev anda kepada peranan `developer` dalam tab Users.
 4. **Deploy → New deployment → Web app**: *Execute as:* **Me**, *Who has access:* **Anyone**
    (pengesahan pengguna dibuat sendiri oleh `verifyGoogleToken` dalam kod).
-   Salin URL `/exec` — ini URL GAS untuk portal.
+   Salin URL `/exec` — ini **URL Staff/Guru** untuk portal.
+   Pilihan dua URL: dalam projek yang sama, *Deploy → Manage deployments → Add deployment*
+   (Web app, tetapan sama) untuk mencipta **URL Pentadbir/AKP** kedua. Kedua-dua
+   deployment berkongsi spreadsheet yang sama. URL Pentadbir hanya dikonfigurasi pada
+   peranti pentadbir/Dev; URL ialah lapisan kemudahan sahaja — kawalan sebenar ialah RBAC backend.
 5. **Google Cloud Console** (untuk log masuk Gmail): cipta *OAuth 2.0 Client ID* jenis
    **Web application**, tambah **Authorized JavaScript origins** host anda
    (contohnya `http://127.0.0.1:8000` untuk ujian tempatan, dan origin HTTPS hos sekolah).
    Pilihan: dalam Apps Script *Settings → Script Properties* tambah `CLIENT_ID` =
    Client ID tersebut untuk semakan `aud` token.
-6. Buka portal → `[⚙ KONFIG GAS/OAUTH]` → isi Client ID + URL GAS → **Simpan & Aktifkan** → refresh.
+6. Buka portal → `[⚙ KONFIG GAS/OAUTH]` → isi Client ID + **URL Staff/Guru** (semua peranti) →
+   **Simpan & Aktifkan** → refresh. Pada peranti pentadbir/Dev sahaja, isi juga
+   **URL Pentadbir/AKP** jika deployment kedua dibuat (kosong = guna URL Staff/Guru yang sama).
+   Staf biasa tidak perlu dan tidak sepatutnya diberi URL Pentadbir.
    Log masuk Gmail berdaftar: guru → portal Staff, admin → Admin, developer → Dev.
    Gmail luar yang tidak berdaftar disekat dan direkod DENIED dalam TelemetryLogs.
 7. Tab **CMS**: sahkan waktu PTG, jana token QR, cetak poster, tampal di pintu sekolah.

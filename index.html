@@ -1268,8 +1268,13 @@
           <input type="text" id="cfg-client-id" placeholder="1234567890-xxxxx.apps.googleusercontent.com" />
         </div>
         <div class="fld">
-          <label>2. Google Apps Script Web App URL (Deployment /exec)</label>
+          <label>2. GAS URL Staff/Guru (login, check-in/out, status khas, telemetri)</label>
           <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="fld">
+          <label>3. GAS URL Pentadbir/AKP (tindakan ADMIN_* &amp; telemetri Dev) — hanya peranti pentadbir/Dev</label>
+          <input type="url" id="cfg-gas-url-admin" placeholder="Kosongkan untuk guna URL Staff/Guru yang sama" />
+          <span class="mut" style="font-size:11px;">Staf biasa hanya perlu URL Staff/Guru. Pentadbir boleh guna URL yang sama, atau URL deployment kedua daripada projek Code.gs yang sama.</span>
         </div>
         <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;">
           <button type="button" class="danger" onclick="clearInfraConfig()">PADAM KONFIG</button>
@@ -1967,6 +1972,7 @@ function handleFetchTelemetry(ss) {
       THEME: 'ehadir_jugra_theme',
       CLIENT_ID: 'ehadir_jugra_client_id',
       GAS_URL: 'ehadir_jugra_gas_url',
+      GAS_URL_ADMIN: 'ehadir_jugra_gas_url_admin',
       USERS: 'ehadir_jugra_users_v1',
       ATTENDANCE: 'ehadir_jugra_att_v1',
       CMS: 'ehadir_jugra_cms_v1',
@@ -1977,6 +1983,7 @@ function handleFetchTelemetry(ss) {
       theme: localStorage.getItem(KEYS.THEME) || 'dark',
       clientId: localStorage.getItem(KEYS.CLIENT_ID) || '',
       gasUrl: localStorage.getItem(KEYS.GAS_URL) || '',
+      gasUrlAdmin: localStorage.getItem(KEYS.GAS_URL_ADMIN) || '',
       idToken: sessionStorage.getItem('ehadir_id_token') || '',
       workspace: 'auth',
       activeStaffId: 'G011',
@@ -2198,10 +2205,17 @@ function handleFetchTelemetry(ss) {
     }
 
     // --- GAS BACKEND BRIDGE ---
+
+    function gasUrlForAction(action) {
+      const isAdminAction = /^(ADMIN_)/.test(action) || action === 'FETCH_TELEMETRY';
+      return (isAdminAction && state.gasUrlAdmin) ? state.gasUrlAdmin : state.gasUrl;
+    }
+
     async function callGAS(action, payload = {}, tokenOverride = null) {
-      if (!state.gasUrl) throw new Error('URL Google Apps Script belum ditetapkan.');
+      const gasUrl = gasUrlForAction(action);
+      if (!gasUrl) throw new Error('URL Google Apps Script belum ditetapkan.');
       const token = tokenOverride || state.idToken;
-      const resp = await fetch(state.gasUrl, {
+      const resp = await fetch(gasUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({
@@ -2277,7 +2291,7 @@ function handleFetchTelemetry(ss) {
 
     // Hantar satu aksi ke GAS jika dikonfigurasi. Mod tempatan: pulang true (tiada ralat).
     async function syncToGas(action, payload) {
-      if (!state.gasUrl || !state.idToken) return true;
+      if (!gasUrlForAction(action) || !state.idToken) return true;
       try {
         await callGAS(action, payload || {});
         return true;
@@ -2936,7 +2950,7 @@ function exportCSV() {
     }
 
     async function pullRemoteTelemetry() {
-      if (!state.gasUrl) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);
+      if (!gasUrlForAction('FETCH_TELEMETRY')) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);
       try {
         const remoteLogs = await callGAS('FETCH_TELEMETRY');
         if (Array.isArray(remoteLogs)) {
@@ -3751,6 +3765,7 @@ function renderDiagnostics() {
       if (id === 'modal-config') {
         document.getElementById('cfg-client-id').value = state.clientId;
         document.getElementById('cfg-gas-url').value = state.gasUrl;
+        document.getElementById('cfg-gas-url-admin').value = state.gasUrlAdmin;
       }
       document.getElementById(id).classList.add('open');
     }
@@ -3761,8 +3776,10 @@ function renderDiagnostics() {
       e.preventDefault();
       state.clientId = document.getElementById('cfg-client-id').value.trim();
       state.gasUrl = document.getElementById('cfg-gas-url').value.trim();
+      state.gasUrlAdmin = document.getElementById('cfg-gas-url-admin').value.trim();
       localStorage.setItem(KEYS.CLIENT_ID, state.clientId);
       localStorage.setItem(KEYS.GAS_URL, state.gasUrl);
+      localStorage.setItem(KEYS.GAS_URL_ADMIN, state.gasUrlAdmin);
       updateInfraUI();
       initGoogleOAuth();
       closeModal('modal-config');
@@ -3771,8 +3788,10 @@ function renderDiagnostics() {
     function clearInfraConfig() {
       localStorage.removeItem(KEYS.CLIENT_ID);
       localStorage.removeItem(KEYS.GAS_URL);
+      localStorage.removeItem(KEYS.GAS_URL_ADMIN);
       state.clientId = '';
       state.gasUrl = '';
+      state.gasUrlAdmin = '';
       updateInfraUI();
       initGoogleOAuth();
       closeModal('modal-config');
@@ -3781,7 +3800,7 @@ function renderDiagnostics() {
     function updateInfraUI() {
       const dot = document.getElementById('gas-dot');
       const txt = document.getElementById('gas-status-text');
-      if (state.clientId && state.gasUrl) {
+      if (state.clientId && (state.gasUrl || state.gasUrlAdmin)) {
         dot.className = 'dot live';
         txt.textContent = 'BACKEND: GOOGLE SHEETS + OAUTH 2.0 AKTIF';
       } else {

@@ -1868,6 +1868,57 @@ def main():
                "      renderAllTakwim();\n      applyRoleWorkspaceGates();\n      setInterval(() => { if (state.workspace === 'dev') { renderSystemDashboard(); renderDevRoleDashboards(); } }, 5000);",
                "role-gate-init")
 
+    # ---------- 18. Dua URL GAS: Staff/Guru & Pentadbir/AKP (pentadbir boleh guna URL sama) ----------
+    html = rep(html,
+               '        <div class="fld">\n'
+               '          <label>2. Google Apps Script Web App URL (Deployment /exec)</label>\n'
+               '          <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />\n'
+               '        </div>',
+               '        <div class="fld">\n'
+               '          <label>2. GAS URL Staff/Guru (login, check-in/out, status khas, telemetri)</label>\n'
+               '          <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />\n'
+               '        </div>\n'
+               '        <div class="fld">\n'
+               '          <label>3. GAS URL Pentadbir/AKP (tindakan ADMIN_* &amp; telemetri Dev) — hanya peranti pentadbir/Dev</label>\n'
+               '          <input type="url" id="cfg-gas-url-admin" placeholder="Kosongkan untuk guna URL Staff/Guru yang sama" />\n'
+               '          <span class="mut" style="font-size:11px;">Staf biasa hanya perlu URL Staff/Guru. Pentadbir boleh guna URL yang sama, atau URL deployment kedua daripada projek Code.gs yang sama.</span>\n'
+               '        </div>',
+               "cfg-dual-gas-url")
+    html = rep(html, "      GAS_URL: 'ehadir_jugra_gas_url',",
+               "      GAS_URL: 'ehadir_jugra_gas_url',\n      GAS_URL_ADMIN: 'ehadir_jugra_gas_url_admin',", "key-gas-url-admin")
+    html = rep(html, "      gasUrl: localStorage.getItem(KEYS.GAS_URL) || '',",
+               "      gasUrl: localStorage.getItem(KEYS.GAS_URL) || '',\n      gasUrlAdmin: localStorage.getItem(KEYS.GAS_URL_ADMIN) || '',", "state-gas-url-admin")
+    html = rep(html, "        document.getElementById('cfg-gas-url').value = state.gasUrl;",
+               "        document.getElementById('cfg-gas-url').value = state.gasUrl;\n"
+               "        document.getElementById('cfg-gas-url-admin').value = state.gasUrlAdmin;", "cfg-open-admin-url")
+    html = rep(html, "      state.gasUrl = document.getElementById('cfg-gas-url').value.trim();",
+               "      state.gasUrl = document.getElementById('cfg-gas-url').value.trim();\n"
+               "      state.gasUrlAdmin = document.getElementById('cfg-gas-url-admin').value.trim();", "cfg-save-admin-url")
+    html = rep(html, "      localStorage.setItem(KEYS.GAS_URL, state.gasUrl);",
+               "      localStorage.setItem(KEYS.GAS_URL, state.gasUrl);\n"
+               "      localStorage.setItem(KEYS.GAS_URL_ADMIN, state.gasUrlAdmin);", "cfg-save-admin-local")
+    html = rep(html, "      localStorage.removeItem(KEYS.GAS_URL);\n      state.clientId = '';\n      state.gasUrl = '';",
+               "      localStorage.removeItem(KEYS.GAS_URL);\n      localStorage.removeItem(KEYS.GAS_URL_ADMIN);\n      state.clientId = '';\n      state.gasUrl = '';\n      state.gasUrlAdmin = '';", "cfg-clear-admin-url")
+    dual_helpers = r'''
+    function gasUrlForAction(action) {
+      const isAdminAction = /^(ADMIN_)/.test(action) || action === 'FETCH_TELEMETRY';
+      return (isAdminAction && state.gasUrlAdmin) ? state.gasUrlAdmin : state.gasUrl;
+    }
+
+'''
+    html = rep(html, "    async function callGAS(action, payload = {}, tokenOverride = null) {",
+               dual_helpers + "    async function callGAS(action, payload = {}, tokenOverride = null) {", "dual-url-helper")
+    html = rep(html, "      if (!state.gasUrl) throw new Error('URL Google Apps Script belum ditetapkan.');",
+               "      const gasUrl = gasUrlForAction(action);\n      if (!gasUrl) throw new Error('URL Google Apps Script belum ditetapkan.');", "dual-url-check")
+    html = rep(html, "      const resp = await fetch(state.gasUrl, {",
+               "      const resp = await fetch(gasUrl, {", "dual-url-fetch")
+    html = rep(html, "      if (!state.gasUrl || !state.idToken) return true;",
+               "      if (!gasUrlForAction(action) || !state.idToken) return true;", "dual-url-sync-gate")
+    html = rep(html, "      if (state.clientId && state.gasUrl) {",
+               "      if (state.clientId && (state.gasUrl || state.gasUrlAdmin)) {", "dual-url-infra-ui")
+    html = rep(html, "      if (!state.gasUrl) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);",
+               "      if (!gasUrlForAction('FETCH_TELEMETRY')) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);", "dual-url-pull-guard")
+
     # ---------- 15. Logo rasmi SMK Jugra dalam PWA ----------
     html = rep(html, '<link rel="manifest" href="manifest.webmanifest" />',
                '<link rel="manifest" href="manifest.webmanifest" />\n'
