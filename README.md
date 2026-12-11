@@ -65,6 +65,7 @@ Port lain: `python3 server.py --port 5173` · tanpa buka browser: `--no-browser`
 3. **CMS Portal Sekolah** — nama/kod sekolah, masa PG & PTG, terbit pengumuman ke portal guru,
    **poster QR boleh cetak** + jana token baharu
 4. **Lapor Insiden ke Dev** — tiket masuk ke strim telemetri Dev (dan GAS, jika dikonfigurasi)
+5. **Laporan Penuh (Excel/PDF)** — pilih tempoh ikut **Minggu (nombor minggu ISO, Isnin–Ahad)**, **Bulan (nama bulan, 1 hingga akhir bulan)** atau julat tarikh; skop **semua 130 warga atau seorang individu**. Muat turun **Excel `.xlsx`** sebenar (sheet Ringkasan, Rekod Harian, Matriks) atau **cetak/simpan PDF** A4 landscape yang kemas dengan logo sekolah. Kiraan “Belum Direkod” berasaskan hari bekerja Isnin–Jumaat. Dalam mod GAS laporan merangkumi data Sheets yang telah disegerakkan ke peranti; mod tempatan hanya data peranti itu
 
 ### 03 · Dev Full-Suite
 

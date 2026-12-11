@@ -185,6 +185,32 @@ def main():
     .sys-detail { font-size: 11px; color: var(--mut); line-height: 1.5; }
     .sys-card button { margin-top: 8px; width: 100%; }
     .sys-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f); font-size: 10px; color: var(--mut); margin-top: 10px; }
+    /* Laporan Penuh (Admin tab 05) */
+    .rep-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .rep-preview { max-height: 560px; overflow: auto; border: 1px solid var(--line); background: var(--bg); }
+    .report-sheet { padding: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-sheet h2 { text-transform: none; font-family: var(--sans); font-size: 19px; margin: 2px 0 4px; }
+    .report-sheet table { font-size: 11px; }
+    .report-sheet th, .report-sheet td { padding: 5px 6px; }
+    .rep-matrix td, .rep-matrix th { text-align: center; min-width: 24px; }
+    .rep-matrix td.lft, .rep-matrix th.lft { text-align: left; min-width: 170px; }
+    .rep-logo { height: 62px; width: auto; background: #fff; padding: 4px; border: 1px solid var(--line); }
+    .rep-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .rep-meta { font-family: var(--f); font-size: 11px; color: var(--mut); margin-bottom: 10px; line-height: 1.7; }
+    .rc-hadir { background: #dcfce7 !important; color: #14532d; }
+    .rc-lewat { background: #fef3c7 !important; color: #78350f; }
+    .rc-khas { background: #dbeafe !important; color: #1e3a8a; }
+    .rc-tiada { background: #fee2e2 !important; color: #7f1d1d; }
+    .rc-weekend { background: var(--sf2); color: var(--mut); }
+    #print-report-area { display: none; }
+    @media print {
+      body.printing-report .w, body.printing-report .modal-bg, body.printing-report #toast-box { display: none !important; }
+      body.printing-report { background: #ffffff !important; }
+      body.printing-report #print-report-area { display: block !important; visibility: visible !important; }
+      body.printing-report #print-report-area * { visibility: visible !important; }
+      @page lap { size: A4 landscape; margin: 9mm; }
+      #print-report-area .report-sheet { page: lap; padding: 0; }
+    }
 """
     html = rep(html, "    .hidden { display: none !important; }",
                "    .hidden { display: none !important; }" + extra_css, "extra-css")
@@ -1325,6 +1351,468 @@ def main():
 
 '''
     html = rep(html, "    function submitAdminIncident(e) {", staff_incident_js + "    function submitAdminIncident(e) {", "staff-incident-js")
+
+    # ---------- 16. Laporan Penuh Pentadbir/AKP: Excel (.xlsx) + Cetak/PDF, ikut Minggu/Bulan/Individu ----------
+    html = rep(html,
+               '        <button type="button" id="admtab-incident" onclick="switchAdminTab(\'incident\')">04. LAPOR INSIDEN KE DEV</button>',
+               '        <button type="button" id="admtab-incident" onclick="switchAdminTab(\'incident\')">04. LAPOR INSIDEN KE DEV</button>\n'
+               '        <button type="button" id="admtab-report" onclick="switchAdminTab(\'report\')">05. LAPORAN PENUH (EXCEL/PDF)</button>',
+               "adm-tab-report")
+    html = rep(html,
+               '<button type="button" class="primary" onclick="exportCSV()">[&darr; EKSPORT CSV]</button>',
+               '<button type="button" onclick="switchAdminTab(\'report\')">LAPORAN PENUH →</button>\n'
+               '            <button type="button" class="primary" onclick="exportCSV()">[&darr; EKSPORT CSV]</button>',
+               "adm-monitor-report-shortcut")
+    report_panel_html = '''
+      <!-- MODUL ADMIN 05: LAPORAN PENUH (EXCEL / PDF) -->
+      <section id="admpanel-report" class="hidden">
+        <div class="box">
+          <div class="box-head">
+            <strong class="mono">LAPORAN PENUH — MUAT TURUN EXCEL (.xlsx) / CETAK PDF</strong>
+            <span class="bdg ok">MINGGU · BULAN · INDIVIDU</span>
+          </div>
+          <p class="mut" style="font-size:12px;margin-bottom:12px;">Pilih tempoh <b>mengikut Minggu (dengan nombor minggu ISO)</b>, <b>bulan (nama bulan, 1 hingga akhir bulan)</b> atau julat tarikh; kemudian pilih skop <b>semua warga</b> atau <b>seorang individu</b>. Excel mengandungi 3 sheet: Ringkasan, Rekod Harian dan Matriks. PDF dihasilkan melalui dialog cetak — pilih “Save as PDF” (susunan A4 landscape).</p>
+          <div class="rep-controls">
+            <div class="fld" style="margin:0;">
+              <label>Mod Tempoh</label>
+              <select id="rep-mode" onchange="onReportParams()">
+                <option value="minggu">Ikut Minggu (nombor minggu)</option>
+                <option value="bulan" selected>Ikut Bulan (nama bulan)</option>
+                <option value="range">Julat Tarikh Sendiri</option>
+              </select>
+            </div>
+            <div class="fld hidden" style="margin:0;" id="rep-week-wrap">
+              <label>Minggu (ISO)</label>
+              <input type="week" id="rep-week" onchange="onReportParams()" />
+            </div>
+            <div class="fld" style="margin:0;" id="rep-month-wrap">
+              <label>Bulan &amp; Tahun</label>
+              <input type="month" id="rep-month" onchange="onReportParams()" />
+            </div>
+            <div class="fld hidden" style="margin:0;" id="rep-range-wrap">
+              <label>Dari Tarikh</label>
+              <input type="date" id="rep-from" onchange="onReportParams()" />
+            </div>
+            <div class="fld hidden" style="margin:0;" id="rep-to-wrap">
+              <label>Hingga Tarikh</label>
+              <input type="date" id="rep-to" onchange="onReportParams()" />
+            </div>
+            <div class="fld" style="margin:0;">
+              <label>Skop Laporan</label>
+              <select id="rep-scope" onchange="onReportParams()">
+                <option value="penuh" selected>Semua Warga (130)</option>
+                <option value="individu">Seorang Individu Sahaja</option>
+              </select>
+            </div>
+            <div class="fld hidden" style="margin:0;" id="rep-individual-wrap">
+              <label>Cari ID / Nama Guru / AKP</label>
+              <input type="text" id="rep-staff-search" placeholder="Taip nama atau ID…" oninput="populateReportStaffOptions(this.value)" />
+            </div>
+            <div class="fld hidden" style="margin:0;" id="rep-staff-wrap">
+              <label>Pilih Individu</label>
+              <select id="rep-staff" onchange="onReportParams()"></select>
+            </div>
+          </div>
+          <div class="mono" id="rep-period-label" style="font-size:12px;margin-bottom:12px;"></div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px;">
+            <button type="button" class="primary" onclick="downloadReportExcel()">[↓ MUAT TURUN EXCEL (.xlsx)]</button>
+            <button type="button" onclick="printReport()">[⎙ CETAK / SIMPAN PDF]</button>
+          </div>
+          <p class="mut" style="font-size:11px;margin-bottom:10px;" id="rep-source-note">Hari bekerja untuk kiraan “Belum Direkod” ialah Isnin–Jumaat dalam tempoh. Dalam mod GAS, laporan merangkumi data Sheets yang telah disegerakkan ke peranti ini; dalam mod tempatan, laporan meliputi data tempatan peranti sahaja.</p>
+          <div class="rep-preview" id="report-preview"></div>
+        </div>
+      </section>
+'''
+    html = rep(html,
+               '            <button type="submit" class="primary" style="width:100%;">HANTAR KE KONSOL DEVELOPER</button>\n'
+               '          </form>\n'
+               '        </div>\n'
+               '      </section>\n'
+               '    </main>',
+               '            <button type="submit" class="primary" style="width:100%;">HANTAR KE KONSOL DEVELOPER</button>\n'
+               '          </form>\n'
+               '        </div>\n'
+               '      </section>\n' + report_panel_html + '    </main>',
+               "adm-report-panel")
+    html = rep(html, "  <!-- TOAST CONTAINER -->",
+               '  <div id="print-report-area"></div>\n\n  <!-- TOAST CONTAINER -->', "print-report-area")
+    html = rep(html, "      ['monitor', 'directory', 'cms', 'incident'].forEach(t => {",
+               "      ['monitor', 'directory', 'cms', 'incident', 'report'].forEach(t => {", "adm-tab-report-array")
+    html = rep(html, "      if (tab === 'cms') { hydrateCMSForm(); renderQRPoster(); }",
+               "      if (tab === 'cms') { hydrateCMSForm(); renderQRPoster(); }\n      if (tab === 'report') initReportPanel();",
+               "adm-report-init-call")
+
+    report_js = r'''
+    // ---------- LAPORAN PENUH (Pentadbir/AKP) ----------
+    function isoWeekInfo(d) {
+      const date = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+      const dayNum = date.getUTCDay() || 7;
+      date.setUTCDate(date.getUTCDate() + 4 - dayNum);
+      const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
+      const week = Math.ceil((((date - yearStart) / 86400000) + 1) / 7);
+      return { year: date.getUTCFullYear(), week };
+    }
+    function mondayOfISOWeek(year, week) {
+      const jan4 = new Date(year, 0, 4);
+      const mondayOfWeek1 = new Date(jan4.getFullYear(), jan4.getMonth(), jan4.getDate() - ((jan4.getDay() + 6) % 7));
+      return new Date(mondayOfWeek1.getFullYear(), mondayOfWeek1.getMonth(), mondayOfWeek1.getDate() + (week - 1) * 7);
+    }
+    function reportRange() {
+      const mode = document.getElementById('rep-mode').value;
+      const today = new Date();
+      if (mode === 'minggu') {
+        let y = today.getFullYear(), w = isoWeekInfo(today).week;
+        const v = document.getElementById('rep-week').value || '';
+        const m = v.match(/^(\d{4})-W(\d{2})$/);
+        if (m) { y = parseInt(m[1], 10); w = parseInt(m[2], 10); }
+        const from = mondayOfISOWeek(y, w);
+        const to = new Date(from.getFullYear(), from.getMonth(), from.getDate() + 6);
+        return { mode, from: isoOfDate(from), to: isoOfDate(to), label: 'Minggu ' + w + ' (' + y + ') — ' + formatDateLong(from) + ' hingga ' + formatDateLong(to) };
+      }
+      if (mode === 'range') {
+        let from = document.getElementById('rep-from').value || isoOfDate(today);
+        let to = document.getElementById('rep-to').value || from;
+        if (from > to) { const t = from; from = to; to = t; }
+        return { mode, from, to, label: formatDateLong(from) + ' hingga ' + formatDateLong(to) };
+      }
+      // bulan (lalai)
+      const v = document.getElementById('rep-month').value || '';
+      const m = v.match(/^(\d{4})-(\d{2})$/);
+      const y = m ? parseInt(m[1], 10) : today.getFullYear();
+      const mo = m ? parseInt(m[2], 10) - 1 : today.getMonth();
+      const fromD = new Date(y, mo, 1);
+      const toD = new Date(y, mo + 1, 0);
+      return { mode: 'bulan', from: isoOfDate(fromD), to: isoOfDate(toD), label: MONTHS_MS[mo] + ' ' + y + ' — ' + formatDateLong(fromD) + ' hingga ' + formatDateLong(toD) };
+    }
+    function reportStaffList() {
+      const scope = document.getElementById('rep-scope').value;
+      if (scope === 'individu') {
+        const id = document.getElementById('rep-staff').value;
+        const u = state.users.find(x => x.id === id);
+        return u ? [u] : state.users.slice(0, 1);
+      }
+      return state.users;
+    }
+    function computeReportData() {
+      const range = reportRange();
+      const scope = document.getElementById('rep-scope').value;
+      const allDates = [];
+      for (let d = new Date(range.from + 'T00:00:00'); ; d.setDate(d.getDate() + 1)) {
+        const ds = isoOfDate(d);
+        allDates.push(ds);
+        if (ds >= range.to) break;
+      }
+      const workingDates = allDates.filter(ds => {
+        const day = new Date(ds + 'T00:00:00').getDay();
+        return day >= 1 && day <= 5;
+      });
+      const keys = ['Hadir', 'Lewat', 'Urusan Rasmi', 'Kursus / Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab', 'Tidak Hadir (Tidak Bersebab)'];
+      const rows = reportStaffList().map(u => {
+        const recs = state.attendance.filter(a => a.staffId === u.id && a.date >= range.from && a.date <= range.to)
+          .sort((a, b) => a.date.localeCompare(b.date));
+        const byDate = {};
+        recs.forEach(r => { if (!byDate[r.date]) byDate[r.date] = r; });
+        const counts = {};
+        keys.forEach(k => { counts[k] = recs.filter(r => r.status === k).length; });
+        const workedDays = new Set(recs.map(r => r.date).filter(ds => workingDates.includes(ds))).size;
+        counts['Belum Direkod'] = Math.max(0, workingDates.length - workedDays);
+        return { u, counts, byDate, recs };
+      });
+      const daily = [];
+      rows.forEach(r => r.recs.forEach(rec => daily.push({ date: rec.date, u: r.u, rec })));
+      daily.sort((a, b) => a.date.localeCompare(b.date) || a.u.id.localeCompare(b.u.id));
+      return { ...range, scope, allDates, workingDates, rows, daily };
+    }
+    function reportStatusCode(status) {
+      const map = { 'Hadir': 'H', 'Lewat': 'Lw', 'Urusan Rasmi': 'UR', 'Kursus / Bengkel': 'KB', 'CRK': 'CRK', 'Cuti Sakit (MC)': 'MC', 'Cuti Bersebab': 'CB', 'Tidak Hadir (Tidak Bersebab)': 'TB' };
+      return map[status] || '•';
+    }
+    function reportStatusClass(status, ds) {
+      if (status === 'Hadir') return 'rc-hadir';
+      if (status === 'Lewat') return 'rc-lewat';
+      if (status === 'Tidak Hadir (Tidak Bersebab)') return 'rc-tiada';
+      if (['Urusan Rasmi', 'Kursus / Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab'].includes(status)) return 'rc-khas';
+      const day = new Date(ds + 'T00:00:00').getDay();
+      return (day === 0 || day === 6) ? 'rc-weekend' : '';
+    }
+    function renderReportSheetHTML(data) {
+      const scopeLabel = data.scope === 'individu' && data.rows[0] ? ('Individu: ' + data.rows[0].u.id + ' — ' + data.rows[0].u.name) : 'Semua warga (' + data.rows.length + ' orang)';
+      const headers = ['ID', 'Nama', 'Jawatan', 'Kat/Sesi', 'Hadir', 'Lewat', 'Urusan', 'Kursus', 'CRK', 'MC', 'Cuti Bersebab', 'Tidak Bersebab', 'Belum', 'Hari Direkod'];
+      const headRow = headers.map(h => `<th>${esc(h)}</th>`).join('');
+      const bodyRows = data.rows.map(r => {
+        const c = r.counts;
+        return '<tr><td class="mono"><strong>' + esc(r.u.id) + '</strong></td><td>' + esc(r.u.name) + '</td><td>' + esc(r.u.position) +
+          '</td><td class="mono">' + esc(r.u.category) + ' • ' + esc(r.u.session) + (r.u.ppki ? ' • PPKI' : '') +
+          '</td><td>' + c['Hadir'] + '</td><td>' + c['Lewat'] + '</td><td>' + c['Urusan Rasmi'] + '</td><td>' + c['Kursus / Bengkel'] +
+          '</td><td>' + c['CRK'] + '</td><td>' + c['Cuti Sakit (MC)'] + '</td><td>' + c['Cuti Bersebab'] + '</td><td>' + c['Tidak Hadir (Tidak Bersebab)'] +
+          '</td><td><strong>' + c['Belum Direkod'] + '</strong></td><td>' + Object.keys(r.byDate).length + '</td></tr>';
+      }).join('');
+      const dateHeads = data.allDates.map(ds => {
+        const d = new Date(ds + 'T00:00:00');
+        const wk = (d.getDay() === 0 || d.getDay() === 6) ? ' class="rc-weekend"' : '';
+        return '<th' + wk + '>' + d.getDate() + '<br><span style="font-weight:400;font-size:9px">' + DAYS_MS_MON[(d.getDay() + 6) % 7].slice(0, 2).toUpperCase() + '</span></th>';
+      }).join('');
+      const matrixRows = data.rows.map(r =>
+        '<tr><td class="mono lft"><strong>' + esc(r.u.id) + '</strong></td><td class="lft">' + esc(r.u.name) + '</td>' +
+        data.allDates.map(ds => {
+          const rec = r.byDate[ds];
+          const cls = reportStatusClass(rec ? rec.status : '', ds);
+          return '<td class="' + cls + '">' + (rec ? reportStatusCode(rec.status) : '–') + '</td>';
+        }).join('') + '</tr>').join('');
+      let detail = '';
+      if (data.scope === 'individu' && data.rows[0]) {
+        const recs = data.rows[0].recs;
+        detail = '<h3>Rekod Harian — ' + esc(data.rows[0].u.name) + '</h3><table><tr><th>Tarikh</th><th>Hari</th><th>Masuk</th><th>Keluar</th><th>Status</th><th>Catatan</th></tr>' +
+          (recs.length ? recs.map(rec =>
+            '<tr><td class="mono">' + esc(rec.date) + '</td><td>' + esc(formatDateLong(rec.date).split(',')[0]) + '</td><td class="mono">' +
+            esc(formatTime12(rec.checkIn)) + '</td><td class="mono">' + esc(formatTime12(rec.checkOut)) + '</td><td>' +
+            renderStatusBadge(rec.status) + '</td><td>' + esc(rec.remark || '-') + '</td></tr>').join('')
+            : '<tr><td colspan="6" class="mut" style="text-align:center;padding:14px;">Tiada rekod dalam tempoh ini.</td></tr>') + '</table>';
+      }
+      return '<div class="report-sheet">' +
+        '<div class="rep-head"><img class="rep-logo" src="LOGO_SMK_JUGRA.JPG" alt="Logo SMK Jugra"><div>' +
+        '<h2>LAPORAN KEHADIRAN PENUH</h2><div class="mono" style="font-size:12px;">' + esc(state.cms.schoolName) + ' (' + esc(state.cms.schoolCode) + ')</div></div></div>' +
+        '<div class="rep-meta">Tempoh: <strong>' + esc(data.label) + '</strong><br>Skop: ' + esc(scopeLabel) +
+        '<br>Dijana: ' + esc(formatDateLong(new Date())) + ', ' + esc(formatClock12(new Date())) +
+        '<br>Sumber: ' + (state.gasUrl && state.idToken ? 'Google Sheets (GAS) + tempatan' : 'Tempatan (mod ujian)') +
+        ' · Hari bekerja (Isnin–Jumaat): ' + data.workingDates.length + ' hari</div>' +
+        '<h3>Ringkasan Individu</h3><div style="overflow-x:auto;"><table>' + headRow + bodyRows + '</table></div>' +
+        '<p class="small">Kod: H=Hadir · Lw=Lewat · UR=Urusan Rasmi · KB=Kursus/Bengkel · CRK · MC=Cuti Sakit · CB=Cuti Bersebab · TB=Tidak Hadir (Tidak Bersebab)</p>' +
+        '<h3>Matriks Harian</h3><div style="overflow-x:auto;"><table class="rep-matrix"><tr><th class="lft">ID</th><th class="lft">Nama</th>' + dateHeads + '</tr>' + matrixRows + '</table></div>' +
+        detail + '</div>';
+    }
+    function renderReportPreview() {
+      const data = computeReportData();
+      document.getElementById('rep-period-label').textContent = 'TEMPOH: ' + data.label + '  •  ' + data.allDates.length + ' hari kalendar, ' + data.workingDates.length + ' hari bekerja (Isnin–Jumaat)';
+      const htmlSheet = renderReportSheetHTML(data);
+      document.getElementById('report-preview').innerHTML = htmlSheet;
+      document.getElementById('print-report-area').innerHTML = htmlSheet;
+      return data;
+    }
+    function onReportParams() {
+      const mode = document.getElementById('rep-mode').value;
+      const scope = document.getElementById('rep-scope').value;
+      document.getElementById('rep-week-wrap').classList.toggle('hidden', mode !== 'minggu');
+      document.getElementById('rep-month-wrap').classList.toggle('hidden', mode !== 'bulan');
+      document.getElementById('rep-range-wrap').classList.toggle('hidden', mode !== 'range');
+      document.getElementById('rep-to-wrap').classList.toggle('hidden', mode !== 'range');
+      const isIndiv = scope === 'individu';
+      document.getElementById('rep-individual-wrap').classList.toggle('hidden', !isIndiv);
+      document.getElementById('rep-staff-wrap').classList.toggle('hidden', !isIndiv);
+      renderReportPreview();
+    }
+    function populateReportStaffOptions(q) {
+      const sel = document.getElementById('rep-staff');
+      const query = (q || '').toLowerCase();
+      const filtered = state.users.filter(u =>
+        u.name.toLowerCase().includes(query) || u.id.toLowerCase().includes(query) || u.position.toLowerCase().includes(query));
+      const current = sel.value;
+      sel.innerHTML = filtered.map(u =>
+        `<option value="${u.id}">${u.id} — ${esc(u.name)} (${esc(u.category)} • ${esc(u.session)})</option>`).join('');
+      if (filtered.some(u => u.id === current)) sel.value = current;
+    }
+    function initReportPanel() {
+      const today = new Date();
+      const weekEl = document.getElementById('rep-week');
+      if (weekEl && !weekEl.value) {
+        const info = isoWeekInfo(today);
+        weekEl.value = info.year + '-W' + String(info.week).padStart(2, '0');
+      }
+      const monthEl = document.getElementById('rep-month');
+      if (monthEl && !monthEl.value) monthEl.value = today.getFullYear() + '-' + String(today.getMonth() + 1).padStart(2, '0');
+      const fromEl = document.getElementById('rep-from');
+      if (fromEl && !fromEl.value) fromEl.value = isoOfDate(new Date(today.getFullYear(), today.getMonth(), 1));
+      const toEl = document.getElementById('rep-to');
+      if (toEl && !toEl.value) toEl.value = isoOfDate(new Date(today.getFullYear(), today.getMonth() + 1, 0));
+      populateReportStaffOptions(document.getElementById('rep-staff-search').value || '');
+      onReportParams();
+    }
+    function printReport() {
+      renderReportPreview();
+      document.body.classList.add('printing-report');
+      const cleanup = () => document.body.classList.remove('printing-report');
+      window.onafterprint = cleanup;
+      try { window.print(); } catch (e) { /* persekitaran ujian */ }
+      setTimeout(cleanup, 1200);
+      logTelemetry('ADMIN_ACTION', 'PRINT_REPORT_PDF', 'SUCCESS', document.getElementById('rep-period-label').textContent);
+    }
+
+    // ----- Pembina .xlsx minimum (ZIP stored + inlineStr, tanpa pustaka luar) -----
+    function crc32(bytes) {
+      let table = crc32._t;
+      if (!table) {
+        table = crc32._t = [];
+        for (let n = 0; n < 256; n++) {
+          let c = n;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          table[n] = c >>> 0;
+        }
+      }
+      let crc = 0xFFFFFFFF;
+      for (let i = 0; i < bytes.length; i++) crc = table[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+      return (crc ^ 0xFFFFFFFF) >>> 0;
+    }
+    function zipStored(files) {
+      const enc = { encode: (typeof TextEncoder !== 'undefined')
+        ? (s => new TextEncoder().encode(s))
+        : (s => { const bin = unescape(encodeURIComponent(s)); const a = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i); return a; }) };
+      const chunks = [], centrals = [];
+      let offset = 0;
+      const now = new Date();
+      const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((Math.floor(now.getSeconds() / 2)) & 31);
+      const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+      files.forEach(f => {
+        const data = enc.encode(f.data);
+        const nameBytes = enc.encode(f.name);
+        const crc = crc32(data);
+        const lh = new DataView(new ArrayBuffer(30));
+        lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true);
+        lh.setUint16(8, 0, true); lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true);
+        lh.setUint32(14, crc, true); lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true);
+        lh.setUint16(26, nameBytes.length, true); lh.setUint16(28, 0, true);
+        chunks.push(new Uint8Array(lh.buffer), nameBytes, data);
+        const ch = new DataView(new ArrayBuffer(46));
+        ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true);
+        ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true); ch.setUint16(12, dosTime, true);
+        ch.setUint16(14, dosDate, true); ch.setUint32(16, crc, true); ch.setUint32(20, data.length, true);
+        ch.setUint32(24, data.length, true); ch.setUint16(28, nameBytes.length, true);
+        ch.setUint32(42, offset, true);
+        centrals.push(new Uint8Array(ch.buffer), nameBytes);
+        offset += 30 + nameBytes.length + data.length;
+      });
+      const centralSize = centrals.reduce((s, c) => s + c.length, 0);
+      const end = new DataView(new ArrayBuffer(22));
+      end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+      end.setUint32(12, centralSize, true); end.setUint32(16, offset, true);
+      return new Blob([...chunks, ...centrals, new Uint8Array(end.buffer)],
+        { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' });
+    }
+    function xmlEsc(s) {
+      return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+    function xlsxCellRef(col, row) {
+      let s = '', n = col + 1;
+      while (n > 0) { const r = (n - 1) % 26; s = String.fromCharCode(65 + r) + s; n = Math.floor((n - 1) / 26); }
+      return s + row;
+    }
+    function sheetXml(rows, widths, freezeRows) {
+      const cols = (widths || []).map((w, i) => `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`).join('');
+      let body = '';
+      rows.forEach((row, ri) => {
+        const r = ri + 1;
+        let cells = '';
+        (row || []).forEach((cell, ci) => {
+          if (cell === null || cell === undefined || cell === '') return;
+          let v = cell, st = 0;
+          if (cell && typeof cell === 'object') { v = cell.v; st = cell.s || 0; }
+          const ref = xlsxCellRef(ci, r);
+          const styleAttr = st ? ` s="${st}"` : '';
+          if (typeof v === 'number') cells += `<c r="${ref}"${styleAttr}><v>${v}</v></c>`;
+          else cells += `<c r="${ref}" t="inlineStr"${styleAttr}><is><t xml:space="preserve">${xmlEsc(v)}</t></is></c>`;
+        });
+        body += `<row r="${r}">${cells}</row>`;
+      });
+      const pane = freezeRows
+        ? `<sheetViews><sheetView workbookViewId="0"><pane ySplit="${freezeRows}" topLeftCell="A${freezeRows + 1}" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A${freezeRows + 1}" sqref="A${freezeRows + 1}"/></sheetView></sheetViews>`
+        : '<sheetViews><sheetView workbookViewId="0"/></sheetViews>';
+      return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><dimension ref="A1:${xlsxCellRef(Math.max(0, (widths || []).length - 1), rows.length)}"/>${pane}<sheetFormatPr defaultRowHeight="15"/><cols>${cols}</cols><sheetData>${body}</sheetData></worksheet>`;
+    }
+    function buildReportWorkbook(data) {
+      const c = (v, s) => ({ v, s: s || 0 });
+      const scopeLabel = data.scope === 'individu' && data.rows[0] ? ('Individu: ' + data.rows[0].u.id + ' — ' + data.rows[0].u.name) : 'Semua warga (' + data.rows.length + ' orang)';
+      // Sheet 1: Ringkasan
+      const sumRows = [
+        [c(state.cms.schoolName + ' (' + state.cms.schoolCode + ')', 1)],
+        [c('LAPORAN KEHADIRAN PENUH — e-Hadir SMK Jugra', 2)],
+        ['Tempoh: ' + data.label],
+        ['Skop: ' + scopeLabel],
+        ['Dijana: ' + formatDateLong(new Date()) + ', ' + formatClock12(new Date())],
+        []
+      ];
+      const sumHead = ['ID', 'Nama', 'Jawatan', 'Kategori', 'Sesi', 'PPKI', 'Hadir', 'Lewat', 'Urusan Rasmi', 'Kursus/Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab', 'Tidak Hadir (Tidak Bersebab)', 'Belum Direkod', 'Hari Direkod'];
+      sumRows.push(sumHead.map(h => c(h, 5)));
+      data.rows.forEach(r => {
+        const ct = r.counts;
+        sumRows.push([r.u.id, r.u.name, r.u.position, r.u.category, r.u.session, r.u.ppki ? 'PPKI' : '',
+          ct['Hadir'], ct['Lewat'], ct['Urusan Rasmi'], ct['Kursus / Bengkel'], ct['CRK'], ct['Cuti Sakit (MC)'],
+          ct['Cuti Bersebab'], ct['Tidak Hadir (Tidak Bersebab)'], ct['Belum Direkod'], Object.keys(r.byDate).length]);
+      });
+      // Sheet 2: Rekod Harian
+      const dayRows = [
+        [c(state.cms.schoolName + ' (' + state.cms.schoolCode + ')', 1)],
+        [c('REKOD HARIAN — ' + data.label, 3)],
+        []
+      ];
+      dayRows.push(['Tarikh', 'Hari', 'ID', 'Nama', 'Jawatan', 'Masuk', 'Keluar', 'Status', 'Catatan'].map(h => c(h, 5)));
+      data.daily.forEach(d => {
+        dayRows.push([d.date, formatDateLong(d.date).split(',')[0], d.u.id, d.u.name, d.u.position,
+          formatTime12(d.rec.checkIn), formatTime12(d.rec.checkOut), d.rec.status, d.rec.remark || '']);
+      });
+      if (!data.daily.length) dayRows.push(['Tiada rekod dalam tempoh ini']);
+      // Sheet 3: Matriks
+      const mxRows = [
+        [c('MATRIKS KEHADIRAN HARIAN', 2)],
+        ['Tempoh: ' + data.label + '  •  Kod: H=Hadir, Lw=Lewat, UR=Urusan Rasmi, KB=Kursus/Bengkel, CRK, MC, CB=Cuti Bersebab, TB=Tidak Bersebab'],
+        []
+      ];
+      mxRows.push([c('ID', 5), c('Nama', 5), ...data.allDates.map(ds => c(ds, 5))]);
+      mxRows.push(['', '', ...data.allDates.map(ds => DAYS_MS_MON[(new Date(ds + 'T00:00:00').getDay() + 6) % 7].slice(0, 2).toUpperCase())]);
+      data.rows.forEach(r => {
+        mxRows.push([r.u.id, r.u.name, ...data.allDates.map(ds => {
+          const rec = r.byDate[ds];
+          return rec ? c(reportStatusCode(rec.status), 4) : c('–', 4);
+        })]);
+      });
+      const sheets = [
+        { name: 'Ringkasan', xml: sheetXml(sumRows, [10, 36, 34, 11, 9, 9, 8, 8, 12, 13, 8, 14, 12, 16, 12, 12], 6) },
+        { name: 'Rekod Harian', xml: sheetXml(dayRows, [12, 10, 9, 34, 30, 12, 12, 24, 42], 4) },
+        { name: 'Matriks', xml: sheetXml(mxRows, [10, 34, ...data.allDates.map(() => 7)], 4) }
+      ];
+      const contentTypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+        sheets.map((s, i) => `<Override PartName="/xl/worksheets/sheet${i + 1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('') +
+        '<Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>';
+      const rels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>';
+      const wbRels = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
+        sheets.map((s, i) => `<Relationship Id="rId${i + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i + 1}.xml"/>`).join('') +
+        `<Relationship Id="rId${sheets.length + 1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+      const workbook = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>' +
+        sheets.map((s, i) => `<sheet name="${xmlEsc(s.name)}" sheetId="${i + 1}" r:id="rId${i + 1}"/>`).join('') + '</sheets></workbook>';
+      const styles = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">' +
+        '<fonts count="4"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="14"/><color rgb="FF0F2537"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FF0F2537"/><name val="Calibri"/></font></fonts>' +
+        '<fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF0F2537"/><bgColor indexed="64"/></patternFill></fill></fills>' +
+        '<borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>' +
+        '<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>' +
+        '<cellXfs count="6"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>' +
+        '<xf numFmtId="0" fontId="2" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+        '<xf numFmtId="0" fontId="3" fillId="0" borderId="0" xfId="0" applyFont="1"/>' +
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1"/>' +
+        '<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0" applyAlignment="1"><alignment horizontal="center"/></xf>' +
+        '<xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf></cellXfs>' +
+        '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
+      const files = [
+        { name: '[Content_Types].xml', data: contentTypes },
+        { name: '_rels/.rels', data: rels },
+        { name: 'xl/workbook.xml', data: workbook },
+        { name: 'xl/_rels/workbook.xml.rels', data: wbRels },
+        ...sheets.map((s, i) => ({ name: `xl/worksheets/sheet${i + 1}.xml`, data: s.xml })),
+        { name: 'xl/styles.xml', data: styles }
+      ];
+      return zipStored(files);
+    }
+    function downloadReportExcel() {
+      const data = computeReportData();
+      const blob = buildReportWorkbook(data);
+      const modeName = data.mode === 'minggu' ? 'Minggu' : (data.mode === 'bulan' ? 'Bulan' : 'Julat');
+      const who = data.scope === 'individu' && data.rows[0] ? '_' + data.rows[0].u.id : '_SemuaWarga';
+      const filename = 'Laporan_Kehadiran_SMK_Jugra_' + modeName + '_' + data.from + '_ke_' + data.to + who + '.xlsx';
+      triggerDownload(blob, filename, 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet');
+      logTelemetry('ADMIN_ACTION', 'EXPORT_REPORT_EXCEL', 'SUCCESS', filename);
+      toast('Excel dimuat turun: ' + filename);
+    }
+
+'''
+    html = rep(html, "    // --- INFRASTRUCTURE CONFIG MODAL ---",
+               report_js + "\n    // --- INFRASTRUCTURE CONFIG MODAL ---", "report-js")
 
     # ---------- 15. Logo rasmi SMK Jugra dalam PWA ----------
     html = rep(html, '<link rel="manifest" href="manifest.webmanifest" />',

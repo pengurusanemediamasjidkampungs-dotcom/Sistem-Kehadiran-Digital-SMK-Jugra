@@ -458,7 +458,8 @@ def manual_pentadbir():
            [["<b>01 Pemantauan Harian</b>", "Lihat KPI 130 warga, tapis, <b>UBAH</b> status dengan catatan audit, eksport CSV, Takwim pelaporan."],
             ["<b>02 Direktori Gmail (130)</b>", "Petakan ID→Gmail→peranan; import pukal; eksport templat Users untuk Sheets."],
             ["<b>03 CMS Portal Sekolah</b>", "Identiti sekolah, masa PG/PTG, buletin, poster QR &amp; token."],
-            ["<b>04 Lapor Insiden ke Dev</b>", "Hantar tiket teknikal/audit kepada Dev Console."]]),
+            ["<b>04 Lapor Insiden ke Dev</b>", "Hantar tiket teknikal/audit kepada Dev Console."],
+            ["<b>05 Laporan Penuh (Excel/PDF)</b>", "Ringkasan + matriks ikut <b>Minggu (nombor minggu ISO)</b>, <b>Bulan (nama bulan, 1–akhir bulan)</b> atau julat tarikh; skop semua 130 warga atau seorang individu. Muat turun <b>Excel .xlsx</b> (Ringkasan, Rekod Harian, Matriks) atau cetak/simpan PDF A4 landscape yang kemas."]]),
           ("end",)]
     b += common_install()
     b += common_login()
@@ -467,7 +468,7 @@ def manual_pentadbir():
                        ("Selepas waktu masuk PG (07:30 AM) &amp; PTG (ikut CMS)", "Tapis <b>Belum Direkod</b>. Hubungi setiap nama — jangan melabel sebelum menyiasat (ramai terlupa punch)."),
                        ("Klasifikasikan melalui UBAH", "Tulis catatan sebab untuk setiap perubahan. Gunakan jadual status di bawah dengan konsisten."),
                        ("Akhir sesi", "Semak semula: Hadir belum punch-out dan masih Belum Direkod. Selesaikan atau tandakan tertangguh dengan sebab."),
-                       ("Tutup hari / mingguan", "Sahkan KPI Belum Hadir/Tidak Hadir = 0 selepas susulan (atau berbaki dengan sebab bertulis). Eksport CSV untuk arkib; semak Trend 7 Hari untuk pola berulang.")]),
+                       ("Tutup hari / mingguan", "Sahkan KPI Belum Hadir/Tidak Hadir = 0 selepas susulan (atau berbaki dengan sebab bertulis). Eksport CSV untuk arkib; jana <b>Laporan Penuh (tab 05)</b> ikut Minggu/Bulan atau individu dalam Excel (.xlsx) / PDF; semak Trend 7 Hari untuk pola berulang.")]),
           ("end",)]
     b += common_statuses(detail=True)
     b += [("h2", "✎", "UBAH dengan betul — contoh catatan", ""),
@@ -561,6 +562,7 @@ def manual_developer():
             ["Sync GAS", "<code>syncToGas()</code> dipanggil oleh check-in/out, status khas, override, simpan user/bulk, config CMS, terbit buletin. Rekod tempatan ditanda <code>synced:true/false</code>; kegagalan direkod telemetri kategori <code>SYNC</code>. Setiap telemetri (selain SYNC) turut dihantar melalui <code>RECORD_TELEMETRY</code> secara guard-rekursi."],
             ["QR poster", "URL <code>?id=Gxxx&amp;t=&lt;token&gt;</code>; <code>initQrParams()</code> pra-pilih ID dan sahkan token terhadap CMS (mod tempatan). Pustaka QR lazy-load CDN; tanpa sambungan URL penuh kekal dipaparkan."],
             ["Status enum semasa", "<code>Hadir, Lewat, Urusan Rasmi, Kursus / Bengkel, CRK, Cuti Sakit (MC), Cuti Bersebab, Tidak Hadir (Tidak Bersebab), Belum Direkod</code> (status terakhir ialah terbitan paparan bagi tiada rekod)."],
+            ["Laporan Penuh (tab 05)", "<code>computeReportData()</code> mengira ikut minggu ISO / bulan / julat × skop penuh/individu; <code>buildReportWorkbook()</code> menjana <b>.xlsx</b> sebenar tanpa pustaka luar (ZIP stored + inlineStr, 3 sheet: Ringkasan, Rekod Harian, Matriks) dan <code>printReport()</code> mencetak pratonton yang sama sebagai PDF A4 landscape. Belum Direkod dikira atas hari bekerja Isnin–Jumaat."],
             ["Reset tempatan", "Padam hanya rekod kehadiran + telemetri tempatan; data induk 130 tidak dipadam."]]),
           ("end",)]
     b += [("h2", "⚙", "Backend Code.gs — skema &amp; tindakan API", ""),

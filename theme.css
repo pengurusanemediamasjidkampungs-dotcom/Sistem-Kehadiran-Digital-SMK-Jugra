@@ -440,3 +440,29 @@
     .sys-detail { font-size: 11px; color: var(--mut); line-height: 1.5; }
     .sys-card button { margin-top: 8px; width: 100%; }
     .sys-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f); font-size: 10px; color: var(--mut); margin-top: 10px; }
+    /* Laporan Penuh (Admin tab 05) */
+    .rep-controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-bottom: 12px; }
+    .rep-preview { max-height: 560px; overflow: auto; border: 1px solid var(--line); background: var(--bg); }
+    .report-sheet { padding: 16px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .report-sheet h2 { text-transform: none; font-family: var(--sans); font-size: 19px; margin: 2px 0 4px; }
+    .report-sheet table { font-size: 11px; }
+    .report-sheet th, .report-sheet td { padding: 5px 6px; }
+    .rep-matrix td, .rep-matrix th { text-align: center; min-width: 24px; }
+    .rep-matrix td.lft, .rep-matrix th.lft { text-align: left; min-width: 170px; }
+    .rep-logo { height: 62px; width: auto; background: #fff; padding: 4px; border: 1px solid var(--line); }
+    .rep-head { display: flex; gap: 14px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+    .rep-meta { font-family: var(--f); font-size: 11px; color: var(--mut); margin-bottom: 10px; line-height: 1.7; }
+    .rc-hadir { background: #dcfce7 !important; color: #14532d; }
+    .rc-lewat { background: #fef3c7 !important; color: #78350f; }
+    .rc-khas { background: #dbeafe !important; color: #1e3a8a; }
+    .rc-tiada { background: #fee2e2 !important; color: #7f1d1d; }
+    .rc-weekend { background: var(--sf2); color: var(--mut); }
+    #print-report-area { display: none; }
+    @media print {
+      body.printing-report .w, body.printing-report .modal-bg, body.printing-report #toast-box { display: none !important; }
+      body.printing-report { background: #ffffff !important; }
+      body.printing-report #print-report-area { display: block !important; visibility: visible !important; }
+      body.printing-report #print-report-area * { visibility: visible !important; }
+      @page lap { size: A4 landscape; margin: 9mm; }
+      #print-report-area .report-sheet { page: lap; padding: 0; }
+    }
