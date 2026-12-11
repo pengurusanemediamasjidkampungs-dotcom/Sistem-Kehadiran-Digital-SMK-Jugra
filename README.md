@@ -37,6 +37,7 @@ Port lain: `python3 server.py --port 5173` · tanpa buka browser: `--no-browser`
 | `Umum-` / `Guru-` / `Staff-` / `AKP-` / `Pentadbir-` / `Developer-Manual-Pengguna-e-Hadir-SMK-Jugra.pdf` | **Manual khusus mengikut peranan** (6 PDF A4: Umum 6ms, Guru 7ms, Staff 7ms, AKP 6ms, Pentadbir 7ms, Developer 15ms paling terperinci — seni bina, backend, deployment, indikator, ujian). Sumber HTML dalam `manuals-src/`; bina semula dengan `build/build_manuals.py` |
 | ~~`full-quotation-system.pdf`~~ | **Tidak disimpan dalam PWA/repo ini.** Sebut harga penuh oleh Muhammad Aiman bin Mohamad Rafee (0xAiman) disimpan berasingan dalam folder projek `fail yang perlu diberi kepada Pengetua/` (sumber HTML: `../sumber-sebutharga/quotation-source.html` di luar folder FINAL) supaya harga tidak terdedah dalam preview GitHub/PWA |
 | `build/export-chat-md.py` | Eksport perbualan OpenCode ke Markdown bertimestamp 12-jam AM/PM (cth. `11-34-47 AM Jumaat 11 Disember 2026.md`) + JSON mentah |
+| `AGENTS.md` | Panduan untuk ejen pengekodan AI: struktur projek, peraturan data, cara bina/uji, deployment dan aliran GitHub (`push.bat`) |
 | `plan-integrasi-pengimbasan-wajah.md` | **Plan (perancangan, belum dilaksanakan):** keputusan tiada keperluan Cloudflare Wrangler/Firebase sekarang (kekalkan GAS+Sheets), pelan pengimbasan wajah berperingkat (foto bukti → pilot padanan 1:1 → keputusan penuh), enrollment, privasi, storan dan senarai keputusan sekolah |
 | `plan-integrasi-pengesanan-lokasi.md` | **Plan (perancangan, belum dilaksanakan, keputusan perbincangan 11 Dis 2026):** geofence Daftar Masuk sahaja mod hibrid nasihat+semakan (#1) / sekatan keras (#3) bersyarat, GPS gagal wajib WhatsApp Pengetua (interim sehingga selfie siap), titik+jejari sekolah dalam CMS, dan **auto punch-out tamat sesi + 1 jam** bagi yang terlupa Daftar Keluar |
 | `Code.gs` | Backend Google Apps Script penuh & siap deploy (sama persis dengan kod dalam tab Dev portal) |
@@ -320,6 +321,11 @@ kawasan sekolah. Fasa seterusnya memerlukan keputusan sekolah terlebih dahulu:
 > Nota keselamatan: dalam mod tempatan (tiada GAS) sesiapa sahaja boleh menukar ruang kerja
 > dan memilih ID — itu memang untuk ujian/demo. Untuk kegunaan rasmi sekolah, **wajib**
 > gunakan mod GAS+OAuth di atas. Jangan rekodkan kehadiran rasmi daripada mod tempatan.
+> Selepas log masuk GAS yang disahkan, **gerbang peranan ruang kerja** berkuat kuasa:
+> `teacher` hanya boleh membuka Portal Staff, `admin` boleh membuka Staff + Pentadbir/AKP
+> (tetapi **bukan** Dev), dan `developer` sahaja boleh membuka Dev Console; butang ruang
+> kerja yang tidak dibenarkan disembunyikan dan cubaan membukanya direkodkan DENIED.
+> Penguatkuasaan data sebenar tetap di backend `Code.gs` (RBAC mengikut peranan token).
 
 ## Push ke GitHub Sekali Klik (`push.bat` + PAT classic dalam `.env`)
 
@@ -329,13 +335,20 @@ Berdasarkan contoh rujukan `git push one touch` dalam folder induk. Fail terliba
 
 **Persediaan sekali sahaja**
 
-1. Di GitHub, cipta repo **kosong** (tanpa README/commit awal), contohnya `e-hadir-smk-jugra`.
+Repo GitHub rasmi projek ini (remote `origin` telah ditetapkan dalam repo tempatan):
+
+```text
+https://github.com/pengurusanemediamasjidkampungs-dotcom/Sistem-Kehadiran-Digital-SMK-Jugra.git
+```
+
+1. Pastikan repo di atas wujud (kosong tanpa README/commit awal jika belum ada).
 2. Cipta **PAT classic**: GitHub → Settings → Developer settings → Personal access tokens →
    Tokens (classic) → Generate new token → skop **`repo`** sahaja → tetapkan tamat tempoh.
    Salin token (`ghp_…`) — paparan hilang selepas keluar halaman.
-3. Pada PC anda sahaja, buka `.env` dalam folder ini dan isi:
-   `GITHUB_TOKEN`, `GITHUB_USER`, `GITHUB_REPO`, `GIT_NAME`, `GIT_EMAIL`
-   (jangan hantar token melalui WhatsApp/chat dan jangan simpan dalam repo).
+3. Pada PC anda sahaja, buka `.env` dalam folder ini dan isi **selebihnya sahaja**:
+   `GITHUB_TOKEN`, `GIT_NAME`, `GIT_EMAIL`
+   (`GITHUB_USER` dan `GITHUB_REPO` telah ditetapkan kepada repo di atas;
+   jangan hantar token melalui WhatsApp/chat dan jangan simpan dalam repo).
 4. Semak pautan hos: `GITHUB_PAGES=true` akan memaparkan URL Pages selepas push berjaya.
 
 **Setiap kali hendak push:** double-click **`push.bat`**
@@ -351,7 +364,7 @@ Berdasarkan contoh rujukan `git push one touch` dalam folder induk. Fail terliba
 
 > **Privasi repo:** repo dibuat **peribadi** sesuai untuk sandaran kod. GitHub Pages
 > (akaun percuma) hanya untuk repo awam — jika Pages diaktifkan, semua fail dalam repo
-> (termasuk quotation dan manual) boleh dimuat turun orang awam. Putuskan model
+> (termasuk manual; quotation sengaja **tidak** disimpan dalam repo ini) boleh dimuat turun orang awam. Putuskan model
 > penerbitan ini dengan pentadbiran sekolah sebelum menjadikan repo awam.
 > Jika token pernah terdedah, buang/revoke token itu serta-merta di GitHub dan cipta baharu.
 

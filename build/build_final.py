@@ -1814,6 +1814,60 @@ def main():
     html = rep(html, "    // --- INFRASTRUCTURE CONFIG MODAL ---",
                report_js + "\n    // --- INFRASTRUCTURE CONFIG MODAL ---", "report-js")
 
+    # ---------- 17. Gerbang peranan ruang kerja (selepas log masuk GAS sahaja) ----------
+    html = rep(html, "      selectedCalDate: ''\n    };",
+               "      selectedCalDate: '',\n      verifiedRole: sessionStorage.getItem('ehadir_verified_role') || ''\n    };",
+               "state-verified-role")
+    gate_helpers = r'''
+    // Gerbang peranan: hanya aktif selepas log masuk GAS yang disahkan (verifiedRole).
+    // Mod tempatan (tiada verifiedRole) kekal terbuka untuk ujian/test-bed sahaja.
+    function defaultWorkspaceForRole() {
+      if (state.verifiedRole === 'admin') return 'admin';
+      if (state.verifiedRole === 'developer') return 'dev';
+      return 'staff';
+    }
+    function canAccessWorkspace(ws) {
+      if (!state.verifiedRole) return true;
+      if (state.verifiedRole === 'developer') return true;
+      if (state.verifiedRole === 'admin') return ws === 'staff' || ws === 'admin';
+      return ws === 'staff'; // teacher
+    }
+    function applyRoleWorkspaceGates() {
+      document.querySelectorAll('button[onclick*="enterWorkspace"]').forEach(btn => {
+        const m = (btn.getAttribute('onclick') || '').match(/enterWorkspace\('(\w+)'\)/);
+        if (!m) return;
+        const hide = !!state.verifiedRole && !canAccessWorkspace(m[1]);
+        btn.classList.toggle('hidden', hide);
+        btn.disabled = hide;
+      });
+    }
+
+'''
+    html = rep(html, "    function sessionPolicy(u) {", gate_helpers + "    function sessionPolicy(u) {", "role-gate-helpers")
+    html = rep(html, "    function enterWorkspace(ws) {\n      state.workspace = ws;",
+               "    function enterWorkspace(ws) {\n"
+               "      if (!canAccessWorkspace(ws)) {\n"
+               "        logTelemetry('SECURITY_ALERT', 'ENTER_WORKSPACE_DENIED', 'DENIED', 'Peranan ' + state.verifiedRole + ' cuba membuka ruang kerja ' + ws);\n"
+               "        toast('Akses ditolak: peranan anda tidak dibenarkan membuka ruang kerja ' + ws.toUpperCase() + '.', true);\n"
+               "        ws = defaultWorkspaceForRole();\n"
+               "      }\n"
+               "      state.workspace = ws;",
+               "role-gate-enter")
+    html = rep(html, "      state.workspace = ws;\n      try { history.replaceState",
+               "      state.workspace = ws;\n      applyRoleWorkspaceGates();\n      try { history.replaceState",
+               "role-gate-apply-on-enter")
+    html = rep(html, "        sessionStorage.setItem('ehadir_id_token', res.credential);",
+               "        sessionStorage.setItem('ehadir_id_token', res.credential);\n"
+               "        state.verifiedRole = (data.user && data.user.role) || 'teacher';\n"
+               "        sessionStorage.setItem('ehadir_verified_role', state.verifiedRole);",
+               "role-set-on-login")
+    html = rep(html, "      state.idToken = '';\n      sessionStorage.removeItem('ehadir_id_token');",
+               "      state.idToken = '';\n      state.verifiedRole = '';\n      sessionStorage.removeItem('ehadir_id_token');\n      sessionStorage.removeItem('ehadir_verified_role');\n      applyRoleWorkspaceGates();",
+               "role-clear-on-signout")
+    html = rep(html, "      renderAllTakwim();\n      setInterval(() => { if (state.workspace === 'dev') { renderSystemDashboard(); renderDevRoleDashboards(); } }, 5000);",
+               "      renderAllTakwim();\n      applyRoleWorkspaceGates();\n      setInterval(() => { if (state.workspace === 'dev') { renderSystemDashboard(); renderDevRoleDashboards(); } }, 5000);",
+               "role-gate-init")
+
     # ---------- 15. Logo rasmi SMK Jugra dalam PWA ----------
     html = rep(html, '<link rel="manifest" href="manifest.webmanifest" />',
                '<link rel="manifest" href="manifest.webmanifest" />\n'

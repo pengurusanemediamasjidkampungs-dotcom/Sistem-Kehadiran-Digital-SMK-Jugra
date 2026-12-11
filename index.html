@@ -1999,7 +1999,8 @@ function handleFetchTelemetry(ss) {
       pollTimer: null,
       swStatus: 'BELUM DIPERIKSA',
       calMonth: null,
-      selectedCalDate: ''
+      selectedCalDate: '',
+      verifiedRole: sessionStorage.getItem('ehadir_verified_role') || ''
     };
 
     // --- INITIALIZATION ---
@@ -2020,6 +2021,7 @@ function handleFetchTelemetry(ss) {
       applyCMSUI();
       renderCodeGsSource();
       renderAllTakwim();
+      applyRoleWorkspaceGates();
       setInterval(() => { if (state.workspace === 'dev') { renderSystemDashboard(); renderDevRoleDashboards(); } }, 5000);
       initGoogleOAuth();
 
@@ -2075,7 +2077,13 @@ function handleFetchTelemetry(ss) {
 
     // --- WORKSPACE ROUTING ---
     function enterWorkspace(ws) {
+      if (!canAccessWorkspace(ws)) {
+        logTelemetry('SECURITY_ALERT', 'ENTER_WORKSPACE_DENIED', 'DENIED', 'Peranan ' + state.verifiedRole + ' cuba membuka ruang kerja ' + ws);
+        toast('Akses ditolak: peranan anda tidak dibenarkan membuka ruang kerja ' + ws.toUpperCase() + '.', true);
+        ws = defaultWorkspaceForRole();
+      }
       state.workspace = ws;
+      applyRoleWorkspaceGates();
       try { history.replaceState(null, '', '#view-' + ws); } catch (e) { /* file:// */ }
       ['auth', 'staff', 'admin', 'dev'].forEach(v => {
         document.getElementById('view-' + v).classList.add('hidden');
@@ -2116,7 +2124,10 @@ function handleFetchTelemetry(ss) {
 
     function signOut() {
       state.idToken = '';
+      state.verifiedRole = '';
       sessionStorage.removeItem('ehadir_id_token');
+      sessionStorage.removeItem('ehadir_verified_role');
+      applyRoleWorkspaceGates();
       enterWorkspace('auth');
       toast('Sesi ditutup.');
     }
@@ -2150,6 +2161,8 @@ function handleFetchTelemetry(ss) {
         const data = await callGAS('VERIFY_GOOGLE_LOGIN', {}, res.credential);
         state.idToken = res.credential;
         sessionStorage.setItem('ehadir_id_token', res.credential);
+        state.verifiedRole = (data.user && data.user.role) || 'teacher';
+        sessionStorage.setItem('ehadir_verified_role', state.verifiedRole);
         try {
           const wsData = await callGAS('FETCH_WORKSPACE_DATA', {});
           if (wsData) {
@@ -2229,6 +2242,30 @@ function handleFetchTelemetry(ss) {
     }
     function isoOfDate(d) {
       return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    }
+
+
+    // Gerbang peranan: hanya aktif selepas log masuk GAS yang disahkan (verifiedRole).
+    // Mod tempatan (tiada verifiedRole) kekal terbuka untuk ujian/test-bed sahaja.
+    function defaultWorkspaceForRole() {
+      if (state.verifiedRole === 'admin') return 'admin';
+      if (state.verifiedRole === 'developer') return 'dev';
+      return 'staff';
+    }
+    function canAccessWorkspace(ws) {
+      if (!state.verifiedRole) return true;
+      if (state.verifiedRole === 'developer') return true;
+      if (state.verifiedRole === 'admin') return ws === 'staff' || ws === 'admin';
+      return ws === 'staff'; // teacher
+    }
+    function applyRoleWorkspaceGates() {
+      document.querySelectorAll('button[onclick*="enterWorkspace"]').forEach(btn => {
+        const m = (btn.getAttribute('onclick') || '').match(/enterWorkspace\('(\w+)'\)/);
+        if (!m) return;
+        const hide = !!state.verifiedRole && !canAccessWorkspace(m[1]);
+        btn.classList.toggle('hidden', hide);
+        btn.disabled = hide;
+      });
     }
 
     function sessionPolicy(u) {
