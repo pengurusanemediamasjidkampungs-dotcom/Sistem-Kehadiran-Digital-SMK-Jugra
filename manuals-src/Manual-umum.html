@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manual Umum Pengguna e-Hadir SMK Jugra</title><style>
+<title>Manual Umum Pengguna e-Hadir SMK Jugra</title><link rel="icon" type="image/jpeg" href="../LOGO_SMK_JUGRA.JPG"><style>
 :root{--navy:#0f2537;--blue:#1e3a8a;--gold:#d97706;--ink:#17202a;--mut:#5b6b7a;--line:#cbd5e1;--bg:#f4f6f8;--ok:#15803d;--warn:#d97706;--err:#dc2626;--info:#2563eb;--idle:#3f3f3f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.55}
@@ -11,6 +11,8 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .cover .kicker{letter-spacing:.16em;text-transform:uppercase;color:#fcd34d;font-size:11.5px;font-weight:700}
 .cover h1{font-size:36px;line-height:1.1;margin:8px 0}
 .cover p{color:#dbeafe;margin:0;max-width:660px}
+  .school-logo{display:inline-block;background:#fff;border-radius:10px;padding:8px;margin-bottom:12px}
+  .school-logo img{height:92px;width:auto;display:block}
 .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .pill{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px;font-size:11.5px;font-family:ui-monospace,monospace}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(15,37,55,.06)}
@@ -65,7 +67,7 @@ tr:nth-child(even) td{background:#f8fafc}
 .arch{width:100%;height:auto;display:block}
 @media print{body{background:#fff}.page{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}section{break-inside:avoid-page}@page{margin:13mm 11mm}}
 </style></head>
-<body><div class="page"><div class="cover"><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div><h1>Manual Umum Pengguna e-Hadir SMK Jugra</h1><p>Panduan ringkas untuk semua warga: peta sistem, pemasangan PWA, log masuk Gmail, jam AM/PM, Takwim, status dan laluan bantuan — sebelum menggunakan manual khusus peranan anda.</p><div class="pills"><span class="pill">130 WARGA</span><span class="pill">3 RUANG KERJA</span><span class="pill">PWA · AM/PM · TAKWIM</span></div></div>
+<body><div class="page"><div class="cover"><div><span class="school-logo"><img src="../LOGO_SMK_JUGRA.JPG" alt="Logo rasmi SMK Jugra"></span></div><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div><h1>Manual Umum Pengguna e-Hadir SMK Jugra</h1><p>Panduan ringkas untuk semua warga: peta sistem, pemasangan PWA, log masuk Gmail, jam AM/PM, Takwim, status dan laluan bantuan — sebelum menggunakan manual khusus peranan anda.</p><div class="pills"><span class="pill">130 WARGA</span><span class="pill">3 RUANG KERJA</span><span class="pill">PWA · AM/PM · TAKWIM</span></div></div>
 <section class="card"><h2><span class="no">◈</span>Satu pautan, tiga ruang kerja</h2>
 <p class="lead">Dokumen ini untuk semua warga SMK Jugra — panduan ringkas bersama sebelum menggunakan manual khusus peranan anda.</p>
 <div class="flow"><div class="step"><b>Telefon warga</b><span>PWA · Chrome/Safari · Daftar Masuk/Keluar</span></div><div class="step"><b>Hos HTTPS</b><span>index.html + Service Worker + manifest</span></div><div class="step"><b>Apps Script</b><span>Code.gs · sahkan token Google · RBAC</span></div><div class="step"><b>Google Sheets</b><span>Users · Attendance · CMS_Config · TelemetryLogs</span></div></div>

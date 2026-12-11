@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Manual AKP e-Hadir SMK Jugra</title><style>
+<title>Manual AKP e-Hadir SMK Jugra</title><link rel="icon" type="image/jpeg" href="../LOGO_SMK_JUGRA.JPG"><style>
 :root{--navy:#0f2537;--blue:#1e3a8a;--gold:#d97706;--ink:#17202a;--mut:#5b6b7a;--line:#cbd5e1;--bg:#f4f6f8;--ok:#15803d;--warn:#d97706;--err:#dc2626;--info:#2563eb;--idle:#3f3f3f}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.55}
@@ -11,6 +11,8 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .cover .kicker{letter-spacing:.16em;text-transform:uppercase;color:#fcd34d;font-size:11.5px;font-weight:700}
 .cover h1{font-size:36px;line-height:1.1;margin:8px 0}
 .cover p{color:#dbeafe;margin:0;max-width:660px}
+  .school-logo{display:inline-block;background:#fff;border-radius:10px;padding:8px;margin-bottom:12px}
+  .school-logo img{height:92px;width:auto;display:block}
 .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .pill{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px;font-size:11.5px;font-family:ui-monospace,monospace}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(15,37,55,.06)}
@@ -65,7 +67,7 @@ tr:nth-child(even) td{background:#f8fafc}
 .arch{width:100%;height:auto;display:block}
 @media print{body{background:#fff}.page{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}section{break-inside:avoid-page}@page{margin:13mm 11mm}}
 </style></head>
-<body><div class="page"><div class="cover"><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div><h1>Manual AKP e-Hadir SMK Jugra</h1><p>Panduan anggota sokongan A001–A014: kehadiran sendiri, sokongan susulan pemantauan, semakan pemetaan Gmail, poster QR, eksport arkib dan lapor insiden di bawah pentadbir.</p><div class="pills"><span class="pill">AKP A001–A014</span><span class="pill">SOKONGAN PENTADBIR</span><span class="pill">HAD KUASA JELAS</span></div></div>
+<body><div class="page"><div class="cover"><div><span class="school-logo"><img src="../LOGO_SMK_JUGRA.JPG" alt="Logo rasmi SMK Jugra"></span></div><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div><h1>Manual AKP e-Hadir SMK Jugra</h1><p>Panduan anggota sokongan A001–A014: kehadiran sendiri, sokongan susulan pemantauan, semakan pemetaan Gmail, poster QR, eksport arkib dan lapor insiden di bawah pentadbir.</p><div class="pills"><span class="pill">AKP A001–A014</span><span class="pill">SOKONGAN PENTADBIR</span><span class="pill">HAD KUASA JELAS</span></div></div>
 <section class="card"><h2><span class="no">A</span>Peranan AKP dalam sistem</h2>
 <p class="lead">14 AKP (A001–A014) menggunakan Portal Staff untuk kehadiran sendiri. Sebahagian tugas sokongan pentadbiran dijalankan bersama pentadbir — <b>kuasa dalam sistem bergantung pada peranan Gmail anda</b>, bukan jawatan semata-mata.</p>
 <table><tr><th>Peranan sistem</th><th>Siapa (lalai daripada data induk)</th><th>Kuasa</th></tr><tr><td><code>teacher</code></td><td>Kebanyakan AKP (A001–A005, A007–A014)</td><td>Punch sendiri, status khas sendiri, lapor masalah. <b>Tidak boleh</b> mengubah rekod warga lain.</td></tr><tr><td><code>admin</code></td><td><b>A006</b> Ketua Pembantu Tadbir (+ G001–G006 pentadbir guru)</td><td>Monitor 130 warga, UBAH status, Direktori Gmail, CMS, eksport CSV, lapor insiden — seperti manual Pentadbir.</td></tr><tr><td><code>developer</code></td><td>Akaun Dev yang dilantik sahaja</td><td>Telemetri penuh, backend &amp; diagnostik.</td></tr></table>

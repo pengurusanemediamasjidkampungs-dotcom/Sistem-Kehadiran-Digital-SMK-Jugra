@@ -25,6 +25,8 @@ code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
 .cover .kicker{letter-spacing:.16em;text-transform:uppercase;color:#fcd34d;font-size:11.5px;font-weight:700}
 .cover h1{font-size:36px;line-height:1.1;margin:8px 0}
 .cover p{color:#dbeafe;margin:0;max-width:660px}
+  .school-logo{display:inline-block;background:#fff;border-radius:10px;padding:8px;margin-bottom:12px}
+  .school-logo img{height:92px;width:auto;display:block}
 .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
 .pill{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px;font-size:11.5px;font-family:ui-monospace,monospace}
 .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(15,37,55,.06)}
@@ -130,7 +132,7 @@ def render(blocks):
 
 def cover(title, subtitle, pills):
     p = "".join(f'<span class="pill">{x}</span>' for x in pills)
-    return (f'<div class="cover"><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div>'
+    return (f'<div class="cover"><div><span class="school-logo"><img src="../LOGO_SMK_JUGRA.JPG" alt="Logo rasmi SMK Jugra"></span></div><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div>'
             f"<h1>{title}</h1><p>{subtitle}</p><div class=\"pills\">{p}</div></div>")
 
 
@@ -138,7 +140,7 @@ def page(title, cov, blocks):
     return f"""<!DOCTYPE html>
 <html lang="ms"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{title}</title><style>{CSS}</style></head>
+<title>{title}</title><link rel="icon" type="image/jpeg" href="../LOGO_SMK_JUGRA.JPG"><style>{CSS}</style></head>
 <body><div class="page">{cov}
 {render(blocks)}
 <p class="small">e-Hadir SMK Jugra (BEA1066) · Data induk 3 Nov 2026 (116 Guru + 14 AKP) · Paparan masa 12-jam AM/PM; data storan/CSV kekal HH:mm 24-jam · Fungsi lokasi &amp; pengimbasan wajah ditanda <b>belum dilaksanakan</b> di mana berkenaan.</p>

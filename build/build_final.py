@@ -136,6 +136,9 @@ def main():
 
     # ---------- 4. CSS tambahan: bar pecahan, poster QR, cetakan ----------
     extra_css = """
+    /* Logo rasmi sekolah (pengganti tanda .mk) */
+    .mk-logo { display: grid; place-items: center; background: #ffffff; border: 1px solid var(--line); padding: 3px; flex-shrink: 0; }
+    .mk-logo img { display: block; width: 44px; height: auto; }
     /* Bar pecahan status (Admin) */
     .bar-row { display: grid; grid-template-columns: 118px 1fr 52px; gap: 8px; align-items: center; font-family: var(--f); font-size: 11px; margin: 5px 0; }
     .bar-track { height: 10px; border: 1px solid var(--line); background: var(--bg); }
@@ -1322,6 +1325,15 @@ def main():
 
 '''
     html = rep(html, "    function submitAdminIncident(e) {", staff_incident_js + "    function submitAdminIncident(e) {", "staff-incident-js")
+
+    # ---------- 15. Logo rasmi SMK Jugra dalam PWA ----------
+    html = rep(html, '<link rel="manifest" href="manifest.webmanifest" />',
+               '<link rel="manifest" href="manifest.webmanifest" />\n'
+               '  <link rel="icon" type="image/jpeg" href="LOGO_SMK_JUGRA.JPG" />',
+               "logo-favicon")
+    html = rep(html, '<span class="mk"><i></i></span>',
+               '<span class="mk-logo"><img src="LOGO_SMK_JUGRA.JPG" alt="Logo rasmi SMK Jugra" width="44" height="47" /></span>',
+               "logo-header")
 
     # ---------- Tulis output ----------
     OUT_HTML.write_text(html, encoding="utf-8")

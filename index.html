@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#000000" />
   <meta name="description" content="e-Hadir SMK Jugra (BEA1066) — Sistem Kehadiran Digital 130 warga: Staff, Pentadbir dan Dev dalam satu fail." />
   <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/jpeg" href="LOGO_SMK_JUGRA.JPG" />
   <title>e-HADIR SMK JUGRA // SISTEM BERSEPADU 3-RUANG KERJA</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style id="theme-css">
@@ -400,6 +401,9 @@
     .toast.err { background: var(--acc); color: #fff; border-color: var(--acc); }
 
     .hidden { display: none !important; }
+    /* Logo rasmi sekolah (pengganti tanda .mk) */
+    .mk-logo { display: grid; place-items: center; background: #ffffff; border: 1px solid var(--line); padding: 3px; flex-shrink: 0; }
+    .mk-logo img { display: block; width: 44px; height: auto; }
     /* Bar pecahan status (Admin) */
     .bar-row { display: grid; grid-template-columns: 118px 1fr 52px; gap: 8px; align-items: center; font-family: var(--f); font-size: 11px; margin: 5px 0; }
     .bar-track { height: 10px; border: 1px solid var(--line); background: var(--bg); }
@@ -456,7 +460,7 @@
          ===================================================================== -->
     <header>
       <a href="#" class="br" onclick="return false;">
-        <span class="mk"><i></i></span>
+        <span class="mk-logo"><img src="LOGO_SMK_JUGRA.JPG" alt="Logo rasmi SMK Jugra" width="44" height="47" /></span>
         <span>
           <span id="hdr-school-name">SMK JUGRA // e-HADIR</span>
           <span class="mono mut" style="display:block;font-size:11px;font-weight:400;">
