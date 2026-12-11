@@ -1,0 +1,3339 @@
+<!DOCTYPE html>
+<html lang="ms" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="description" content="e-Hadir SMK Jugra (BEA1066) — Sistem Kehadiran Digital 130 warga: Staff, Pentadbir dan Dev dalam satu fail." />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>e-HADIR SMK JUGRA // SISTEM BERSEPADU 3-RUANG KERJA</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style id="theme-css">
+    /* ==========================================================================
+       LIGHTWEIGHT BRUTALIST DESIGN SYSTEM (BASED ON theme.css)
+       Zero External CSS Frameworks • Sub-millisecond Paint • 3 Theme Modes
+       ========================================================================== */
+    :root {
+      --bg: #000000;
+      --sf: #0d0d0d;
+      --sf2: #141414;
+      --fg: #f2efe6;
+      --mut: #8a877e;
+      --line: #262522;
+      --acc: #ff3b30;
+      --ok: #30d158;
+      --warn: #ffd60a;
+      --info: #0a84ff;
+      --f: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    :root[data-theme="light"] {
+      --bg: #f1efe8;
+      --sf: #e6e3d9;
+      --sf2: #dcd8cc;
+      --fg: #111111;
+      --mut: #57554e;
+      --line: #c9c5b8;
+      --acc: #d3201a;
+      --ok: #1b8a38;
+      --warn: #b27b00;
+      --info: #005bb5;
+    }
+    :root[data-theme="red"] {
+      --bg: #000000;
+      --sf: #0b0000;
+      --sf2: #160202;
+      --fg: #ff3b30;
+      --mut: #a02a22;
+      --line: #3a0a08;
+      --acc: #ff6a5e;
+      --ok: #ff9f0a;
+      --warn: #ffd60a;
+      --info: #ff453a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.5 var(--sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .mono { font-family: var(--f); }
+    .mut { color: var(--mut); }
+    .acc { color: var(--acc); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .info { color: var(--info); }
+
+    /* Form & Interactive Primitives */
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: var(--sf);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--fg);
+    }
+    button {
+      cursor: pointer;
+      font-family: var(--f);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    button:hover:not(:disabled), button.on {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    button.primary {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+      font-weight: 700;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #fff;
+    }
+    button.danger {
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+    button.danger:hover:not(:disabled) {
+      background: var(--acc);
+      color: #fff;
+    }
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+    /* Layout Container */
+    .w { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+    .w-narrow { max-width: 780px; margin: 0 auto; }
+
+    /* Top Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .br {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .mk {
+      width: 28px;
+      height: 28px;
+      background: var(--fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mk i {
+      display: block;
+      width: 14px;
+      height: 14px;
+      background: var(--bg);
+      clip-path: polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);
+    }
+    .ct { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .ct button { padding: 5px 9px; font-size: 11px; }
+
+    /* Status & Role Switcher Strip */
+    .sys-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--sf);
+      border: 1px solid var(--line);
+      border-top: none;
+      font-family: var(--f);
+      font-size: 11px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--warn);
+      margin-right: 6px;
+    }
+    .dot.live { background: var(--ok); }
+    .dot.err { background: var(--acc); }
+
+    /* Typography & Headings */
+    h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin: 24px 0 8px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      margin: 24px 0 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: var(--f);
+    }
+    h3 {
+      font-size: 13px;
+      font-family: var(--f);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mut);
+      margin-bottom: 10px;
+    }
+    .sub { color: var(--mut); font-size: 15px; margin-bottom: 20px; }
+
+    /* Brutalist Stat Grid (.st) */
+    .st {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .st > div {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--sf);
+    }
+    .st b {
+      display: block;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-family: var(--f);
+      margin-top: 4px;
+    }
+    .st span {
+      color: var(--mut);
+      font-size: 11px;
+      font-family: var(--f);
+      text-transform: uppercase;
+    }
+
+    /* Cards & Boxes */
+    .box {
+      background: var(--sf);
+      border: 1px solid var(--line);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    /* Grids */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 768px) {
+      .g2, .g3 { grid-template-columns: 1fr; }
+    }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--sf);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      font-family: var(--f);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--mut);
+      background: var(--sf2);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--sf2); }
+
+    /* Badges */
+    .bdg {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--f);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .bdg.ok { border-color: var(--ok); color: var(--ok); }
+    .bdg.warn { border-color: var(--warn); color: var(--warn); }
+    .bdg.err { border-color: var(--acc); color: var(--acc); }
+    .bdg.info { border-color: var(--info); color: var(--info); }
+
+    /* Form Field Groups */
+    .fld { margin-bottom: 12px; }
+    .fld label {
+      display: block;
+      font-family: var(--f);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--mut);
+      margin-bottom: 5px;
+    }
+    .fld input, .fld select, .fld textarea { width: 100%; }
+
+    /* Terminal / Dev Console */
+    pre.term {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-family: var(--f);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--bg);
+      border: 1px solid var(--fg);
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    #toast-box {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 360px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--fg);
+      color: var(--bg);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      font-family: var(--f);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast.err { background: var(--acc); color: #fff; border-color: var(--acc); }
+
+    .hidden { display: none !important; }
+    /* Bar pecahan status (Admin) */
+    .bar-row { display: grid; grid-template-columns: 118px 1fr 52px; gap: 8px; align-items: center; font-family: var(--f); font-size: 11px; margin: 5px 0; }
+    .bar-track { height: 10px; border: 1px solid var(--line); background: var(--bg); }
+    .bar-fill { height: 100%; background: var(--ok); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.info { background: var(--info); }
+    .bar-fill.err { background: var(--acc); }
+    /* Poster QR boleh cetak (daripada SKGD asal) */
+    #printable-qr-poster { text-align: center; }
+    #qr-canvas-box { display: flex; justify-content: center; align-items: center; min-height: 190px; padding: 12px; border: 1px dashed var(--line); background: #ffffff; margin: 10px 0; }
+    #qr-canvas-box img, #qr-canvas-box canvas { margin: 0 auto; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-qr-poster, #printable-qr-poster * { visibility: visible; }
+      #printable-qr-poster { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000 !important; background: #fff !important; color: #000 !important; }
+    }
+    /* Takwim (kalendar bulanan) */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0; }
+    .cal-head { font-family: var(--f); font-size: 10px; text-align: center; color: var(--mut); padding: 4px 0; text-transform: uppercase; }
+    .cal-cell { min-height: 52px; padding: 6px 4px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; background: var(--bg); }
+    .cal-cell .cal-num { font-family: var(--f); font-size: 13px; font-weight: 700; }
+    .cal-cell.out { opacity: 0.38; }
+    .cal-cell.today { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+    .cal-cell.sel { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .cal-cell.sel .cal-dot { border-color: var(--bg); }
+    .cal-dot { width: 8px; height: 8px; display: inline-block; background: var(--ok); border: 1px solid var(--line); }
+    .cal-dot.warn { background: var(--warn); }
+    .cal-dot.info { background: var(--info); }
+    .cal-dot.err { background: var(--acc); }
+    .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f); font-size: 10px; color: var(--mut); }
+    @media (max-width: 560px) { .cal-cell { min-height: 44px; } .cal-cell .cal-num { font-size: 12px; } }
+    /* Dev: General Dashboard + dashboard section AKP/Pentadbir & Staff/Guru */
+    .sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 10px; }
+    .sys-card { border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; }
+    .sys-name { font-family: var(--f); font-size: 11px; text-transform: uppercase; color: var(--mut); margin-bottom: 4px; }
+    .sys-dot { width: 10px; height: 10px; display: inline-block; margin-right: 6px; background: #3a3a36; border: 1px solid var(--line); vertical-align: middle; }
+    .sys-dot.ok { background: var(--ok); }
+    .sys-dot.warn { background: var(--warn); }
+    .sys-dot.err { background: var(--acc); }
+    .sys-dot.idle { background: #3a3a36; }
+    .sys-status { font-family: var(--f); font-weight: 700; font-size: 13px; margin: 2px 0; }
+    .st-ok { color: var(--ok); } .st-warn { color: var(--warn); } .st-err { color: var(--acc); } .st-idle { color: var(--mut); }
+    .sys-metric { font-family: var(--f); font-weight: 700; font-size: 15px; margin: 4px 0 2px; word-break: break-word; }
+    .sys-detail { font-size: 11px; color: var(--mut); line-height: 1.5; }
+    .sys-card button { margin-top: 8px; width: 100%; }
+    .sys-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f); font-size: 10px; color: var(--mut); margin-top: 10px; }
+
+  </style>
+</head>
+<body>
+  <div class="w">
+    <!-- =====================================================================
+         TOP HEADER & THEME SWITCHER
+         ===================================================================== -->
+    <header>
+      <a href="#" class="br" onclick="return false;">
+        <span class="mk"><i></i></span>
+        <span>
+          <span id="hdr-school-name">SMK JUGRA // e-HADIR</span>
+          <span class="mono mut" style="display:block;font-size:11px;font-weight:400;">
+            KOD: <span id="hdr-school-code">BEA1066</span> • 130 WARGA (116 GURU + 14 AKP)
+          </span>
+        </span>
+      </a>
+
+      <div class="ct">
+        <button type="button" id="th-dark" class="on" onclick="setTheme('dark')">GELAP</button>
+        <button type="button" id="th-light" onclick="setTheme('light')">CERAH</button>
+        <button type="button" id="th-red" onclick="setTheme('red')">MERAH</button>
+        <button type="button" onclick="openModal('modal-config')">[⚙ KONFIG GAS/OAUTH]</button>
+        <button type="button" id="btn-logout" class="danger hidden" onclick="signOut()">[KELUAR]</button>
+      </div>
+    </header>
+
+    <!-- INFRASTRUCTURE & WORKSPACE STATUS STRIP -->
+    <div class="sys-strip">
+      <div>
+        <span id="gas-dot" class="dot"></span>
+        <span id="gas-status-text">BACKEND: MOD TEMPATAN / MENUNGGU URL GAS</span>
+      </div>
+      <div id="active-role-indicator">
+        SESI: <strong id="session-label">BELUM LOG MASUK</strong>
+      </div>
+    </div>
+
+    <!-- =====================================================================
+         00. AUTHENTICATION GATEWAY & WORKSPACE SELECTOR
+         ===================================================================== -->
+    <main id="view-auth" class="w-narrow">
+      <h1>e-HADIR SMK JUGRA</h1>
+      <p class="sub">Seni bina bersepadu 3 ruang kerja dengan pangkalan data 130 warga rasmi SMK Jugra (Kemaskini 3 Nov 2026) dan CMS Google Sheets.</p>
+
+      <!-- Google OAuth 2.0 Login Box -->
+      <div class="box">
+        <div class="box-head">
+          <strong class="mono">01 // PENGESAHAN GMAIL RASMI (GOOGLE OAUTH 2.0)</strong>
+          <span class="bdg info">SERVER-SIDE JWT</span>
+        </div>
+        <p class="mut" style="font-size:13px;margin-bottom:14px;">
+          Log masuk menggunakan akaun Gmail yang didaftarkan dalam direktori sekolah. Pelayan Google Apps Script akan mengasingkan paparan secara automatik mengikut peranan anda.
+        </p>
+        <div id="gsi-container" style="min-height:44px;margin-bottom:10px;"></div>
+        <div id="gsi-hint" class="mono mut" style="font-size:11px;">
+          * Sila tetapkan Google OAuth Client ID & GAS Web App URL pada butang [⚙ KONFIG GAS/OAUTH] di atas untuk pengesahan langsung.
+        </div>
+      </div>
+
+      <!-- Direct Workspace Access (Untuk Semakan Struktur & Operasi Pantas) -->
+      <div class="box">
+        <div class="box-head">
+          <strong class="mono">02 // AKSES TERUS RUANG KERJA (3 MODUL TERAS)</strong>
+          <span class="bdg">130 REKOD RASMI DIMUATKAN</span>
+        </div>
+        <p class="mut" style="font-size:13px;margin-bottom:14px;">
+          Pilih ruang kerja di bawah untuk menguji aliran kerja lengkap bagi setiap peranan menggunakan data induk 116 Guru & 14 AKP SMK Jugra:
+        </p>
+        <div class="g3">
+          <div class="box" style="margin:0;background:var(--bg);">
+            <span class="bdg ok" style="margin-bottom:8px;">RUANG KERJA 01</span>
+            <h3 style="color:var(--fg);margin-bottom:4px;">STAFF / GURU</h3>
+            <p class="mut" style="font-size:12px;margin-bottom:12px;">Terminal daftar masuk/keluar masa nyata, buletin CMS sekolah, status khas (CRK/MC/Kursus) & log peribadi.</p>
+            <button type="button" class="primary" style="width:100%;" onclick="enterWorkspace('staff')">BUKA PORTAL GURU &rarr;</button>
+          </div>
+
+          <div class="box" style="margin:0;background:var(--bg);">
+            <span class="bdg warn" style="margin-bottom:8px;">RUANG KERJA 02</span>
+            <h3 style="color:var(--fg);margin-bottom:4px;">PENTADBIR / AKP</h3>
+            <p class="mut" style="font-size:12px;margin-bottom:12px;">Pemantauan harian 130 warga (PG/PTG/PPKI/AKP), direktori Gmail, CMS pengumuman & eksport CSV.</p>
+            <button type="button" class="primary" style="width:100%;" onclick="enterWorkspace('admin')">BUKA PORTAL ADMIN &rarr;</button>
+          </div>
+
+          <div class="box" style="margin:0;background:var(--bg);">
+            <span class="bdg err" style="margin-bottom:8px;">RUANG KERJA 03</span>
+            <h3 style="color:var(--fg);margin-bottom:4px;">DEV (FULL-SUITE)</h3>
+            <p class="mut" style="font-size:12px;margin-bottom:12px;">Konsol telemetri masa nyata, audit keselamatan akses luar, pemeriksa JSON, penjana Code.gs & diagnostik PWA.</p>
+            <button type="button" class="primary" style="width:100%;" onclick="enterWorkspace('dev')">BUKA DEV SUITE &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         01. WORKSPACE STAFF / GURU (USER WORKSPACE)
+         ===================================================================== -->
+    <main id="view-staff" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1>PORTAL STAFF & GURU</h1>
+          <p class="sub" style="margin-bottom:8px;">Terminal Kehadiran Harian & Makluman Rasmi Warga SMK Jugra</p>
+        </div>
+        <div class="ct" style="margin-bottom:8px;">
+          <button type="button" onclick="enterWorkspace('admin')">TUKAR KE ADMIN</button>
+          <button type="button" onclick="enterWorkspace('dev')">TUKAR KE DEV</button>
+        </div>
+      </div>
+
+      <!-- Buletin CMS Sekolah -->
+      <div class="box" style="border-left:4px solid var(--acc);">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+          <span class="bdg err">BULETIN RASMI SEKOLAH (CMS)</span>
+          <span class="mono mut" style="font-size:11px;" id="staff-cms-date">KEMASKINI: HARI INI</span>
+        </div>
+        <div style="font-weight:700;font-size:15px;margin-bottom:4px;" id="staff-cms-title">
+          Pemakluman Rekod Kehadiran Digital e-Hadir SMK Jugra
+        </div>
+        <p class="mut" style="font-size:13px;" id="staff-cms-body">
+          Semua guru sesi pagi (PG), sesi petang (PTG), PPKI dan AKP dimohon merekodkan kehadiran masuk dan pulang tepat pada waktunya.
+        </p>
+      </div>
+
+      <div class="box hidden" id="qr-banner" style="border-left:4px solid var(--ok);">
+        <strong class="mono">MOD QR AKTIF</strong> <span id="qr-banner-text" class="mut"></span>
+      </div>
+
+      <!-- Pemilihan Identiti Guru / AKP (Apabila dalam Mod Simulasi/Tempatan) -->
+      <div class="box" id="staff-selector-box">
+        <div class="box-head">
+          <strong class="mono">IDENTITI STAFF / GURU AKTIF</strong>
+          <span class="mono mut" style="font-size:11px;" id="staff-active-meta">-</span>
+        </div>
+        <div class="g2">
+          <div class="fld" style="margin:0;">
+            <label>Carian Nama / ID (130 Warga SMK Jugra)</label>
+            <input type="text" id="staff-quick-search" placeholder="Taip nama guru atau AKP..." oninput="filterStaffSelector()" />
+          </div>
+          <div class="fld" style="margin:0;">
+            <label>Pilih Akaun Staff / Guru</label>
+            <select id="staff-active-select" onchange="onStaffIdentityChange()"></select>
+          </div>
+        </div>
+      </div>
+
+      <div class="g2">
+        <!-- Kolum Kiri: Jam Masa Nyata & Terminal Check-In / Check-Out -->
+        <div class="box">
+          <div class="box-head">
+            <strong class="mono">TERMINAL DAFTAR MASUK / KELUAR</strong>
+            <span class="bdg" id="staff-today-status">BELUM DIREKOD</span>
+          </div>
+
+          <div style="padding:12px 0 18px;border-bottom:1px solid var(--line);margin-bottom:14px;">
+            <div class="mono mut" style="font-size:11px;">WAKTU SISTEM MASA NYATA</div>
+            <div class="mono" id="live-clock" style="font-size:38px;font-weight:700;letter-spacing:-0.03em;line-height:1.1;margin:4px 0;">00:00:00</div>
+            <div class="mut" id="live-date" style="font-size:12px;">-</div>
+            <div class="mono" style="font-size:11px;margin-top:8px;color:var(--warn);">
+              POLISI MASA RASMI: MASUK <span id="staff-pol-in">07:30</span> • PULANG <span id="staff-pol-out">14:30</span>
+            </div>
+          </div>
+
+          <div class="fld">
+            <label>Catatan Kehadiran / Lokasi Bertugas (Pilihan)</label>
+            <input type="text" id="staff-remark-input" placeholder="Contoh: Bertugas Pintu Pagar A / Makmal Komputer" />
+          </div>
+
+          <div class="g2" style="gap:8px;">
+            <button type="button" id="btn-checkin" class="primary" onclick="doStaffCheckIn()">[&rarr; DAFTAR MASUK]</button>
+            <button type="button" id="btn-checkout" onclick="doStaffCheckOut()">[&larr; DAFTAR KELUAR]</button>
+          </div>
+        </div>
+
+        <!-- Kolum Kanan: Borang Status Khas (CRK, MC, Kursus, Urusan Rasmi) -->
+        <div class="box">
+          <div class="box-head">
+            <strong class="mono">MAKLUMAN CUTI / URUSAN RASMI</strong>
+            <span class="bdg info">REKOD KHAS</span>
+          </div>
+          <form onsubmit="submitStaffSpecialStatus(event)">
+            <div class="g2" style="gap:8px;">
+              <div class="fld">
+                <label>Tarikh</label>
+                <input type="date" id="leave-date" required />
+              </div>
+              <div class="fld">
+                <label>Kategori Status</label>
+                <select id="leave-type" required>
+                  <option value="Urusan Rasmi">Urusan Rasmi / Mesyuarat</option>
+                  <option value="Kursus / Bengkel">Kursus / Bengkel</option>
+                  <option value="CRK">Cuti Rehat Khas (CRK)</option>
+                  <option value="Cuti Sakit (MC)">Cuti Sakit (MC)</option>
+                </select>
+              </div>
+            </div>
+            <div class="fld">
+              <label>Rujukan Surat / Perincian Lokasi *</label>
+              <input type="text" id="leave-remark" required placeholder="Contoh: Mesyuarat Penyelarasan PPD Kuala Langat" />
+            </div>
+            <button type="submit" class="primary" style="width:100%;">HANTAR REKOD STATUS KHAS</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Jadual Log Peribadi (Server-Side Isolated View) -->
+      <h2>LOG KEHADIRAN PERIBADI</h2>
+      <p class="mut" style="font-size:12px;margin-bottom:10px;">Pengasingan data peribadi: Hanya rekod milik ID/Gmail anda dipaparkan di bawah.</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>TARIKH</th>
+              <th>MASUK</th>
+              <th>KELUAR</th>
+              <th>STATUS</th>
+              <th>CATATAN</th>
+            </tr>
+          </thead>
+          <tbody id="staff-history-tbody"></tbody>
+        </table>
+      </div>
+      <div class="box" id="takwim-staff-box">
+        <div class="box-head">
+          <strong class="mono">TAKWIM KEHADIRAN</strong>
+          <span class="mono" id="staff-cal-title" style="font-weight:700;">-</span>
+        </div>
+        <div class="ct" style="margin-bottom:6px;">
+          <button type="button" onclick="takwimNav(-1,'staff')">&lt; BULAN LEPAS</button>
+          <button type="button" onclick="takwimToday('staff')">HARI INI</button>
+          <button type="button" onclick="takwimNav(1,'staff')">BULAN DEPAN &gt;</button>
+        </div>
+        <div class="cal-grid" id="staff-cal-grid"></div>
+        <div class="mono" id="staff-cal-detail" style="font-size:12px;margin-bottom:8px;">Klik mana-mana tarikh untuk lihat rekod anda pada hari itu.</div>
+        <div class="cal-legend"><span><span class="cal-dot"></span> HADIR</span><span><span class="cal-dot warn"></span> LEWAT</span><span><span class="cal-dot info"></span> CUTI / URUSAN</span><span>Garisan tebal = hari ini</span></div>
+      </div>
+      <div class="box">
+        <div class="box-head"><strong class="mono">LAPOR MASALAH KE DEV</strong><span class="bdg warn">TEKNikal</span></div>
+        <form id="staff-incident-form" onsubmit="submitStaffIncident(event)">
+          <div class="fld"><label>Kategori Masalah</label>
+            <select id="rep-cat">
+              <option value="CHECKIN_PROBLEM">Masalah Daftar Masuk / Keluar</option>
+              <option value="AUTH_GMAIL">Masalah Log Masuk Gmail / Token</option>
+              <option value="SYNC_LATENCY">Rekod Tidak Muncul Pada Admin (Sync)</option>
+              <option value="DATA_CORRECTION">Rekod Kehadiran Salah — Minta Audit</option>
+              <option value="SYSTEM_ENHANCEMENT">Cadangan Penambahbaikan</option>
+            </select></div>
+          <div class="fld"><label>Huraian (nyatakan masa, skrin &amp; tindakan yang dilakukan) *</label>
+            <textarea id="rep-detail" rows="3" required placeholder="Contoh: 07:42 AM klik Daftar Masuk, mesej ralat…"></textarea></div>
+          <button type="submit" class="primary" style="width:100%;">HANTAR LAPORAN KE DEV</button>
+        </form>
+        <p class="mut" style="font-size:11px;margin-top:8px;">Dalam mod GAS, laporan masuk terus ke TelemetryLogs untuk Dev. Dalam mod tempatan, laporan tersimpan pada peranti ini — tunjukkan skrin ini kepada AKP/Dev.</p>
+      </div>
+    </main>
+
+    <!-- =====================================================================
+         02. WORKSPACE PENTADBIR / AKP (ADMIN & CMS WORKSPACE)
+         ===================================================================== -->
+    <main id="view-admin" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1>PENTADBIR & CMS SEKOLAH</h1>
+          <p class="sub" style="margin-bottom:8px;">Pengurusan Kehadiran 130 Warga, Direktori Gmail & Kandungan Portal</p>
+        </div>
+        <div class="ct" style="margin-bottom:8px;">
+          <button type="button" onclick="enterWorkspace('staff')">TUKAR KE STAFF</button>
+          <button type="button" onclick="enterWorkspace('dev')">TUKAR KE DEV</button>
+        </div>
+      </div>
+
+      <!-- Sub-Navigasi 4 Modul Admin -->
+      <div class="tabs">
+        <button type="button" id="admtab-monitor" class="on" onclick="switchAdminTab('monitor')">01. PEMANTAUAN HARIAN</button>
+        <button type="button" id="admtab-directory" onclick="switchAdminTab('directory')">02. DIREKTORI GMAIL (130)</button>
+        <button type="button" id="admtab-cms" onclick="switchAdminTab('cms')">03. CMS PORTAL SEKOLAH</button>
+        <button type="button" id="admtab-incident" onclick="switchAdminTab('incident')">04. LAPOR INSIDEN KE DEV</button>
+      </div>
+
+      <!-- MODUL ADMIN 01: PEMANTAUAN KEHADIRAN HARIAN -->
+      <section id="admpanel-monitor">
+        <div class="st">
+          <div><span>JUMLAH WARGA</span><b id="adm-kpi-total">130</b></div>
+          <div><span>HADIR TEPAT</span><b id="adm-kpi-present" class="ok">0</b></div>
+          <div><span>LEWAT</span><b id="adm-kpi-late" class="warn">0</b></div>
+          <div><span>URUSAN RASMI / CUTI</span><b id="adm-kpi-official" class="info">0</b></div>
+          <div><span>BELUM HADIR / TIDAK HADIR</span><b id="adm-kpi-absent" class="acc">130</b></div>
+        </div>
+
+        <div class="box">
+          <div class="box-head"><strong class="mono">PECAHAN STATUS &amp; TREND 7 HARI</strong><span class="mono mut" style="font-size:11px;" id="adm-trend-meta">-</span></div>
+          <div id="adm-breakdown"></div>
+          <div id="adm-trend" class="mono mut" style="font-size:11px;margin-top:8px;line-height:1.8;"></div>
+        </div>
+        <div class="box">
+          <div class="box-head"><strong class="mono">TAKWIM — PILIH TARIKH LAPORAN</strong><span class="mono" id="admin-cal-title" style="font-weight:700;">-</span></div>
+          <div class="ct" style="margin-bottom:6px;">
+            <button type="button" onclick="takwimNav(-1,'admin')">&lt; BULAN LEPAS</button>
+            <button type="button" onclick="takwimToday('admin')">HARI INI</button>
+            <button type="button" onclick="takwimNav(1,'admin')">BULAN DEPAN &gt;</button>
+          </div>
+          <div class="cal-grid" id="admin-cal-grid"></div>
+          <div class="mono mut" id="admin-cal-note" style="font-size:11px;">Klik mana-mana tarikh untuk menukar tarikh laporan monitor.</div>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:10px;flex-wrap:wrap;">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;flex:1;">
+              <div class="fld" style="margin:0;min-width:140px;">
+                <label>Tarikh Laporan</label>
+                <input type="date" id="adm-filter-date" onchange="renderAdminMonitor()" />
+              </div>
+              <div class="fld" style="margin:0;min-width:130px;">
+                <label>Kategori / Sesi</label>
+                <select id="adm-filter-cat" onchange="renderAdminMonitor()">
+                  <option value="ALL">Semua (130)</option>
+                  <option value="GURU">Guru Sahaja (116)</option>
+                  <option value="AKP">AKP Sahaja (14)</option>
+                  <option value="PG">Sesi Pagi (PG)</option>
+                  <option value="PTG">Sesi Petang (PTG)</option>
+                  <option value="PPKI">PPKI</option>
+                </select>
+              </div>
+              <div class="fld" style="margin:0;min-width:140px;">
+                <label>Status</label>
+                <select id="adm-filter-status" onchange="renderAdminMonitor()">
+                  <option value="ALL">Semua Status</option>
+                  <option value="Hadir">Hadir</option>
+                  <option value="Lewat">Lewat</option>
+                  <option value="SPECIAL">Cuti / Urusan Rasmi</option>
+                  <option value="Belum Direkod">Belum Direkod</option>
+                  <option value="Cuti Bersebab">Tidak Hadir (Cuti Bersebab)</option>
+                  <option value="Tidak Hadir (Tidak Bersebab)">Tidak Hadir (Tidak Bersebab)</option>
+                </select>
+              </div>
+              <div class="fld" style="margin:0;flex:1;min-width:180px;">
+                <label>Carian Nama / ID / Jawatan</label>
+                <input type="text" id="adm-search" placeholder="Cari nama, ID (G001/A001)..." oninput="renderAdminMonitor()" />
+              </div>
+            </div>
+            <button type="button" class="primary" onclick="exportCSV()">[&darr; EKSPORT CSV]</button>
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>NAMA WARGA</th>
+                <th>JAWATAN & GRED</th>
+                <th>KAT / SESI</th>
+                <th>MASUK</th>
+                <th>KELUAR</th>
+                <th>STATUS</th>
+                <th>TINDAKAN</th>
+              </tr>
+            </thead>
+            <tbody id="adm-monitor-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODUL ADMIN 02: DIREKTORI AKAUN GMAIL -->
+      <section id="admpanel-directory" class="hidden">
+        <div class="g2">
+          <div class="box">
+            <div class="box-head">
+              <strong class="mono">DAFTAR / KEMASKINI AKAUN GMAIL</strong>
+              <span class="bdg info">TAB: USERS</span>
+            </div>
+            <form onsubmit="saveUserRecord(event)">
+              <div class="g2" style="gap:8px;">
+                <div class="fld">
+                  <label>ID Sistem (cth: G001 / A001) *</label>
+                  <input type="text" id="dir-id" required placeholder="G117" />
+                </div>
+                <div class="fld">
+                  <label>Peranan Sistem *</label>
+                  <select id="dir-role">
+                    <option value="teacher">teacher (Guru / AKP)</option>
+                    <option value="admin">admin (Pentadbir / KPT)</option>
+                    <option value="developer">developer (Dev Telemetry)</option>
+                  </select>
+                </div>
+              </div>
+              <div class="fld">
+                <label>Nama Penuh *</label>
+                <input type="text" id="dir-name" required placeholder="NAMA PENUH HURUF BESAR" />
+              </div>
+              <div class="fld">
+                <label>Alamat Gmail Rasmi / Peribadi *</label>
+                <input type="email" id="dir-email" required placeholder="nama.guru@gmail.com" />
+              </div>
+              <div class="g2" style="gap:8px;">
+                <div class="fld">
+                  <label>Jawatan & Gred</label>
+                  <input type="text" id="dir-pos" placeholder="Guru Akademik Biasa (DG10)" />
+                </div>
+                <div class="fld">
+                  <label>Kategori & Sesi</label>
+                  <select id="dir-cat">
+                    <option value="GURU|PG">GURU — Sesi Pagi (PG)</option>
+                    <option value="GURU|PTG">GURU — Sesi Petang (PTG)</option>
+                    <option value="GURU|PPKI">GURU — PPKI</option>
+                    <option value="AKP|PG">AKP — Pejabat / Makmal</option>
+                  </select>
+                </div>
+              </div>
+              <button type="submit" class="primary" style="width:100%;">SIMPAN KE DIREKTORI SEKOLAH</button>
+            </form>
+          </div>
+
+          <div class="box">
+            <div class="box-head">
+              <strong class="mono">IMPORT PUKAL & EKSPORT JADUAL USERS</strong>
+              <span class="bdg">GOOGLE SHEETS SYNC</span>
+            </div>
+            <p class="mut" style="font-size:12px;margin-bottom:10px;">
+              Tampal senarai CSV format <code>ID,EMAIL,NAMA,ROLE,JAWATAN</code> untuk mengemas kini alamat Gmail guru secara pukal, atau muat turun templat 130 warga sedia ada.
+            </p>
+            <div class="fld">
+              <label>Input CSV Pukal (Satu baris setiap pengguna)</label>
+              <textarea id="bulk-csv-input" rows="5" placeholder="G001,pengetua.jugra@gmail.com,MOHD NAUDI HAQQI BIN AHMAD,admin,Pengetua (DG13)"></textarea>
+            </div>
+            <div class="fld">
+              <label>Atau Pilih Fail CSV Daripada Peranti</label>
+              <input type="file" id="bulk-file" accept=".csv,text/csv" onchange="importBulkFile(event)" />
+            </div>
+            <div class="g2" style="gap:8px;">
+              <button type="button" class="primary" onclick="processBulkCSV()">IMPORT CSV PUKAL</button>
+              <button type="button" onclick="exportUsersTemplateCSV()">MUAT TURUN TEMPLAT 130 WARGA</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="box" style="margin-bottom:8px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong class="mono">SENARAI DIREKTORI WARGA (<span id="dir-count">130</span> REKOD)</strong>
+            <input type="text" id="dir-search" placeholder="Tapis nama, ID, jawatan atau Gmail..." oninput="renderDirectoryTable()" style="max-width:300px;width:100%;" />
+          </div>
+        </div>
+
+        <div class="tbl-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>NAMA</th>
+                <th>ALAMAT GMAIL</th>
+                <th>JAWATAN</th>
+                <th>PERANAN</th>
+                <th>AKSI</th>
+              </tr>
+            </thead>
+            <tbody id="adm-dir-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- MODUL ADMIN 03: CMS PORTAL SEKOLAH -->
+      <section id="admpanel-cms" class="hidden">
+        <div class="g2">
+          <div class="box">
+            <div class="box-head">
+              <strong class="mono">KONFIGURASI IDENTITI & POLISI MASA</strong>
+              <span class="bdg">CMS_CONFIG</span>
+            </div>
+            <form onsubmit="saveCMSConfig(event)">
+              <div class="fld">
+                <label>Nama Rasmi Sekolah *</label>
+                <input type="text" id="cms-school-name" value="SEKOLAH MENENGAH KEBANGSAAN JUGRA" required />
+              </div>
+              <div class="fld">
+                <label>Kod Sekolah (KPM) *</label>
+                <input type="text" id="cms-school-code" value="BEA1066" required />
+              </div>
+              <div class="g2" style="gap:8px;">
+                <div class="fld">
+                  <label>Waktu Masuk Rasmi (PG)</label>
+                  <input type="time" id="cms-time-in" value="07:30" required />
+                </div>
+                <div class="fld">
+                  <label>Waktu Pulang Rasmi (PG)</label>
+                  <input type="time" id="cms-time-out" value="14:30" required />
+                </div>
+              </div>
+              <div class="g2" style="gap:8px;">
+                <div class="fld">
+                  <label>Waktu Masuk Rasmi (PTG) — sahkan dengan pentadbir</label>
+                  <input type="time" id="cms-time-in-ptg" value="12:30" required />
+                </div>
+                <div class="fld">
+                  <label>Waktu Pulang Rasmi (PTG)</label>
+                  <input type="time" id="cms-time-out-ptg" value="18:30" required />
+                </div>
+              </div>
+              <p class="mut" style="font-size:11px;">Guru PTG (41 orang) dinilai Lewat berdasarkan waktu PTG di atas — bukan 07:30 AM. PPKI (12 orang, semuanya sesi PG) guna waktu PG.</p>
+              <div class="mono" id="cms-pol-summary" style="font-size:12px;margin-bottom:12px;"></div>
+              <button type="submit" class="primary" style="width:100%;">SIMPAN TETAPAN CMS</button>
+            </form>
+          </div>
+
+          <div class="box">
+            <div class="box-head">
+              <strong class="mono">PENERBITAN BULETIN PENGUMUMAN GURU</strong>
+              <span class="bdg err">LIVE KE PORTAL GURU</span>
+            </div>
+            <form onsubmit="publishCMSAnnouncement(event)">
+              <div class="fld">
+                <label>Tajuk Pengumuman Rasmi *</label>
+                <input type="text" id="cms-ann-title" required placeholder="Contoh: Taklimat Pengurusan Kurikulum Bil. 4/2026" />
+              </div>
+              <div class="fld">
+                <label>Kandungan Pemakluman *</label>
+                <textarea id="cms-ann-body" rows="4" required placeholder="Masukkan butiran tarikh, masa, tempat dan tindakan guru..."></textarea>
+              </div>
+              <button type="submit" class="primary" style="width:100%;">TERBITKAN PENGUMUMAN SEKARANG</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="box" id="printable-qr-poster">
+          <div class="box-head">
+            <strong class="mono">POSTER QR DAFTAR KEHADIRAN (SKGD)</strong>
+            <span class="bdg ok">BOLEH CETAK</span>
+          </div>
+          <h3 style="color:var(--fg);font-size:16px;">SMK JUGRA (BEA1066)</h3>
+          <p class="mut" style="font-size:12px;">Imbas kod di bawah dengan kamera telefon, kemudian pilih nama &amp; sahkan rekod kehadiran.</p>
+          <div id="qr-canvas-box"><span class="mono mut" style="font-size:12px;color:#333;">QR dimuatkan di sini…</span></div>
+          <div class="mono" id="qr-url-text" style="font-size:11px;word-break:break-all;"></div>
+          <div class="mono" style="font-size:11px;margin-top:6px;">TOKEN: <strong id="qr-token-text">-</strong></div>
+        </div>
+        <div class="ct" style="margin-bottom:12px;">
+          <button type="button" onclick="renderQRPoster()">[MUAT SEMULA QR]</button>
+          <button type="button" onclick="regenerateQRToken()">[JANA TOKEN BAHARU]</button>
+          <button type="button" class="primary" onclick="printQRPoster()">[CETAK POSTER]</button>
+        </div>
+        <p class="mut" style="font-size:11px;margin-bottom:16px;">Token QR menghalang imbasan lama disalahgunakan. Pustaka QR dimuatkan sekali secara lazy-load sahaja apabila poster dibuka; tanpa internet, URL penuh tetap dipaparkan untuk ditaip/dikongsi. Hostkan fail ini di HTTPS untuk QR berfungsi pada telefon warga.</p>
+      </section>
+
+      <!-- MODUL ADMIN 04: LAPOR INSIDEN KE DEVELOPER -->
+      <section id="admpanel-incident" class="hidden w-narrow">
+        <div class="box">
+          <div class="box-head">
+            <strong class="mono">HANTAR TIKET INSIDEN TEKNIKAL KE DEV CONSOLE</strong>
+            <span class="bdg warn">TELEMETRY BRIDGE</span>
+          </div>
+          <form onsubmit="submitAdminIncident(event)">
+            <div class="fld">
+              <label>Kategori Insiden</label>
+              <select id="inc-cat">
+                <option value="SYNC_LATENCY">Kelewatan Penyegerakan Google Sheets</option>
+                <option value="AUTH_GMAIL">Isu Pengesahan Akaun Gmail Guru</option>
+                <option value="DATA_CORRECTION">Permintaan Audit Rekod Kehadiran</option>
+                <option value="SYSTEM_ENHANCEMENT">Cadangan Penambahbaikan Sistem</option>
+              </select>
+            </div>
+            <div class="fld">
+              <label>Huraian Terperinci *</label>
+              <textarea id="inc-detail" rows="4" required placeholder="Nyatakan nama guru terlibat, masa kejadian dan paparan ralat..."></textarea>
+            </div>
+            <button type="submit" class="primary" style="width:100%;">HANTAR KE KONSOL DEVELOPER</button>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <!-- =====================================================================
+         03. WORKSPACE DEV (FULL-SUITE TELEMETRY, AUDIT & BACKEND GENERATOR)
+         ===================================================================== -->
+    <main id="view-dev" class="hidden">
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
+        <div>
+          <h1>DEV CONSOLE // FULL-SUITE</h1>
+          <p class="sub" style="margin-bottom:8px;">Telemetri Masa Nyata, Audit Intrusi Gmail, Diagnostik PWA & Kod Backend Code.gs</p>
+        </div>
+        <div class="ct" style="margin-bottom:8px;">
+          <button type="button" onclick="enterWorkspace('staff')">TUKAR KE STAFF</button>
+          <button type="button" onclick="enterWorkspace('admin')">TUKAR KE ADMIN</button>
+        </div>
+      </div>
+
+
+      <!-- GENERAL DASHBOARD: indikator kesihatan semua fungsi (dijana ikut keadaan sebenar) -->
+      <div class="box" style="border-left:4px solid var(--ok);">
+        <div class="box-head">
+          <strong class="mono">GENERAL DASHBOARD — STATUS SISTEM</strong>
+          <span class="bdg ok" id="sys-overview-badge">MENYEMAK…</span>
+        </div>
+        <div class="mono mut" id="sys-lastcheck" style="font-size:11px;">Indikator dijana automatik mengikut fungsi sebenar sistem.</div>
+        <div class="sys-grid" id="sys-indicators"></div>
+        <div class="sys-legend">
+          <span><span class="sys-dot ok"></span>HIJAU = OK / BERFUNGSI</span>
+          <span><span class="sys-dot warn"></span>OREN = AMARAN / PERLU PERHATIAN</span>
+          <span><span class="sys-dot err"></span>MERAH = ERROR / RALAT</span>
+          <span><span class="sys-dot idle"></span>HITAM = IDLE / TIDAK DIKONFIGURASI</span>
+        </div>
+      </div>
+
+      <!-- SECTION KHAS: AKP / PENTADBIR -->
+      <div class="box" style="border-left:4px solid var(--warn);">
+        <div class="box-head">
+          <strong class="mono">SECTION KHAS — AKP / PENTADBIR</strong>
+          <span class="bdg warn">MONITOR ADMIN</span>
+        </div>
+        <p class="mut" style="font-size:12px;margin-bottom:6px;">Fungsi portal pentadbir: Pemantauan Harian &amp; Eksport CSV, Direktori Gmail 130 warga, CMS Portal Sekolah, dan Lapor Insiden ke Dev. Status dijana daripada data semasa.</p>
+        <div class="sys-grid" id="dev-admin-dash"></div>
+      </div>
+
+      <!-- SECTION KHAS: STAFF / GURU -->
+      <div class="box" style="border-left:4px solid var(--info);">
+        <div class="box-head">
+          <strong class="mono">SECTION KHAS — STAFF / GURU</strong>
+          <span class="bdg info">MONITOR PORTAL GURU</span>
+        </div>
+        <p class="mut" style="font-size:12px;margin-bottom:6px;">Fungsi portal staff/guru: Terminal Masa Nyata, Daftar Masuk/Keluar, Status Khas (CRK/MC/Kursus/Urusan Rasmi), Log Peribadi, Buletin CMS, Takwim dan QR.</p>
+        <div class="sys-grid" id="dev-staff-dash"></div>
+      </div>
+
+      <!-- Sub-Navigasi Dev Full-Suite -->
+      <div class="tabs">
+        <button type="button" id="devtab-telemetry" class="on" onclick="switchDevTab('telemetry')">01. TELEMETRY & INTRUSION STREAM</button>
+        <button type="button" id="devtab-backend" onclick="switchDevTab('backend')">02. BACKEND CODE.GS & SCHEMA</button>
+        <button type="button" id="devtab-diag" onclick="switchDevTab('diag')">03. DIAGNOSTIK PWA & STORAN</button>
+      </div>
+
+      <!-- DEV MODUL 01: TELEMETRY STREAM -->
+      <section id="devpanel-telemetry">
+        <div class="st">
+          <div><span>JUMLAH LOG</span><b id="dev-kpi-total">0</b></div>
+          <div><span>BERJAYA (SUCCESS)</span><b id="dev-kpi-ok" class="ok">0</b></div>
+          <div><span>AKSES LUAR (DENIED)</span><b id="dev-kpi-denied" class="warn">0</b></div>
+          <div><span>RALAT / INSIDEN</span><b id="dev-kpi-err" class="acc">0</b></div>
+        </div>
+
+        <div class="box">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <div class="ct">
+              <button type="button" id="devf-ALL" class="on" onclick="setDevFilter('ALL')">ALL</button>
+              <button type="button" id="devf-SUCCESS" onclick="setDevFilter('SUCCESS')">SUCCESS</button>
+              <button type="button" id="devf-DENIED" onclick="setDevFilter('DENIED')">DENIED (INTRUSI)</button>
+              <button type="button" id="devf-ERROR" onclick="setDevFilter('ERROR')">ERROR / INSIDEN</button>
+            </div>
+            <div class="ct">
+              <input type="text" id="dev-search" placeholder="Tapis e-mel / peristiwa..." oninput="renderDevTelemetry()" style="padding:5px 10px;font-size:12px;" />
+              <button type="button" onclick="simulateIntrusionTest()">[UJI SEKATAN GMAIL LUAR]</button>
+              <button type="button" class="primary" onclick="pullRemoteTelemetry()">[TARIK GAS LOG]</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="g2">
+          <div class="tbl-wrap" style="max-height:460px;overflow-y:auto;">
+            <table>
+              <thead>
+                <tr>
+                  <th>MASA</th>
+                  <th>PELAKON</th>
+                  <th>PERISTIWA</th>
+                  <th>HASIL</th>
+                </tr>
+              </thead>
+              <tbody id="dev-logs-tbody"></tbody>
+            </table>
+          </div>
+
+          <div class="box" style="margin:0;">
+            <div class="box-head">
+              <strong class="mono">JSON PAYLOAD INSPECTOR</strong>
+              <span class="mono mut" style="font-size:11px;">KLIK BARIS LOG</span>
+            </div>
+            <pre class="term" id="dev-json-view">{
+  "engine": "e-HADIR-SMK-JUGRA-CORE",
+  "pollingInterval": "12000ms",
+  "instruction": "Klik mana-mana baris log di sebelah kiri untuk memeriksa butiran payload penuh."
+}</pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- DEV MODUL 02: BACKEND GOOGLE APPS SCRIPT (CODE.GS) -->
+      <section id="devpanel-backend" class="hidden">
+        <div class="box">
+          <div class="box-head">
+            <strong class="mono">GOOGLE APPS SCRIPT BACKEND (Code.gs) — SIAP DEPLOY</strong>
+            <div class="ct">
+              <button type="button" class="primary" onclick="copyCodeGs()">[SALIN CODE.GS]</button>
+              <button type="button" onclick="downloadCodeGs()">[MUAT TURUN Code.gs]</button>
+            </div>
+          </div>
+          <p class="mut" style="font-size:12px;margin-bottom:10px;">
+            Skrip ini menguruskan pengesahan kriptografi Google ID Token (JWT), pengasingan data pelayan mengikut peranan (Staff/Guru vs Pentadbir vs Dev), CMS Google Sheets, dan log audit telemetri.
+          </p>
+          <pre class="term" id="codegs-source"></pre>
+        </div>
+      </section>
+
+      <!-- DEV MODUL 03: DIAGNOSTIK PWA & STORAN -->
+      <section id="devpanel-diag" class="hidden">
+        <div class="st">
+          <div><span>PROTOKOL</span><b id="diag-proto" style="font-size:18px;">-</b></div>
+          <div><span>SERVICE WORKER</span><b id="diag-sw" style="font-size:18px;">-</b></div>
+          <div><span>SAIZ DATA WARGA</span><b id="diag-staff-bytes" style="font-size:18px;">-</b></div>
+        </div>
+
+        <div class="box">
+          <div class="box-head">
+            <strong class="mono">PENGURUSAN STORAN TEMPATAN & PENYELENGGARAAN</strong>
+            <button type="button" class="danger" onclick="resetAllLocalState()">[SET SEMULA DATA KEHADIRAN]</button>
+          </div>
+          <pre class="term" id="diag-dump"></pre>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: KONFIGURASI GOOGLE CLOUD OAUTH & APPS SCRIPT URL
+       ===================================================================== -->
+  <div id="modal-config" class="modal-bg">
+    <div class="modal-card">
+      <div class="box-head">
+        <strong class="mono">KONFIGURASI INFRASTRUKTUR GOOGLE</strong>
+        <button type="button" onclick="closeModal('modal-config')">[X]</button>
+      </div>
+      <form onsubmit="saveInfraConfig(event)">
+        <div class="fld">
+          <label>1. Google OAuth 2.0 Client ID</label>
+          <input type="text" id="cfg-client-id" placeholder="1234567890-xxxxx.apps.googleusercontent.com" />
+        </div>
+        <div class="fld">
+          <label>2. Google Apps Script Web App URL (Deployment /exec)</label>
+          <input type="url" id="cfg-gas-url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:8px;margin-top:16px;">
+          <button type="button" class="danger" onclick="clearInfraConfig()">PADAM KONFIG</button>
+          <div class="ct">
+            <button type="button" onclick="closeModal('modal-config')">BATAL</button>
+            <button type="submit" class="primary">SIMPAN & AKTIFKAN</button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       MODAL: KEMAS KINI STATUS KEHADIRAN OLEH PENTADBIR
+       ===================================================================== -->
+  <div id="modal-override" class="modal-bg">
+    <div class="modal-card">
+      <div class="box-head">
+        <strong class="mono">KEMAS KINI STATUS KEHADIRAN WARGA</strong>
+        <button type="button" onclick="closeModal('modal-override')">[X]</button>
+      </div>
+      <form onsubmit="submitAdminOverride(event)">
+        <input type="hidden" id="ovr-id" />
+        <div class="box" style="padding:10px;margin-bottom:12px;">
+          <div id="ovr-name" style="font-weight:700;"></div>
+          <div id="ovr-meta" class="mono mut" style="font-size:11px;"></div>
+        </div>
+        <div class="fld">
+          <label>Status Baharu</label>
+          <select id="ovr-status">
+            <option value="Hadir">Hadir</option>
+            <option value="Lewat">Lewat</option>
+            <option value="Urusan Rasmi">Urusan Rasmi</option>
+            <option value="Kursus / Bengkel">Kursus / Bengkel</option>
+            <option value="CRK">CRK</option>
+            <option value="Cuti Sakit (MC)">Cuti Sakit (MC)</option>
+            <option value="Cuti Bersebab">Tidak Hadir — Cuti Bersebab (diluluskan/kecemasan)</option>
+            <option value="Tidak Hadir (Tidak Bersebab)">Tidak Hadir (Tidak Bersebab)</option>
+          </select>
+        </div>
+        <div class="fld">
+          <label>Catatan Pengesahan Pentadbir *</label>
+          <input type="text" id="ovr-remark" required placeholder="Sebab perubahan / pengesahan pentadbir" />
+        </div>
+        <div style="display:flex;justify-content:flex-end;gap:8px;">
+          <button type="button" onclick="closeModal('modal-override')">BATAL</button>
+          <button type="submit" class="primary">SAHKAN PERUBAHAN</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div id="toast-box"></div>
+
+<script type="text/plain" id="codegs-plain">
+/**
+ * ============================================================================
+ * BACKEND GOOGLE APPS SCRIPT — e-HADIR SMK JUGRA (BEA1066)
+ * ============================================================================
+ * Seni Bina Keselamatan & Data:
+ * 1. Pengesahan Google ID Token (JWT) melalui Google TokenInfo API.
+ * 2. Kawalan Akses Berasaskan Peranan (RBAC):
+ *    - "teacher"   : Hanya boleh membaca/menulis rekod kehadiran miliknya sendiri.
+ *    - "admin"     : Mengurus direktori Gmail, memantau kehadiran & CMS sekolah.
+ *    - "developer" : Mengakses strim telemetri, audit keselamatan & ralat.
+ * 3. Pengesanan Cubaan Akses Luar (Intrusion Detection):
+ *    - Gmail yang tidak wujud dalam tab "Users" disekat serta-merta dan
+ *      direkodkan sebagai SECURITY_ALERT / DENIED dalam TelemetryLogs.
+ *
+ * Tab Google Sheets yang dijangka:
+ * - Users          : id | email | name | role | position | createdAt | category | session | ppki
+ *                    (import Users_SEED_130.csv untuk 130 warga SMK Jugra)
+ * - Attendance     : recordId | email | date | checkIn | checkOut | status | remark | updatedAt
+ * - CMS_Config     : key | value   (identiti sekolah, polisi masa, pengumuman, qrToken)
+ * - TelemetryLogs  : logId | timestamp | actorEmail | actorRole | category | eventName | outcome | details
+ *
+ * Langkah deploy ringkas: lihat README.md dalam folder ini.
+ * ============================================================================
+ */
+
+const SHEETS = {
+  USERS: 'Users',
+  ATTENDANCE: 'Attendance',
+  CMS: 'CMS_Config',
+  TELEMETRY: 'TelemetryLogs'
+};
+
+/**
+ * Mencipta struktur pangkalan data Google Sheets secara automatik.
+ * Jika tab Users kosong, pemilik spreadsheet didaftarkan sebagai admin pertama.
+ */
+function initializeDatabase() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+
+  let userSheet = ss.getSheetByName(SHEETS.USERS);
+  if (!userSheet) {
+    userSheet = ss.insertSheet(SHEETS.USERS);
+    userSheet.appendRow(['id', 'email', 'name', 'role', 'position', 'createdAt', 'category', 'session', 'ppki']);
+    userSheet.getRange('A1:I1').setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
+
+    const ownerEmail = Session.getEffectiveUser().getEmail().toLowerCase();
+    if (ownerEmail) {
+      userSheet.appendRow(['ADM-001', ownerEmail, 'Pentadbir Utama', 'admin', 'Pentadbir Sistem', new Date().toISOString(), 'AKP', 'PG', false]);
+    }
+  }
+
+  let attSheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  if (!attSheet) {
+    attSheet = ss.insertSheet(SHEETS.ATTENDANCE);
+    attSheet.appendRow(['recordId', 'email', 'date', 'checkIn', 'checkOut', 'status', 'remark', 'updatedAt']);
+    attSheet.getRange('A1:H1').setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
+  }
+
+  let cmsSheet = ss.getSheetByName(SHEETS.CMS);
+  if (!cmsSheet) {
+    cmsSheet = ss.insertSheet(SHEETS.CMS);
+    cmsSheet.appendRow(['key', 'value']);
+    cmsSheet.appendRow(['schoolName', 'SEKOLAH MENENGAH KEBANGSAAN JUGRA']);
+    cmsSheet.appendRow(['schoolCode', 'BEA1066']);
+    cmsSheet.appendRow(['officialTimeIn', '07:30']);
+    cmsSheet.appendRow(['officialTimeOut', '14:30']);
+    cmsSheet.appendRow(['officialTimeInPTG', '12:30']);
+    cmsSheet.appendRow(['officialTimeOutPTG', '18:30']);
+    cmsSheet.appendRow(['announcementTitle', 'Pemakluman Rekod Kehadiran Digital e-Hadir SMK Jugra']);
+    cmsSheet.appendRow(['announcementBody', 'Semua guru sesi pagi (PG), sesi petang (PTG), PPKI dan AKP dimohon merekodkan kehadiran masuk dan pulang tepat pada waktunya.']);
+    cmsSheet.appendRow(['announcementDate', '']);
+    cmsSheet.appendRow(['qrToken', 'JUGRA-2026-A1']);
+    cmsSheet.getRange('A1:B1').setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
+  }
+
+  let logSheet = ss.getSheetByName(SHEETS.TELEMETRY);
+  if (!logSheet) {
+    logSheet = ss.insertSheet(SHEETS.TELEMETRY);
+    logSheet.appendRow(['logId', 'timestamp', 'actorEmail', 'actorRole', 'category', 'eventName', 'outcome', 'details']);
+    logSheet.getRange('A1:H1').setFontWeight('bold').setBackground('#0f172a').setFontColor('#ffffff');
+  }
+
+  return ss;
+}
+
+/**
+ * Mengesahkan Google ID Token (JWT) terus dengan pelayan Google.
+ * Mengelakkan pemalsuan identiti e-mel dari pihak klien.
+ * Pilihan: tetapkan Script Property CLIENT_ID untuk semakan aud tambahan.
+ */
+function verifyGoogleToken(idToken) {
+  if (!idToken) {
+    throw new Error('Token pengesahan Google tiada.');
+  }
+  const url = 'https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(idToken);
+  const response = UrlFetchApp.fetch(url, { muteHttpExceptions: true });
+  const code = response.getResponseCode();
+
+  if (code !== 200) {
+    throw new Error('Token Google tidak sah atau telah tamat tempoh.');
+  }
+
+  const payload = JSON.parse(response.getContentText());
+  if (!payload.email || payload.email_verified !== 'true') {
+    throw new Error('Akaun Gmail belum disahkan oleh Google.');
+  }
+
+  const expectedClientId = PropertiesService.getScriptProperties().getProperty('CLIENT_ID');
+  if (expectedClientId && payload.aud && payload.aud !== expectedClientId) {
+    throw new Error('Token Google tidak dikeluarkan untuk aplikasi ini (aud mismatch).');
+  }
+
+  return {
+    email: String(payload.email).toLowerCase().trim(),
+    googleName: payload.name || '',
+    picture: payload.picture || ''
+  };
+}
+
+/**
+ * Merekodkan setiap aktiviti, ralat & cubaan akses luar ke tab TelemetryLogs.
+ */
+function writeTelemetry(ss, actorEmail, actorRole, category, eventName, outcome, details) {
+  const sheet = ss.getSheetByName(SHEETS.TELEMETRY);
+  const logId = 'LOG-' + Date.now() + '-' + Math.floor(Math.random() * 1000);
+  sheet.appendRow([
+    logId,
+    new Date().toISOString(),
+    actorEmail || 'ANONYMOUS',
+    actorRole || 'UNVERIFIED',
+    category,
+    eventName,
+    outcome,
+    details || ''
+  ]);
+}
+
+/** Ujian kesihatan endpoint (GET). */
+function doGet() {
+  return ContentService
+    .createTextOutput(JSON.stringify({ success: true, data: { status: 'OK', system: 'e-HADIR-SMK-JUGRA-BEA1066' } }))
+    .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * Titik Masuk Utama Permintaan POST
+ */
+function doPost(e) {
+  const lock = LockService.getScriptLock();
+  const locked = lock.tryLock(10000);
+
+  let ss = null;
+  let verifiedGoogle = null;
+  let registeredUser = null;
+  let action = 'UNKNOWN';
+
+  try {
+    ss = initializeDatabase();
+    const request = JSON.parse(e.postData.contents);
+    action = request.action;
+    const payload = request.payload || {};
+    const clientMeta = request.clientMeta || {};
+
+    // 1. Sahkan Identiti Gmail melalui Google Server
+    verifiedGoogle = verifyGoogleToken(request.idToken);
+
+    // 2. Semak pendaftaran Gmail dalam pangkalan data sekolah
+    const userSheet = ss.getSheetByName(SHEETS.USERS);
+    const userRows = userSheet.getDataRange().getValues();
+    for (let i = 1; i < userRows.length; i++) {
+      if (String(userRows[i][1]).toLowerCase().trim() === verifiedGoogle.email) {
+        registeredUser = {
+          id: userRows[i][0],
+          email: userRows[i][1],
+          name: userRows[i][2],
+          role: userRows[i][3],
+          position: userRows[i][4],
+          category: userRows[i][6] || '',
+          session: userRows[i][7] || '',
+          ppki: userRows[i][8] === true || userRows[i][8] === 'TRUE',
+          picture: verifiedGoogle.picture
+        };
+        break;
+      }
+    }
+
+    // Jika Gmail tidak berdaftar -> Sekat & Rekod sebagai Cubaan Akses Luar (DENIED)
+    if (!registeredUser) {
+      writeTelemetry(
+        ss,
+        verifiedGoogle.email,
+        'UNAUTHORIZED',
+        'SECURITY_ALERT',
+        'UNAUTHORIZED_GMAIL_ACCESS_ATTEMPT',
+        'DENIED',
+        'Cubaan akses menggunakan akaun luar (' + verifiedGoogle.googleName + '). Peranti: ' + (clientMeta.userAgent || '-')
+      );
+      throw new Error('Akses ditolak. Akaun ' + verifiedGoogle.email + ' tidak didaftarkan dalam sistem sekolah.');
+    }
+
+    let resultData = null;
+
+    switch (action) {
+      case 'VERIFY_GOOGLE_LOGIN':
+        writeTelemetry(ss, registeredUser.email, registeredUser.role, 'AUTH', 'GMAIL_LOGIN_VERIFIED', 'SUCCESS', 'Log masuk berjaya (' + (clientMeta.timezone || '-') + ')');
+        resultData = { user: registeredUser };
+        break;
+
+      case 'FETCH_WORKSPACE_DATA':
+        resultData = handleFetchWorkspace(ss, registeredUser);
+        break;
+
+      case 'TEACHER_CHECK_IN':
+        resultData = handleTeacherCheckIn(ss, registeredUser, payload.remark);
+        break;
+
+      case 'TEACHER_CHECK_OUT':
+        resultData = handleTeacherCheckOut(ss, registeredUser, payload.remark);
+        break;
+
+      case 'TEACHER_SUBMIT_LEAVE':
+        resultData = handleTeacherLeave(ss, registeredUser, payload);
+        break;
+
+      case 'ADMIN_SAVE_USER':
+        enforceRole(registeredUser, ['admin', 'developer']);
+        resultData = handleAdminSaveUser(ss, registeredUser, payload);
+        break;
+
+      case 'ADMIN_BULK_SAVE_USERS':
+        enforceRole(registeredUser, ['admin', 'developer']);
+        resultData = handleAdminBulkSaveUsers(ss, registeredUser, payload.users || []);
+        break;
+
+      case 'ADMIN_DELETE_USER':
+        enforceRole(registeredUser, ['admin', 'developer']);
+        resultData = handleAdminDeleteUser(ss, registeredUser, payload);
+        break;
+
+      case 'ADMIN_SET_ATTENDANCE':
+        enforceRole(registeredUser, ['admin', 'developer']);
+        resultData = handleAdminSetAttendance(ss, registeredUser, payload);
+        break;
+
+      case 'ADMIN_SAVE_CMS_CONFIG':
+        enforceRole(registeredUser, ['admin']);
+        resultData = handleAdminSaveCMS(ss, registeredUser, payload);
+        break;
+
+      case 'ADMIN_PUBLISH_ANNOUNCEMENT':
+        enforceRole(registeredUser, ['admin']);
+        resultData = handleAdminPublishAnnouncement(ss, registeredUser, payload);
+        break;
+
+      case 'RECORD_TELEMETRY':
+        writeTelemetry(ss, registeredUser.email, registeredUser.role, payload.category, payload.eventName, payload.outcome, payload.details);
+        resultData = { recorded: true };
+        break;
+
+      case 'FETCH_TELEMETRY':
+        enforceRole(registeredUser, ['developer']);
+        resultData = handleFetchTelemetry(ss);
+        break;
+
+      default:
+        throw new Error('Operasi API tidak sah: ' + action);
+    }
+
+    return ContentService
+      .createTextOutput(JSON.stringify({ success: true, data: resultData }))
+      .setMimeType(ContentService.MimeType.JSON);
+
+  } catch (err) {
+    if (ss && registeredUser) {
+      writeTelemetry(ss, registeredUser.email, registeredUser.role, 'SYSTEM_ERROR', 'ACTION_' + action + '_FAILED', 'ERROR', err.message);
+    } else if (ss && verifiedGoogle) {
+      writeTelemetry(ss, verifiedGoogle.email, 'UNAUTHORIZED', 'SYSTEM_ERROR', 'ACTION_' + action + '_FAILED', 'ERROR', err.message);
+    }
+    return ContentService
+      .createTextOutput(JSON.stringify({ success: false, error: err.message }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } finally {
+    if (locked) lock.releaseLock();
+  }
+}
+
+/**
+ * Penguatkuasaan Kawalan Akses Peranan (RBAC)
+ */
+function enforceRole(user, allowedRoles) {
+  if (!allowedRoles.includes(user.role)) {
+    throw new Error('Pelanggaran polisi keselamatan: Peranan "' + user.role + '" tidak dibenarkan melaksanakan tindakan ini.');
+  }
+}
+
+/** Paparan masa 12-jam AM/PM untuk mesej telemetri (data Attendance kekal HH:mm 24-jam). */
+function formatTime12(hhmm) {
+  if (!hhmm) return '-';
+  const parts = String(hhmm).split(':');
+  const h = parseInt(parts[0], 10) || 0;
+  const suffix = h >= 12 ? 'PM' : 'AM';
+  const h12 = h % 12 || 12;
+  return String(h12).padStart(2, '0') + ':' + String(parts[1] || '00').padStart(2, '0') + ' ' + suffix;
+}
+
+/** Baca CMS_Config sebagai objek key->value. */
+function readCMS(ss) {
+  const cmsRows = ss.getSheetByName(SHEETS.CMS).getDataRange().getValues();
+  const cms = {};
+  cmsRows.slice(1).forEach(r => { if (r[0]) cms[r[0]] = r[1]; });
+  return cms;
+}
+
+/** Waktu masuk rasmi mengikut sesi pengguna (PTG berasingan daripada PG). */
+function officialTimeInFor(ss, user) {
+  const cms = readCMS(ss);
+  if (user && user.session === 'PTG') {
+    return cms.officialTimeInPTG || '12:30';
+  }
+  return cms.officialTimeIn || '07:30';
+}
+
+/**
+ * Pengambilan Data Terasing Mengikut Peranan:
+ * - Guru hanya menerima rekod miliknya sendiri (Privasi Data).
+ * - Admin & Developer menerima data keseluruhan.
+ */
+function handleFetchWorkspace(ss, user) {
+  const cms = readCMS(ss);
+  const tz = Session.getScriptTimeZone();
+
+  const attRows = ss.getSheetByName(SHEETS.ATTENDANCE).getDataRange().getValues();
+  let attendance = attRows.slice(1).map(r => ({
+    recordId: r[0],
+    email: r[1],
+    date: r[2] instanceof Date ? Utilities.formatDate(r[2], tz, 'yyyy-MM-dd') : String(r[2]),
+    checkIn: String(r[3] || ''),
+    checkOut: String(r[4] || ''),
+    status: r[5],
+    remark: r[6] || ''
+  }));
+
+  if (user.role === 'teacher') {
+    attendance = attendance.filter(a => String(a.email).toLowerCase() === String(user.email).toLowerCase());
+    return { users: [], attendance, cms };
+  }
+
+  const userRows = ss.getSheetByName(SHEETS.USERS).getDataRange().getValues();
+  const users = userRows.slice(1).map(r => ({
+    id: r[0],
+    email: r[1],
+    name: r[2],
+    role: r[3],
+    position: r[4],
+    category: r[6] || '',
+    session: r[7] || '',
+    ppki: r[8] === true || r[8] === 'TRUE'
+  }));
+
+  return { users, attendance, cms };
+}
+
+/**
+ * Operasi Guru: Daftar Masuk (Check-In) — status ikut sesi (PG/AKP/PPKI vs PTG).
+ */
+function handleTeacherCheckIn(ss, user, remark) {
+  const tz = Session.getScriptTimeZone();
+  const now = new Date();
+  const today = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+  const currentTime = Utilities.formatDate(now, tz, 'HH:mm');
+
+  const officialIn = officialTimeInFor(ss, user);
+  const status = currentTime > officialIn ? 'Lewat' : 'Hadir';
+  const sheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  const rows = sheet.getDataRange().getValues();
+
+  for (let i = 1; i < rows.length; i++) {
+    const rowDate = rows[i][2] instanceof Date ? Utilities.formatDate(rows[i][2], tz, 'yyyy-MM-dd') : String(rows[i][2]);
+    if (String(rows[i][1]).toLowerCase() === String(user.email).toLowerCase() && rowDate === today) {
+      throw new Error('Rekod kehadiran anda untuk hari ini sudah wujud.');
+    }
+  }
+
+  const recordId = 'ATT-' + Date.now();
+  sheet.appendRow([recordId, user.email, today, currentTime, '', status, remark || '', now.toISOString()]);
+  writeTelemetry(ss, user.email, user.role, 'TEACHER_ACTION', 'CHECK_IN', 'SUCCESS', 'Masuk jam ' + formatTime12(currentTime) + ' (' + status + ')');
+  return { recordId, status, checkIn: currentTime };
+}
+
+/**
+ * Operasi Guru: Daftar Keluar (Check-Out)
+ */
+function handleTeacherCheckOut(ss, user, remark) {
+  const tz = Session.getScriptTimeZone();
+  const now = new Date();
+  const today = Utilities.formatDate(now, tz, 'yyyy-MM-dd');
+  const currentTime = Utilities.formatDate(now, tz, 'HH:mm');
+
+  const sheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  const rows = sheet.getDataRange().getValues();
+
+  for (let i = 1; i < rows.length; i++) {
+    const rowDate = rows[i][2] instanceof Date ? Utilities.formatDate(rows[i][2], tz, 'yyyy-MM-dd') : String(rows[i][2]);
+    if (String(rows[i][1]).toLowerCase() === String(user.email).toLowerCase() && rowDate === today) {
+      if (rows[i][4]) throw new Error('Anda telah merekodkan daftar keluar hari ini.');
+      const existingRemark = rows[i][6] ? String(rows[i][6]) : '';
+      const updatedRemark = remark ? (existingRemark ? existingRemark + ' | Keluar: ' + remark : remark) : existingRemark;
+
+      sheet.getRange(i + 1, 5).setValue(currentTime);
+      sheet.getRange(i + 1, 7).setValue(updatedRemark);
+      sheet.getRange(i + 1, 8).setValue(now.toISOString());
+
+      writeTelemetry(ss, user.email, user.role, 'TEACHER_ACTION', 'CHECK_OUT', 'SUCCESS', 'Keluar jam ' + formatTime12(currentTime));
+      return { checkOut: currentTime };
+    }
+  }
+  throw new Error('Sila rekodkan daftar masuk terlebih dahulu.');
+}
+
+/**
+ * Operasi Guru: Rekod Cuti / Urusan Rasmi
+ */
+function handleTeacherLeave(ss, user, payload) {
+  const tz = Session.getScriptTimeZone();
+  const sheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  const rows = sheet.getDataRange().getValues();
+
+  for (let i = 1; i < rows.length; i++) {
+    const rowDate = rows[i][2] instanceof Date ? Utilities.formatDate(rows[i][2], tz, 'yyyy-MM-dd') : String(rows[i][2]);
+    if (String(rows[i][1]).toLowerCase() === String(user.email).toLowerCase() && rowDate === payload.date) {
+      sheet.getRange(i + 1, 6, 1, 3).setValues([[payload.status, payload.remark, new Date().toISOString()]]);
+      writeTelemetry(ss, user.email, user.role, 'TEACHER_ACTION', 'SUBMIT_LEAVE', 'SUCCESS', payload.date + ': ' + payload.status);
+      return { updated: true };
+    }
+  }
+
+  sheet.appendRow(['ATT-' + Date.now(), user.email, payload.date, '', '', payload.status, payload.remark, new Date().toISOString()]);
+  writeTelemetry(ss, user.email, user.role, 'TEACHER_ACTION', 'SUBMIT_LEAVE', 'SUCCESS', payload.date + ': ' + payload.status);
+  return { created: true };
+}
+
+/** Cari baris Users mengikut id ATAU email (pulang -1 jika tiada). */
+function findUserRowIndex(rows, id, email) {
+  const targetId = id ? String(id).toLowerCase().trim() : '';
+  const targetEmail = email ? String(email).toLowerCase().trim() : '';
+  for (let i = 1; i < rows.length; i++) {
+    if (targetId && String(rows[i][0]).toLowerCase().trim() === targetId) return i;
+    if (targetEmail && String(rows[i][1]).toLowerCase().trim() === targetEmail) return i;
+  }
+  return -1;
+}
+
+/**
+ * Operasi Admin: Daftar / Kemas Kini Akaun Gmail (upsert mengikut id, kemudian email).
+ */
+function handleAdminSaveUser(ss, actor, payload) {
+  const sheet = ss.getSheetByName(SHEETS.USERS);
+  const rows = sheet.getDataRange().getValues();
+  const targetEmail = String(payload.email || '').toLowerCase().trim();
+  const idx = findUserRowIndex(rows, payload.id, targetEmail);
+
+  if (idx >= 0) {
+    sheet.getRange(idx + 1, 1, 1, 9).setValues([[
+      rows[idx][0],
+      targetEmail || rows[idx][1],
+      payload.name || rows[idx][2],
+      payload.role || rows[idx][3],
+      payload.position || rows[idx][4],
+      rows[idx][5] || new Date().toISOString(),
+      payload.category || rows[idx][6] || '',
+      payload.session || rows[idx][7] || '',
+      payload.ppki === true || payload.ppki === 'TRUE' || rows[idx][8] === true
+    ]]);
+    writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'UPDATE_USER', 'SUCCESS', 'Kemas kini akaun ' + (targetEmail || String(rows[idx][0])) + ' (' + (payload.role || rows[idx][3]) + ')');
+    return { updated: true, id: rows[idx][0] };
+  }
+
+  const prefix = payload.role === 'admin' ? 'ADM' : (payload.role === 'developer' ? 'DEV' : 'SMK');
+  const roleCount = rows.slice(1).filter(r => r[3] === payload.role).length + 1;
+  const newId = payload.id ? String(payload.id).toUpperCase().trim() : (prefix + '-' + String(roleCount).padStart(3, '0'));
+  sheet.appendRow([
+    newId,
+    targetEmail,
+    payload.name || '',
+    payload.role || 'teacher',
+    payload.position || '',
+    new Date().toISOString(),
+    payload.category || '',
+    payload.session || '',
+    payload.ppki === true || payload.ppki === 'TRUE'
+  ]);
+  writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'REGISTER_USER', 'SUCCESS', 'Daftar akaun baharu ' + targetEmail + ' sebagai ' + (payload.role || 'teacher'));
+  return { id: newId };
+}
+
+/** Import pukal pengguna (dipanggil oleh Import CSV Pukal dalam portal admin). */
+function handleAdminBulkSaveUsers(ss, actor, users) {
+  let saved = 0;
+  (users || []).forEach(u => {
+    if (!u || (!u.id && !u.email)) return;
+    handleAdminSaveUser(ss, actor, u);
+    saved++;
+  });
+  writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'BULK_SAVE_USERS', 'SUCCESS', 'Import pukal ' + saved + ' rekod pengguna');
+  return { saved };
+}
+
+/** Padam pengguna daripada direktori (mengikut id atau email). */
+function handleAdminDeleteUser(ss, actor, payload) {
+  const sheet = ss.getSheetByName(SHEETS.USERS);
+  const rows = sheet.getDataRange().getValues();
+  const idx = findUserRowIndex(rows, payload.id, payload.email || payload.targetEmail);
+  if (idx < 0) throw new Error('Pengguna tidak ditemui untuk dipadamkan.');
+  const removedId = rows[idx][0];
+  sheet.deleteRow(idx + 1);
+  writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'DELETE_USER', 'SUCCESS', 'Padam pengguna ' + removedId);
+  return { deleted: true, id: removedId };
+}
+
+/**
+ * Operasi Admin: Tetapkan / kemas kini status kehadiran seseorang warga
+ * untuk tarikh tertentu (butang UBAH). Payload: {staffId|email, date, status, remark, checkIn}
+ */
+function handleAdminSetAttendance(ss, actor, payload) {
+  const tz = Session.getScriptTimeZone();
+  const date = payload.date || Utilities.formatDate(new Date(), tz, 'yyyy-MM-dd');
+
+  // Kenal pasti email sasaran melalui tab Users (payload boleh beri staffId G001/A001)
+  const userRows = ss.getSheetByName(SHEETS.USERS).getDataRange().getValues();
+  const uIdx = findUserRowIndex(userRows, payload.staffId, payload.email);
+  if (uIdx < 0) throw new Error('Warga sasaran tidak ditemui dalam direktori Users.');
+  const targetEmail = String(userRows[uIdx][1]).toLowerCase().trim();
+  if (!targetEmail) throw new Error('Warga ' + userRows[uIdx][0] + ' belum mempunyai Gmail berdaftar; status tidak boleh diselaraskan ke Sheets.');
+
+  const sheet = ss.getSheetByName(SHEETS.ATTENDANCE);
+  const rows = sheet.getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const rowDate = rows[i][2] instanceof Date ? Utilities.formatDate(rows[i][2], tz, 'yyyy-MM-dd') : String(rows[i][2]);
+    if (String(rows[i][1]).toLowerCase() === targetEmail && rowDate === date) {
+      sheet.getRange(i + 1, 6, 1, 3).setValues([[payload.status, payload.remark || '', new Date().toISOString()]]);
+      if (payload.checkIn) sheet.getRange(i + 1, 4).setValue(payload.checkIn);
+      writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'SET_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' -> ' + payload.status);
+      return { updated: true };
+    }
+  }
+
+  sheet.appendRow(['ATT-' + Date.now(), targetEmail, date, payload.checkIn || '', '', payload.status, payload.remark || '', new Date().toISOString()]);
+  writeTelemetry(ss, actor.email, actor.role, 'ADMIN_ACTION', 'SET_ATTENDANCE', 'SUCCESS', targetEmail + ' ' + date + ' -> ' + payload.status + ' (baharu)');
+  return { created: true };
+}
+
+/**
+ * Operasi Admin: Kemas Kini Konfigurasi CMS Sekolah
+ */
+function handleAdminSaveCMS(ss, actor, payload) {
+  const sheet = ss.getSheetByName(SHEETS.CMS);
+  const rows = sheet.getDataRange().getValues();
+  const updates = {
+    schoolName: payload.schoolName,
+    schoolCode: payload.schoolCode,
+    officialTimeIn: payload.officialTimeIn,
+    officialTimeOut: payload.officialTimeOut,
+    officialTimeInPTG: payload.officialTimeInPTG,
+    officialTimeOutPTG: payload.officialTimeOutPTG,
+    qrToken: payload.qrToken
+  };
+
+  const existingKeys = {};
+  for (let i = 1; i < rows.length; i++) {
+    const key = rows[i][0];
+    existingKeys[key] = true;
+    if (updates[key] !== undefined && updates[key] !== null && updates[key] !== '') {
+      sheet.getRange(i + 1, 2).setValue(updates[key]);
+    }
+  }
+  Object.keys(updates).forEach(key => {
+    if (!existingKeys[key] && updates[key]) sheet.appendRow([key, updates[key]]);
+  });
+
+  writeTelemetry(ss, actor.email, actor.role, 'ADMIN_CMS', 'UPDATE_SCHOOL_CONFIG', 'SUCCESS', payload.schoolName + ' (' + payload.schoolCode + ')');
+  return { saved: true };
+}
+
+/**
+ * Operasi Admin: Terbitkan Pengumuman Rasmi Sekolah ke Portal Guru
+ */
+function handleAdminPublishAnnouncement(ss, actor, payload) {
+  const sheet = ss.getSheetByName(SHEETS.CMS);
+  const rows = sheet.getDataRange().getValues();
+  const todayStr = Utilities.formatDate(new Date(), Session.getScriptTimeZone(), 'dd/MM/yyyy HH:mm');
+  const updates = {
+    announcementTitle: payload.announcementTitle,
+    announcementBody: payload.announcementBody,
+    announcementDate: todayStr
+  };
+
+  for (let i = 1; i < rows.length; i++) {
+    const key = rows[i][0];
+    if (updates.hasOwnProperty(key)) {
+      sheet.getRange(i + 1, 2).setValue(updates[key]);
+    }
+  }
+
+  writeTelemetry(ss, actor.email, actor.role, 'ADMIN_CMS', 'PUBLISH_ANNOUNCEMENT', 'SUCCESS', payload.announcementTitle);
+  return { published: true };
+}
+
+/**
+ * Operasi Developer: Tarik 250 Log Telemetri Terkini
+ */
+function handleFetchTelemetry(ss) {
+  const sheet = ss.getSheetByName(SHEETS.TELEMETRY);
+  const rows = sheet.getDataRange().getValues();
+  if (rows.length <= 1) return [];
+
+  return rows.slice(1).reverse().slice(0, 250).map(r => ({
+    logId: r[0],
+    timestamp: r[1],
+    actorEmail: r[2],
+    actorRole: r[3],
+    category: r[4],
+    eventName: r[5],
+    outcome: r[6],
+    details: r[7]
+  }));
+}
+</script>
+
+  <!-- =====================================================================
+       CORE ENGINE SCRIPT
+       ===================================================================== -->
+  <script>
+    // 1. PANGKALAN DATA INDUK RASMI SMK JUGRA (116 GURU + 14 AKP = 130 WARGA)
+    const OFFICIAL_SMK_JUGRA_STAFF = [{"id": "G001", "name": "MOHD NAUDI HAQQI BIN AHMAD", "position": "Pengetua (DG13 (Memangku))", "category": "GURU", "session": "PG", "ppki": false, "role": "admin", "email": ""}, {"id": "G002", "name": "MOHD HAIROZI BIN MUHAMMAD", "position": "PK Pentadbiran (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "admin", "email": ""}, {"id": "G003", "name": "ABD RASID BIN PARLAN", "position": "PK Hal Ehwal Murid (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "admin", "email": ""}, {"id": "G004", "name": "WONG YONG GENG", "position": "PK Kokurikulum (DG12 (Hakiki))", "category": "GURU", "session": "PG", "ppki": false, "role": "admin", "email": ""}, {"id": "G005", "name": "YUSNAN BIN SARABINI", "position": "PK Petang (DG13 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "admin", "email": ""}, {"id": "G006", "name": "NORMUHAFAZILATUL BINTI MUSA", "position": "PK Pendidikan Khas (DG10 (Hakiki))", "category": "GURU", "session": "PG", "ppki": true, "role": "admin", "email": ""}, {"id": "G007", "name": "LASMIRAH BINTI RATIMIN", "position": "GKMP Bahasa (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G008", "name": "NORAIZA BINTI MUHD AZMI", "position": "GKMP Teknik & Vokasional (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G009", "name": "NORHIMAH BINTI OTHMAN", "position": "GKMP Kemanusiaan (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G010", "name": "SYAKIRA MURNI BINTI JOHARI", "position": "GKMP Sains & Matematik (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G011", "name": "ABDUL RAHIZAM BIN CHE LON", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G012", "name": "AFIFAH BINTI AYUNOK", "position": "Guru Pend Khas (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G013", "name": "AMIZAH BINTI MOHAMAD HAMZAH", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G014", "name": "ANISAH BINTI ALAMIN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G015", "name": "ASRUZAILAH BINTI MD SENAT", "position": "Guru Akademik Biasa (DG14 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G016", "name": "AZRINA BT. SAIPAN @ SAIPOL", "position": "Guru Akademik Biasa (DG14 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G017", "name": "CHONG YOON LONG", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G018", "name": "DZULKAFLI BIN SHARIF", "position": "Guru Pend Khas (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G019", "name": "EFFENDI BIN SUMALI", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G020", "name": "FADHILAH HANANI BINTI MOHD ALI", "position": "Guru Media (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G021", "name": "FADZILAH SOOFIAH BINTI MD. AKHIR", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G022", "name": "FAIRUZ BINTI WAN MAT", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G023", "name": "FATEN SHAZWANI BINTI AHMED SHAMSUDDIN", "position": "Guru Pend Islam (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G024", "name": "FATIMAH AZ-ZAHRA BINTI SHAMRO", "position": "Guru Pend Islam (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G025", "name": "FATIN MUNIRAH BINTI NAZIRIE", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G026", "name": "FATNIN ADILAH BINTI ITHNAIN", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G027", "name": "FAUZIAH BINTI ABD LATIF", "position": "Guru Kaunseling (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G028", "name": "FAZLINA BINTI JAHAYA", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G029", "name": "HAFIZA NASYIRIN BINTI ARIFFIN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G030", "name": "HARTINI BINTI HASHIM", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G031", "name": "HASLINA BINTI AMIN NORDIN", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G032", "name": "HASLINA BINTI SALIM", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G033", "name": "JOHARI BIN ABDUL HAMID", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G034", "name": "JULIANA BINTI SULAIMAN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G035", "name": "KHAIRUL ANWAR BIN MD YUSOF", "position": "Guru Pend Islam (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G036", "name": "KHOMATHY A/P MARIAPPAN", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G037", "name": "LATIFAH BINTI SULONG", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G038", "name": "LINDA BINTI AHMAD", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G039", "name": "LIZA ARYANA BINTI MAT RIPIN", "position": "Guru Pend Khas (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G040", "name": "MALARCHELVEE A/P MOOKIAH @ PICHAIMUTHU", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G041", "name": "MASSHAWANI BINTI PADZILAH", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G042", "name": "MAZNIZA BINTI MAT ISA", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G043", "name": "MOHAMAD SYUKRI BIN KASIM", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G044", "name": "MOHD ARIF BIN ALIAS", "position": "Guru Kaunseling (DG13 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G045", "name": "MOHD FIRDAUS BIN MOHD NOR", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G046", "name": "MOHD HAFETZ BIN ALI", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G047", "name": "MOHD NASIR BIN MARDAN", "position": "Guru Pend Islam (DG14 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G048", "name": "MUHAMMAD SHAFIQ BIN HAMLING", "position": "Guru Pend Islam (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G049", "name": "NASIFA BINTI MASNGUT", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G050", "name": "NASUHA BINTI MASOR @ IBRAHIM", "position": "Guru Pend Khas (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G051", "name": "NATASHA NAJUA BINTI MOHD SALIM", "position": "Guru Pend Islam (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G052", "name": "NAZIRA BINTI JIAT", "position": "Guru Kaunseling (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G053", "name": "NIK NORHARMIDAH BINTI CHE HARUN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G054", "name": "NIK NOUREFAYRUZZIE BT NIK ISMAIDDIN", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G055", "name": "NOOR AIMI BT MD ARIFIN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G056", "name": "NOOR AIN BINTI NAWAWI", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G057", "name": "NOOR MADIHAH BINTI ZAKARIA", "position": "Guru Pend Islam (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G058", "name": "NOOR SAFARINIE BINTI SULAIMAN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G059", "name": "NOORHAFIFI BINTI MEHDI", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G060", "name": "NOR AIN NADIAH BINTI MOHD ZAWI", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G061", "name": "NOR AISHAH BINTI SHAPIE", "position": "Guru Pend Islam (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G062", "name": "NOR ASMAH BINTI BAKIN", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G063", "name": "NOR AZURA BINTI MD ANSOR", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G064", "name": "NOR HAYATI BINTI IBRAHIM @ TAMRIN", "position": "Guru Akademik Biasa (DG14 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G065", "name": "NOR IZATI NAJEHA BINTI AZMI MALEK", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G066", "name": "NOR IZDIHAR BINTI MAJID", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G067", "name": "NOR LINZAN BINTI MARLANG", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G068", "name": "NORAINI BINTI KAMARUDDIN", "position": "Guru Pend Islam (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G069", "name": "NORDALILA BINTI MOHD FADZIL", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G070", "name": "NOREEN AZNA BINTI HASAN", "position": "Guru Pend Khas (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G071", "name": "NOREIDA BINTI MAT SAAD", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G072", "name": "NORHAMIZAH BINTI MD NOR @ AHMAD TAHRIM", "position": "Guru Pend Islam (DG14 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G073", "name": "NORHAYATI BINTI SAARIN @ SAIRIN", "position": "Guru Kaunseling (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G074", "name": "NORITA BINTI AMIN", "position": "Guru Akademik Biasa (DG14 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G075", "name": "NORRIZAN BINTI MOHLISON", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G076", "name": "NORUL AZMA BINTI RAZALI", "position": "Guru Pend Islam (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G077", "name": "NORUL SAHEDA BINTI HAMLING", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G078", "name": "NORZIAH BINTI BAHARUDDIN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G079", "name": "NUR ARFAH AMANI BINTI SA'ARI", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G080", "name": "NUR ELIYANA BINTI MOHD AZMI", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G081", "name": "NUR FARAHIN NATASHA BINTI MOHD ABU ZALI", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G082", "name": "NUR HAFIZAH BINTI FAUJAN", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G083", "name": "NUR SYAHIDA BINTI MOHD LAZIM", "position": "Guru Pend Khas (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G084", "name": "NURHAFIZA BINTI ANIZAM", "position": "Guru Pend Islam (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G085", "name": "NURHAFIZAN BINTI ZAINAL ABIDIN", "position": "Guru Data (DG12 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G086", "name": "NURHAMIZAH BINTI ABDUL HALIM", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G087", "name": "NURUL 'ATIKAH BINTI ABD RAHMAN", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G088", "name": "NURUL AFIDAH BINTI JAMIL", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G089", "name": "NURUL AMAL KHALIDA BINTI MAT SAHID", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G090", "name": "NURUL HUSNA NAJWA BINTI HASHIM", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G091", "name": "NURUL NADIAH BINTI ABDULLAH", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G092", "name": "NURUL SHUHADA BINTI ABDULLAH", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G093", "name": "NURUL WARDATUL NABILA BINTI ZAHROL", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G094", "name": "NURYANA BINTI NAUPAL", "position": "Guru Pend Khas (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G095", "name": "RAMLAH BINTI ALI", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G096", "name": "RAUSYAN SYARUL BIN OTHMAN", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G097", "name": "REVATHY A/P MUNIANDY", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G098", "name": "ROSALIZAH BINTI MOHAMAD ROSLI", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G099", "name": "ROSMAH BINTI JAMAL", "position": "Guru Akademik Biasa (DG14 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G100", "name": "SAVITHRI A/P SITHIVINAYAGAM", "position": "Guru Pend Khas (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G101", "name": "SITI AMINAH BINTI TAR", "position": "Guru Pend Islam (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G102", "name": "SITI FIRDAUS BINTI MOHAMAD DAMIN", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G103", "name": "SITI HAJAR BINTI ARSAT", "position": "Guru Akademik Biasa (DG7 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G104", "name": "SITI HAJARUL NADJWA BINTI ABDUL TALIB", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G105", "name": "SITI MARIAM BINTI ABD RAHMAN", "position": "Guru Pend Khas (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G106", "name": "SITI MISALIN BINTI PARNOH", "position": "Guru Pend Khas (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G107", "name": "SITI NURIZZAH BINTI ABDUL AZIZ", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G108", "name": "SITI RABIATUL ADAWIYAH BINTI AHMAD SALIM", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G109", "name": "SUHANA BINTI MAT HUSSIN", "position": "Guru Akademik Biasa (DG12 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G110", "name": "SUHANARIYAH BINTI SUGIMAN", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G111", "name": "SURIATI BINTI MOHD KHORMAIN", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G112", "name": "SUZIANA BINTI AHMAD @ MOHD HARUN", "position": "Guru Pend Khas (DG7 (KUP))", "category": "GURU", "session": "PG", "ppki": true, "role": "teacher", "email": ""}, {"id": "G113", "name": "SUZILA BINTI MAD ALI", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G114", "name": "TAN KIM WAH", "position": "Guru Akademik Biasa (DG13 (KUP))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G115", "name": "YUGANESWARI A/P G KARUNAMUTHYGANDY", "position": "Guru Akademik Biasa (DG9 (HAKIKI))", "category": "GURU", "session": "PTG", "ppki": false, "role": "teacher", "email": ""}, {"id": "G116", "name": "YUSHIDAYA BINTI DAHRUMI", "position": "Guru Akademik Biasa (DG10 (KUP))", "category": "GURU", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A001", "name": "HARYANTIE BINTI MOHD AZAMI", "position": "Pembantu Tadbir Kewangan (W2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A002", "name": "ISMAIL BIN MOHD AGUS", "position": "Pembantu Tadbir (N2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A003", "name": "LISDARMILA BINTI MOHAMAD DAMIN", "position": "Pembantu Khidmat Am (H1 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A004", "name": "MOHD ASRUNIZAM BIN SUPINGAT", "position": "Pembantu Makmal (C1 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A005", "name": "MUHAMMAD ALIF ANUAR BIN YAACOB", "position": "Pembantu Pengurusan Murid (N1 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A006", "name": "NAJIHAH BINTI ABD RASHID", "position": "Ketua Pembantu Tadbir (N3 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "admin", "email": ""}, {"id": "A007", "name": "NORAZIDAH BINTI BIDIN", "position": "Pembantu Makmal (C2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A008", "name": "NORDIANAAYU BINTI KAMARUDIN", "position": "Pembantu Khidmat Am (H1 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A009", "name": "NORMAH BINTI AHMAD @ AMAT", "position": "Pembantu Makmal (C2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A010", "name": "NURRLIANA BINTI SORADIN", "position": "Pembantu Pengurusan Murid (N2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A011", "name": "RABIATUL ADAWIYAH BINTI MOHAMMAD SADRI", "position": "Pembantu Pengurusan Murid (N1 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A012", "name": "SITI FARAH NADIA BINTI NORDIN", "position": "Pembantu Pengurusan Murid (N2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A013", "name": "SITI NORKHASIMAWATI BINTI BAHAROM", "position": "Pembantu Makmal (C1 (HAKIKI))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}, {"id": "A014", "name": "SITI SUHANA BINTI MOHAMAD NASRUDDIN", "position": "Pembantu Pengurusan Murid (N2 (KUP))", "category": "AKP", "session": "PG", "ppki": false, "role": "teacher", "email": ""}];
+
+    const KEYS = {
+      THEME: 'ehadir_jugra_theme',
+      CLIENT_ID: 'ehadir_jugra_client_id',
+      GAS_URL: 'ehadir_jugra_gas_url',
+      USERS: 'ehadir_jugra_users_v1',
+      ATTENDANCE: 'ehadir_jugra_att_v1',
+      CMS: 'ehadir_jugra_cms_v1',
+      TELEMETRY: 'ehadir_jugra_tel_v1'
+    };
+
+    const state = {
+      theme: localStorage.getItem(KEYS.THEME) || 'dark',
+      clientId: localStorage.getItem(KEYS.CLIENT_ID) || '',
+      gasUrl: localStorage.getItem(KEYS.GAS_URL) || '',
+      idToken: sessionStorage.getItem('ehadir_id_token') || '',
+      workspace: 'auth',
+      activeStaffId: 'G011',
+      users: [],
+      attendance: [],
+      cms: {
+        schoolName: 'SEKOLAH MENENGAH KEBANGSAAN JUGRA',
+        schoolCode: 'BEA1066',
+        officialTimeIn: '07:30',
+        officialTimeOut: '14:30',
+        announcementTitle: 'Pemakluman Rekod Kehadiran Digital e-Hadir SMK Jugra',
+        announcementBody: 'Semua guru sesi pagi (PG), sesi petang (PTG), PPKI dan AKP dimohon merekodkan kehadiran masuk dan pulang tepat pada waktunya.',
+        announcementDate: '11/12/2026',
+        officialTimeInPTG: '12:30',
+        officialTimeOutPTG: '18:30',
+        qrToken: 'JUGRA-2026-A1'
+      },
+      telemetry: [],
+      devFilter: 'ALL',
+      pollTimer: null,
+      swStatus: 'BELUM DIPERIKSA',
+      calMonth: null,
+      selectedCalDate: ''
+    };
+
+    // --- INITIALIZATION ---
+    document.addEventListener('DOMContentLoaded', () => {
+      setTheme(state.theme);
+      loadLocalStore();
+      updateInfraUI();
+      startClock();
+
+      const today = getTodayISO();
+      document.getElementById('leave-date').value = today;
+      document.getElementById('adm-filter-date').value = today;
+
+      initHashRoute();
+      initQrParams();
+      registerServiceWorker();
+      populateStaffSelector();
+      applyCMSUI();
+      renderCodeGsSource();
+      renderAllTakwim();
+      setInterval(() => { if (state.workspace === 'dev') { renderSystemDashboard(); renderDevRoleDashboards(); } }, 5000);
+      initGoogleOAuth();
+
+      // Intercept JS Runtime Errors into Telemetry
+      window.addEventListener('error', (e) => {
+        logTelemetry('SYSTEM', 'JS_RUNTIME_ERROR', 'ERROR', `${e.message} (${e.lineno})`);
+      });
+    });
+
+    function loadLocalStore() {
+      const savedUsers = localStorage.getItem(KEYS.USERS);
+      const seedUsers = JSON.parse(JSON.stringify(OFFICIAL_SMK_JUGRA_STAFF));
+      if (savedUsers) {
+        // Migrasi: data induk baharu (nama/jawatan/sesi/PPKI) sentiasa menang;
+        // email & peranan yang disimpan tempatan dikekalkan mengikut ID. Rekod
+        // baharu ditambah admin tempatan (di luar 130 induk) juga dikekalkan.
+        const byId = {};
+        JSON.parse(savedUsers).forEach(u => { if (u && u.id) byId[u.id] = u; });
+        state.users = seedUsers.map(u => byId[u.id] ? { ...u, email: byId[u.id].email || '', role: byId[u.id].role || u.role } : u);
+        JSON.parse(savedUsers).forEach(u => { if (u && u.id && !seedUsers.some(s => s.id === u.id)) state.users.push(u); });
+      } else {
+        state.users = seedUsers;
+      }
+      localStorage.setItem(KEYS.USERS, JSON.stringify(state.users));
+
+      const savedAtt = localStorage.getItem(KEYS.ATTENDANCE);
+      state.attendance = savedAtt ? JSON.parse(savedAtt) : [];
+
+      const savedCms = localStorage.getItem(KEYS.CMS);
+      if (savedCms) state.cms = { ...state.cms, ...JSON.parse(savedCms) };
+
+      const savedTel = localStorage.getItem(KEYS.TELEMETRY);
+      state.telemetry = savedTel ? JSON.parse(savedTel) : [];
+    }
+
+    function saveLocalStore() {
+      localStorage.setItem(KEYS.USERS, JSON.stringify(state.users));
+      localStorage.setItem(KEYS.ATTENDANCE, JSON.stringify(state.attendance));
+      localStorage.setItem(KEYS.CMS, JSON.stringify(state.cms));
+      localStorage.setItem(KEYS.TELEMETRY, JSON.stringify(state.telemetry.slice(0, 300)));
+    }
+
+    // --- THEME SYSTEM ---
+    function setTheme(t) {
+      state.theme = t;
+      document.documentElement.setAttribute('data-theme', t);
+      localStorage.setItem(KEYS.THEME, t);
+      ['dark', 'light', 'red'].forEach(k => {
+        const btn = document.getElementById('th-' + k);
+        if (btn) btn.classList.toggle('on', k === t);
+      });
+    }
+
+    // --- WORKSPACE ROUTING ---
+    function enterWorkspace(ws) {
+      state.workspace = ws;
+      try { history.replaceState(null, '', '#view-' + ws); } catch (e) { /* file:// */ }
+      ['auth', 'staff', 'admin', 'dev'].forEach(v => {
+        document.getElementById('view-' + v).classList.add('hidden');
+      });
+      document.getElementById('view-' + ws).classList.remove('hidden');
+
+      const logoutBtn = document.getElementById('btn-logout');
+      const sessLabel = document.getElementById('session-label');
+
+      if (ws === 'auth') {
+        logoutBtn.classList.add('hidden');
+        sessLabel.textContent = 'BELUM LOG MASUK';
+        if (state.pollTimer) clearInterval(state.pollTimer);
+      } else {
+        logoutBtn.classList.remove('hidden');
+        const names = { staff: 'RUANG KERJA STAFF / GURU', admin: 'RUANG KERJA PENTADBIR / AKP', dev: 'RUANG KERJA DEV (FULL-SUITE)' };
+        sessLabel.textContent = names[ws];
+        logTelemetry('WORKSPACE', `ENTER_${ws.toUpperCase()}`, 'SUCCESS', `Akses paparan ${names[ws]}`);
+      }
+
+      if (ws === 'staff') {
+        populateStaffSelector();
+        renderStaffView();
+        renderTakwim('staff');
+      } else if (ws === 'admin') {
+        renderTakwim('admin');
+        renderAdminMonitor();
+        renderDirectoryTable();
+        hydrateCMSForm();
+      } else if (ws === 'dev') {
+        renderSystemDashboard();
+        renderDevRoleDashboards();
+        renderDevTelemetry();
+        renderDiagnostics();
+        startDevPolling();
+      }
+    }
+
+    function signOut() {
+      state.idToken = '';
+      sessionStorage.removeItem('ehadir_id_token');
+      enterWorkspace('auth');
+      toast('Sesi ditutup.');
+    }
+
+    // --- GOOGLE OAUTH 2.0 ---
+    function initGoogleOAuth() {
+      const box = document.getElementById('gsi-container');
+      const hint = document.getElementById('gsi-hint');
+      if (!state.clientId || !state.gasUrl) {
+        box.innerHTML = '';
+        hint.textContent = '* Konfigurasi Google Client ID & GAS URL belum ditetapkan. Gunakan Akses Terus Ruang Kerja di bawah atau klik [⚙ KONFIG GAS/OAUTH].';
+        return;
+      }
+      hint.textContent = 'Sedia untuk pengesahan akaun Gmail berdaftar.';
+      const renderBtn = () => {
+        if (window.google && google.accounts && google.accounts.id) {
+          google.accounts.id.initialize({
+            client_id: state.clientId,
+            callback: handleOAuthCallback
+          });
+          google.accounts.id.renderButton(box, { theme: 'filled_black', size: 'large', width: 300 });
+        } else {
+          setTimeout(renderBtn, 300);
+        }
+      };
+      renderBtn();
+    }
+
+    async function handleOAuthCallback(res) {
+      try {
+        const data = await callGAS('VERIFY_GOOGLE_LOGIN', {}, res.credential);
+        state.idToken = res.credential;
+        sessionStorage.setItem('ehadir_id_token', res.credential);
+        try {
+          const wsData = await callGAS('FETCH_WORKSPACE_DATA', {});
+          if (wsData) {
+            if (Array.isArray(wsData.users) && wsData.users.length) {
+              state.users = wsData.users.map(u => ({
+                id: u.id, name: u.name || '', email: u.email || '', role: u.role || 'teacher',
+                position: u.position || '',
+                category: u.category || (String(u.id).startsWith('A') ? 'AKP' : 'GURU'),
+                session: u.session || 'PG', ppki: !!u.ppki
+              }));
+            }
+            if (Array.isArray(wsData.attendance) && wsData.attendance.length) {
+              state.attendance = wsData.attendance.map(a => ({
+                recordId: a.recordId, email: a.email || '', date: a.date,
+                staffId: (state.users.find(x => (x.email || '').toLowerCase() === String(a.email || '').toLowerCase()) || {}).id || '',
+                checkIn: a.checkIn || '', checkOut: a.checkOut || '', status: a.status, remark: a.remark || '', synced: true
+              }));
+            }
+            if (wsData.cms) state.cms = { ...state.cms, ...wsData.cms };
+            saveLocalStore();
+          }
+        } catch (syncErr) {
+          logTelemetry('SYNC', 'FETCH_WORKSPACE_DATA', 'ERROR', syncErr.message);
+        }
+        const roleMap = { teacher: 'staff', admin: 'admin', developer: 'dev' };
+        if (data.user && data.user.id) state.activeStaffId = data.user.id;
+        toast(`Log masuk disahkan: ${data.user.email}`);
+        enterWorkspace(roleMap[data.user.role] || 'staff');
+      } catch (err) {
+        logTelemetry('SECURITY_ALERT', 'UNAUTHORIZED_GMAIL_LOGIN', 'DENIED', err.message);
+        toast(err.message, true);
+      }
+    }
+
+    // --- GAS BACKEND BRIDGE ---
+    async function callGAS(action, payload = {}, tokenOverride = null) {
+      if (!state.gasUrl) throw new Error('URL Google Apps Script belum ditetapkan.');
+      const token = tokenOverride || state.idToken;
+      const resp = await fetch(state.gasUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({
+          action,
+          idToken: token,
+          payload,
+          clientMeta: { userAgent: navigator.userAgent, timestamp: new Date().toISOString() }
+        })
+      });
+      const json = await resp.json();
+      if (!json.success) throw new Error(json.error || 'Ralat pelayan GAS.');
+      return json.data;
+    }
+
+
+
+    const MONTHS_MS = ['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+    const DAYS_MS_LONG = ['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+    const DAYS_MS_MON = ['Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu','Ahad'];
+    function pad2(n) { return String(n).padStart(2, '0'); }
+    // "07:30" / "07:30:15" (24-jam) -> "07:30 AM" (12-jam). Input kosong -> '-'
+    function formatTime12(v) {
+      if (!v) return '-';
+      if (v instanceof Date) { const h = v.getHours(); return pad2(h % 12 || 12) + ':' + pad2(v.getMinutes()) + ' ' + (h >= 12 ? 'PM' : 'AM'); }
+      const p = String(v).split(':');
+      const h = parseInt(p[0], 10) || 0;
+      return pad2(h % 12 || 12) + ':' + pad2(parseInt(p[1] || '0', 10) || 0) + ' ' + (h >= 12 ? 'PM' : 'AM');
+    }
+    function formatClock12(d) {
+      const x = (d instanceof Date) ? d : new Date(d);
+      const h = x.getHours();
+      return pad2(h % 12 || 12) + ':' + pad2(x.getMinutes()) + ':' + pad2(x.getSeconds()) + ' ' + (h >= 12 ? 'PM' : 'AM');
+    }
+    // Tarikh penuh BM: "Jumaat, 11 Disember 2026"
+    function formatDateLong(d) {
+      const x = (typeof d === 'string') ? new Date(d + 'T00:00:00') : d;
+      return DAYS_MS_LONG[x.getDay()] + ', ' + x.getDate() + ' ' + MONTHS_MS[x.getMonth()] + ' ' + x.getFullYear();
+    }
+    function isoOfDate(d) {
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    }
+
+    function sessionPolicy(u) {
+      if (u && u.session === 'PTG') {
+        return { in: state.cms.officialTimeInPTG || '12:30', out: state.cms.officialTimeOutPTG || '18:30', label: 'PTG' };
+      }
+      return { in: state.cms.officialTimeIn || '07:30', out: state.cms.officialTimeOut || '14:30', label: (u && u.ppki) ? 'PPKI (PG)' : 'PG' };
+    }
+
+    // Hantar satu aksi ke GAS jika dikonfigurasi. Mod tempatan: pulang true (tiada ralat).
+    async function syncToGas(action, payload) {
+      if (!state.gasUrl || !state.idToken) return true;
+      try {
+        await callGAS(action, payload || {});
+        return true;
+      } catch (err) {
+        logTelemetry('SYNC', 'GAS_' + action, 'ERROR', err.message);
+        toast('Amaran: rekod hanya disimpan tempatan — sync GAP gagal (' + action + ').', true);
+        return false;
+      }
+    }
+
+    // Parser satu baris CSV termasuk medan berpetik dengan koma di dalamnya.
+    function parseCSVLine(line) {
+      const out = [];
+      let cur = '', inQuotes = false;
+      for (let i = 0; i < line.length; i++) {
+        const ch = line[i];
+        if (inQuotes) {
+          if (ch === '"') {
+            if (line[i + 1] === '"') { cur += '"'; i++; } else { inQuotes = false; }
+          } else { cur += ch; }
+        } else if (ch === '"') { inQuotes = true; }
+        else if (ch === ',') { out.push(cur.trim()); cur = ''; }
+        else { cur += ch; }
+      }
+      out.push(cur.trim());
+      return out;
+    }
+
+    // --- STAFF / GURU WORKSPACE LOGIC ---
+    function populateStaffSelector(filter = '') {
+      const sel = document.getElementById('staff-active-select');
+      const q = filter.toLowerCase();
+      const filtered = state.users.filter(u =>
+        u.name.toLowerCase().includes(q) ||
+        u.id.toLowerCase().includes(q) ||
+        u.position.toLowerCase().includes(q)
+      );
+      sel.innerHTML = filtered.map(u =>
+        `<option value="${u.id}" ${u.id === state.activeStaffId ? 'selected' : ''}>[${u.id}] ${u.name} — ${u.category} (${u.session})</option>`
+      ).join('');
+      if (filtered.length > 0 && !filtered.some(u => u.id === state.activeStaffId)) {
+        state.activeStaffId = filtered[0].id;
+      }
+      renderStaffView();
+    }
+
+    function filterStaffSelector() {
+      populateStaffSelector(document.getElementById('staff-quick-search').value);
+    }
+
+    function onStaffIdentityChange() {
+      state.activeStaffId = document.getElementById('staff-active-select').value;
+      renderStaffView();
+    }
+
+    function renderStaffView() {
+      const u = state.users.find(x => x.id === state.activeStaffId) || state.users[0];
+      if (!u) return;
+      const pol = sessionPolicy(u);
+      document.getElementById('staff-active-meta').textContent = `${u.id} • ${u.position} • SESI ${pol.label}`;
+      document.getElementById('staff-pol-in').textContent = formatTime12(pol.in);
+      document.getElementById('staff-pol-out').textContent = formatTime12(pol.out);
+
+      const today = getTodayISO();
+      const myRecs = state.attendance.filter(a => a.staffId === u.id);
+      const todayRec = myRecs.find(a => a.date === today);
+
+      const badge = document.getElementById('staff-today-status');
+      const btnIn = document.getElementById('btn-checkin');
+      const btnOut = document.getElementById('btn-checkout');
+
+      if (!todayRec) {
+        badge.textContent = 'BELUM DIREKOD';
+        badge.className = 'bdg';
+        btnIn.disabled = false;
+        btnOut.disabled = true;
+      } else {
+        badge.textContent = `${todayRec.status} (${formatTime12(todayRec.checkIn)})`;
+        badge.className = todayRec.status === 'Lewat' ? 'bdg warn' : 'bdg ok';
+        btnIn.disabled = true;
+        btnOut.disabled = Boolean(todayRec.checkOut) || !todayRec.checkIn;
+      }
+
+      const tbody = document.getElementById('staff-history-tbody');
+      if (myRecs.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="5" class="mut" style="text-align:center;padding:20px;">Tiada rekod kehadiran peribadi ditemui untuk ${esc(u.name)}.</td></tr>`;
+        return;
+      }
+      const sorted = [...myRecs].sort((a, b) => b.date.localeCompare(a.date));
+      tbody.innerHTML = sorted.map(r => `
+        <tr>
+          <td class="mono">${esc(r.date)}</td>
+          <td class="mono"><strong>${esc(formatTime12(r.checkIn))}</strong></td>
+          <td class="mono"><strong>${esc(formatTime12(r.checkOut))}</strong></td>
+          <td>${renderStatusBadge(r.status)}</td>
+          <td class="mut">${esc(r.remark || '-')}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function doStaffCheckIn() {
+      const u = state.users.find(x => x.id === state.activeStaffId);
+      if (!u) return;
+      const today = getTodayISO();
+      if (state.attendance.some(a => a.staffId === u.id && a.date === today)) {
+        return toast('Rekod hari ini sudah wujud.', true);
+      }
+      const nowTime = getNowHHMM();
+      const isLate = nowTime > sessionPolicy(u).in;
+      const status = isLate ? 'Lewat' : 'Hadir';
+      const remark = document.getElementById('staff-remark-input').value.trim();
+
+      state.attendance.push({
+        recordId: 'ATT-' + Date.now(),
+        staffId: u.id,
+        email: u.email || `${u.id.toLowerCase()}@smkjugra.edu.my`,
+        date: today,
+        checkIn: nowTime,
+        checkOut: '',
+        status,
+        remark,
+        synced: false
+      });
+      saveLocalStore();
+      const recIn = state.attendance[state.attendance.length - 1];
+      recIn.synced = await syncToGas('TEACHER_CHECK_IN', { remark });
+      saveLocalStore();
+      document.getElementById('staff-remark-input').value = '';
+      logTelemetry('STAFF_ACTION', 'CHECK_IN', 'SUCCESS', `[${u.id}] ${u.name} daftar masuk jam ${nowTime} (${status})`);
+      toast(`Daftar masuk direkodkan: ${formatTime12(nowTime)} (${status})`);
+      renderStaffView();
+    }
+
+    async function doStaffCheckOut() {
+      const u = state.users.find(x => x.id === state.activeStaffId);
+      if (!u) return;
+      const today = getTodayISO();
+      const rec = state.attendance.find(a => a.staffId === u.id && a.date === today);
+      if (!rec) return toast('Sila daftar masuk dahulu.', true);
+      if (rec.checkOut) return toast('Daftar keluar sudah direkodkan.', true);
+
+      const nowTime = getNowHHMM();
+      const remark = document.getElementById('staff-remark-input').value.trim();
+      rec.checkOut = nowTime;
+      if (remark) rec.remark = rec.remark ? `${rec.remark} | Keluar: ${remark}` : remark;
+      rec.synced = await syncToGas('TEACHER_CHECK_OUT', { remark });
+      saveLocalStore();
+      document.getElementById('staff-remark-input').value = '';
+      logTelemetry('STAFF_ACTION', 'CHECK_OUT', 'SUCCESS', `[${u.id}] ${u.name} daftar keluar jam ${nowTime}`);
+      toast(`Daftar keluar direkodkan: ${formatTime12(nowTime)}`);
+      renderStaffView();
+    }
+
+    async function submitStaffSpecialStatus(e) {
+      e.preventDefault();
+      const u = state.users.find(x => x.id === state.activeStaffId);
+      if (!u) return;
+      const date = document.getElementById('leave-date').value;
+      const status = document.getElementById('leave-type').value;
+      const remark = document.getElementById('leave-remark').value.trim();
+
+      const existing = state.attendance.find(a => a.staffId === u.id && a.date === date);
+      if (existing) {
+        existing.status = status;
+        existing.remark = remark;
+      } else {
+        state.attendance.push({
+          recordId: 'ATT-' + Date.now(),
+          staffId: u.id,
+          email: u.email || `${u.id.toLowerCase()}@smkjugra.edu.my`,
+          date,
+          checkIn: '',
+          checkOut: '',
+          status,
+          remark
+        });
+      }
+      await syncToGas('TEACHER_SUBMIT_LEAVE', { date, status, remark });
+      saveLocalStore();
+      document.getElementById('leave-remark').value = '';
+      logTelemetry('STAFF_ACTION', 'SUBMIT_SPECIAL_STATUS', 'SUCCESS', `[${u.id}] ${u.name} — ${date}: ${status}`);
+      toast(`Status khas (${status}) berjaya disimpan.`);
+      renderStaffView();
+    }
+
+    // --- ADMIN / AKP WORKSPACE LOGIC ---
+    function switchAdminTab(tab) {
+      ['monitor', 'directory', 'cms', 'incident'].forEach(t => {
+        document.getElementById('admpanel-' + t).classList.add('hidden');
+        document.getElementById('admtab-' + t).classList.toggle('on', t === tab);
+      });
+      document.getElementById('admpanel-' + tab).classList.remove('hidden');
+      if (tab === 'monitor') renderAdminMonitor();
+      if (tab === 'directory') renderDirectoryTable();
+      if (tab === 'cms') { hydrateCMSForm(); renderQRPoster(); }
+    }
+
+    function renderAdminMonitor() {
+      const date = document.getElementById('adm-filter-date').value || getTodayISO();
+      const cat = document.getElementById('adm-filter-cat').value;
+      const stFilter = document.getElementById('adm-filter-status').value;
+      const q = (document.getElementById('adm-search').value || '').toLowerCase();
+
+      const dayRecs = state.attendance.filter(a => a.date === date);
+      let present = 0, late = 0, official = 0, absent = 0;
+
+      const enriched = state.users.map(u => {
+        const rec = dayRecs.find(r => r.staffId === u.id);
+        const status = rec ? rec.status : 'Belum Direkod';
+        if (status === 'Hadir') present++;
+        else if (status === 'Lewat') late++;
+        else if (['Urusan Rasmi', 'Kursus / Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab'].includes(status)) official++;
+        else absent++;
+        return { ...u, rec, status };
+      });
+
+      document.getElementById('adm-kpi-total').textContent = state.users.length;
+      document.getElementById('adm-kpi-present').textContent = present;
+      document.getElementById('adm-kpi-late').textContent = late;
+      document.getElementById('adm-kpi-official').textContent = official;
+      document.getElementById('adm-kpi-absent').textContent = absent;
+
+      const filtered = enriched.filter(item => {
+        const matchCat =
+          cat === 'ALL' ||
+          (cat === 'GURU' && item.category === 'GURU') ||
+          (cat === 'AKP' && item.category === 'AKP') ||
+          (cat === 'PG' && item.session === 'PG') ||
+          (cat === 'PTG' && item.session === 'PTG') ||
+          (cat === 'PPKI' && item.ppki);
+
+        const matchStatus =
+          stFilter === 'ALL' ||
+          (stFilter === 'SPECIAL' && ['Urusan Rasmi', 'Kursus / Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab'].includes(item.status)) ||
+          item.status === stFilter;
+
+        const matchQ =
+          !q ||
+          item.name.toLowerCase().includes(q) ||
+          item.id.toLowerCase().includes(q) ||
+          item.position.toLowerCase().includes(q);
+
+        return matchCat && matchStatus && matchQ;
+      });
+
+      window._admFiltered = filtered;
+      const tbody = document.getElementById('adm-monitor-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" class="mut" style="text-align:center;padding:24px;">Tiada rekod warga sepadan dengan penapis.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td class="mono"><strong>${esc(u.id)}</strong></td>
+          <td>
+            <div style="font-weight:600;">${esc(u.name)}</div>
+            <div class="mono mut" style="font-size:11px;">${esc(u.email || 'Gmail belum dipetakan')}</div>
+          </td>
+          <td style="font-size:12px;">${esc(u.position)}</td>
+          <td class="mono" style="font-size:11px;">${esc(u.category)} • ${esc(u.session)}</td>
+          <td class="mono">${esc(formatTime12(u.rec?.checkIn))}</td>
+          <td class="mono">${esc(formatTime12(u.rec?.checkOut))}</td>
+          <td>${renderStatusBadge(u.status)}</td>
+          <td><button type="button" onclick="openOverrideModal('${esc(u.id)}')">UBAH</button></td>
+        </tr>
+      `).join('');
+      // Pecahan status + trend 7 hari (ciri dashboard SKGD, tanpa Chart.js)
+      const totalU = Math.max(1, state.users.length);
+      const pct = n => Math.round((n / totalU) * 100);
+      const bd = document.getElementById('adm-breakdown');
+      if (bd) {
+        bd.innerHTML =
+          '<div class="bar-row"><span>HADIR</span><div class="bar-track"><div class="bar-fill" style="width:' + pct(present) + '%"></div></div><span>' + present + ' (' + pct(present) + '%)</span></div>' +
+          '<div class="bar-row"><span>LEWAT</span><div class="bar-track"><div class="bar-fill warn" style="width:' + pct(late) + '%"></div></div><span>' + late + ' (' + pct(late) + '%)</span></div>' +
+          '<div class="bar-row"><span>KURSUS/CUTI</span><div class="bar-track"><div class="bar-fill info" style="width:' + pct(official) + '%"></div></div><span>' + official + ' (' + pct(official) + '%)</span></div>' +
+          '<div class="bar-row"><span>BELUM REKOD</span><div class="bar-track"><div class="bar-fill err" style="width:' + pct(absent) + '%"></div></div><span>' + absent + ' (' + pct(absent) + '%)</span></div>';
+      }
+      const trendEl = document.getElementById('adm-trend');
+      if (trendEl) {
+        const parts = [];
+        for (let d = 6; d >= 0; d--) {
+          const dd = new Date(date + 'T00:00:00');
+          dd.setDate(dd.getDate() - d);
+          const ds = dd.toISOString().split('T')[0];
+          const day = state.attendance.filter(a => a.date === ds);
+          const h = day.filter(a => a.status === 'Hadir').length;
+          const l = day.filter(a => a.status === 'Lewat').length;
+          parts.push(ds + ': Hadir ' + h + ' · Lewat ' + l);
+        }
+        trendEl.innerHTML = '7 HARI TERAKHIR — ' + parts.join(' &nbsp;|&nbsp; ');
+        const meta = document.getElementById('adm-trend-meta');
+        if (meta) meta.textContent = 'TARIKH: ' + date + ' · SUMBER: ' + (state.gasUrl && state.idToken ? 'GAS + TEMPATAN' : 'TEMPATAN');
+      }
+      renderTakwim('admin');
+    }
+
+    function openOverrideModal(staffId) {
+      const u = state.users.find(x => x.id === staffId);
+      if (!u) return;
+      const date = document.getElementById('adm-filter-date').value || getTodayISO();
+      document.getElementById('ovr-id').value = u.id;
+      document.getElementById('ovr-name').textContent = `[${u.id}] ${u.name}`;
+      document.getElementById('ovr-meta').textContent = `${u.position} • TARIKH: ${date}`;
+      openModal('modal-override');
+    }
+
+    async function submitAdminOverride(e) {
+      e.preventDefault();
+      const staffId = document.getElementById('ovr-id').value;
+      const date = document.getElementById('adm-filter-date').value || getTodayISO();
+      const status = document.getElementById('ovr-status').value;
+      const remark = document.getElementById('ovr-remark').value.trim();
+      const u = state.users.find(x => x.id === staffId);
+
+      let rec = state.attendance.find(a => a.staffId === staffId && a.date === date);
+      if (rec) {
+        rec.status = status;
+        rec.remark = `[Admin] ${remark}`;
+      } else {
+        state.attendance.push({
+          recordId: 'ATT-' + Date.now(),
+          staffId,
+          email: u?.email || '',
+          date,
+          checkIn: status === 'Hadir' ? (u ? sessionPolicy(u).in : state.cms.officialTimeIn) : '',
+          checkOut: '',
+          status,
+          remark: `[Admin] ${remark}`
+        });
+      }
+      saveLocalStore();
+      document.getElementById('ovr-remark').value = '';
+      closeModal('modal-override');
+      await syncToGas('ADMIN_SET_ATTENDANCE', { staffId, email: u?.email || '', date, status, remark, checkIn: status === 'Hadir' ? (u ? sessionPolicy(u).in : '') : '' });
+      logTelemetry('ADMIN_ACTION', 'OVERRIDE_ATTENDANCE', 'SUCCESS', `Kemaskini status [${staffId}] pada ${date} -> ${status}`);
+      toast(`Status kehadiran [${staffId}] dikemaskini.`);
+      renderAdminMonitor();
+    }
+
+    function renderDirectoryTable() {
+      const q = (document.getElementById('dir-search').value || '').toLowerCase();
+      document.getElementById('dir-count').textContent = state.users.length;
+      const filtered = state.users.filter(u =>
+        u.name.toLowerCase().includes(q) ||
+        u.id.toLowerCase().includes(q) ||
+        (u.email || '').toLowerCase().includes(q) ||
+        u.position.toLowerCase().includes(q)
+      );
+      const tbody = document.getElementById('adm-dir-tbody');
+      tbody.innerHTML = filtered.map(u => `
+        <tr>
+          <td class="mono"><strong>${esc(u.id)}</strong></td>
+          <td>${esc(u.name)}</td>
+          <td class="mono" style="font-size:12px;">${u.email ? esc(u.email) : '<span class="mut">- BELUM DIISI -</span>'}</td>
+          <td style="font-size:12px;">${esc(u.position)}</td>
+          <td><span class="bdg ${u.role === 'admin' ? 'warn' : u.role === 'developer' ? 'err' : ''}">${esc(u.role)}</span></td>
+          <td>
+            <button type="button" onclick="editUserInForm('${esc(u.id)}')">EDIT</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    function editUserInForm(id) {
+      const u = state.users.find(x => x.id === id);
+      if (!u) return;
+      document.getElementById('dir-id').value = u.id;
+      document.getElementById('dir-name').value = u.name;
+      document.getElementById('dir-email').value = u.email || '';
+      document.getElementById('dir-role').value = u.role || 'teacher';
+      document.getElementById('dir-pos').value = u.position || '';
+      document.getElementById('dir-cat').value = u.ppki ? 'GURU|PPKI' : (u.category + '|' + (u.session || 'PG'));
+      toast(`Memuatkan [${u.id}] ke borang suntingan.`);
+    }
+
+    async function saveUserRecord(e) {
+      e.preventDefault();
+      const id = document.getElementById('dir-id').value.trim().toUpperCase();
+      const name = document.getElementById('dir-name').value.trim().toUpperCase();
+      const email = document.getElementById('dir-email').value.trim().toLowerCase();
+      const role = document.getElementById('dir-role').value;
+      const position = document.getElementById('dir-pos').value.trim();
+      const [category, rawSession] = document.getElementById('dir-cat').value.split('|');
+      const session = rawSession === 'PPKI' ? 'PG' : rawSession;
+      const ppki = rawSession === 'PPKI';
+
+      const idx = state.users.findIndex(x => x.id === id);
+      if (idx >= 0) {
+        state.users[idx] = { ...state.users[idx], name, email, role, position, category, session, ppki };
+      } else {
+        state.users.push({ id, name, email, role, position, category, session, ppki });
+      }
+      saveLocalStore();
+      e.target.reset();
+      await syncToGas('ADMIN_SAVE_USER', { id, name, email, role, position, category, session, ppki });
+      logTelemetry('ADMIN_ACTION', 'SAVE_DIRECTORY_USER', 'SUCCESS', `Simpan rekod [${id}] ${name} (${email})`);
+      toast(`Rekod [${id}] berjaya disimpan.`);
+      renderDirectoryTable();
+      populateStaffSelector();
+    }
+
+async function processBulkCSV() {
+      const raw = document.getElementById('bulk-csv-input').value.trim();
+      if (!raw) return toast('Sila tampal baris CSV dahulu.', true);
+      const lines = raw.split(/\r?\n/).filter(l => l.trim() !== '');
+      let updated = 0, skipped = 0;
+      const changed = [];
+      lines.forEach(line => {
+        const cols = parseCSVLine(line);
+        const id = (cols[0] || '').toUpperCase().trim();
+        if (id === 'ID' || id === 'ID_SISTEM') return; // baris header
+        const email = (cols[1] || '').toLowerCase().trim();
+        const u = state.users.find(x => x.id === id);
+        if (u && email.includes('@')) {
+          u.email = email;
+          if (cols[2]) u.name = cols[2].toUpperCase();
+          if (cols[3]) u.role = cols[3].toLowerCase();
+          if (cols[4]) u.position = cols[4];
+          updated++;
+          changed.push({ id: u.id, email: u.email, name: u.name, role: u.role, position: u.position, category: u.category, session: u.session, ppki: !!u.ppki });
+        } else { skipped++; }
+      });
+      saveLocalStore();
+      document.getElementById('bulk-csv-input').value = '';
+      if (changed.length) await syncToGas('ADMIN_BULK_SAVE_USERS', { users: changed });
+      logTelemetry('ADMIN_ACTION', 'BULK_CSV_IMPORT', 'SUCCESS', 'Kemas kini pukal ' + updated + ' rekod Gmail' + (skipped ? ' (' + skipped + ' baris dilangkau)' : ''));
+      toast(updated + ' rekod Gmail berjaya dikemas kini.' + (skipped ? ' ' + skipped + ' baris dilangkau (ID tiada / email tidak sah).' : ''));
+      renderDirectoryTable();
+    }
+
+    function importBulkFile(event) {
+      const f = event.target.files && event.target.files[0];
+      if (!f) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById('bulk-csv-input').value = String(reader.result || '');
+        processBulkCSV();
+      };
+      reader.readAsText(f);
+    }
+
+    function exportUsersTemplateCSV() {
+      const headers = ['id', 'email', 'name', 'role', 'position', 'createdAt', 'category', 'session', 'ppki'];
+      const nowIso = new Date().toISOString();
+      const rows = [headers.join(',')];
+      state.users.forEach(u => {
+        rows.push([
+          u.id,
+          u.email || '',
+          `"${u.name.replace(/"/g, '""')}"`,
+          u.role,
+          `"${u.position.replace(/"/g, '""')}"`,
+          nowIso,
+          u.category || '',
+          u.session || '',
+          u.ppki ? 'TRUE' : 'FALSE'
+        ].join(','));
+      });
+      triggerDownload(rows.join('\n'), 'Users_SMK_Jugra_130_Warga.csv', 'text/csv;charset=utf-8;');
+    }
+
+function exportCSV() {
+      const date = document.getElementById('adm-filter-date').value || getTodayISO();
+      const items = window._admFiltered && window._admFiltered.length ? window._admFiltered
+        : state.users.map(u => ({ ...u, rec: state.attendance.find(x => x.staffId === u.id && x.date === date), status: (state.attendance.find(x => x.staffId === u.id && x.date === date) || {}).status || 'Belum Direkod' }));
+      const headers = ['ID', 'Nama', 'Jawatan', 'Kategori', 'Sesi', 'PPKI', 'Tarikh', 'Masuk', 'Keluar', 'Status', 'Catatan'];
+      const rows = [headers.join(',')];
+      items.forEach(u => {
+        const r = u.rec;
+        rows.push([
+          u.id,
+          '"' + String(u.name).replace(/"/g, '""') + '"',
+          '"' + String(u.position).replace(/"/g, '""') + '"',
+          u.category,
+          u.session,
+          u.ppki ? 'TRUE' : 'FALSE',
+          date,
+          (r && r.checkIn) || '-',
+          (r && r.checkOut) || '-',
+          (r && r.status) || 'Belum Direkod',
+          '"' + String((r && r.remark) || '').replace(/"/g, '""') + '"'
+        ].join(','));
+      });
+      triggerDownload(rows.join('\n'), 'Laporan_Kehadiran_SMK_Jugra_' + date + '.csv', 'text/csv;charset=utf-8;');
+      logTelemetry('ADMIN_ACTION', 'EXPORT_ATTENDANCE_CSV', 'SUCCESS', 'Eksport CSV ' + items.length + ' baris untuk ' + date + ' (ikut penapis)');
+    }
+
+    // --- CMS LOGIC ---
+    function hydrateCMSForm() {
+      document.getElementById('cms-school-name').value = state.cms.schoolName;
+      document.getElementById('cms-school-code').value = state.cms.schoolCode;
+      document.getElementById('cms-time-in').value = state.cms.officialTimeIn;
+      document.getElementById('cms-time-out').value = state.cms.officialTimeOut;
+      document.getElementById('cms-time-in-ptg').value = state.cms.officialTimeInPTG || '12:30';
+      document.getElementById('cms-time-out-ptg').value = state.cms.officialTimeOutPTG || '18:30';
+      document.getElementById('cms-ann-title').value = state.cms.announcementTitle;
+      document.getElementById('cms-ann-body').value = state.cms.announcementBody;
+    }
+
+    async function saveCMSConfig(e) {
+      e.preventDefault();
+      state.cms.schoolName = document.getElementById('cms-school-name').value.trim();
+      state.cms.schoolCode = document.getElementById('cms-school-code').value.trim().toUpperCase();
+      state.cms.officialTimeIn = document.getElementById('cms-time-in').value;
+      state.cms.officialTimeOut = document.getElementById('cms-time-out').value;
+      state.cms.officialTimeInPTG = document.getElementById('cms-time-in-ptg').value;
+      state.cms.officialTimeOutPTG = document.getElementById('cms-time-out-ptg').value;
+      saveLocalStore();
+      applyCMSUI();
+      await syncToGas('ADMIN_SAVE_CMS_CONFIG', { schoolName: state.cms.schoolName, schoolCode: state.cms.schoolCode, officialTimeIn: state.cms.officialTimeIn, officialTimeOut: state.cms.officialTimeOut, officialTimeInPTG: state.cms.officialTimeInPTG, officialTimeOutPTG: state.cms.officialTimeOutPTG, qrToken: state.cms.qrToken });
+      logTelemetry('ADMIN_CMS', 'UPDATE_CONFIG', 'SUCCESS', `${state.cms.schoolName} (${state.cms.schoolCode})`);
+      toast('Konfigurasi CMS sekolah dikemas kini.');
+    }
+
+    async function publishCMSAnnouncement(e) {
+      e.preventDefault();
+      state.cms.announcementTitle = document.getElementById('cms-ann-title').value.trim();
+      state.cms.announcementBody = document.getElementById('cms-ann-body').value.trim();
+      state.cms.announcementDate = formatDateLong(new Date()) + ', ' + formatClock12(new Date());
+      saveLocalStore();
+      applyCMSUI();
+      await syncToGas('ADMIN_PUBLISH_ANNOUNCEMENT', { announcementTitle: state.cms.announcementTitle, announcementBody: state.cms.announcementBody });
+      logTelemetry('ADMIN_CMS', 'PUBLISH_ANNOUNCEMENT', 'SUCCESS', state.cms.announcementTitle);
+      toast('Pengumuman rasmi diterbitkan ke portal staff/guru.');
+    }
+
+    function applyCMSUI() {
+      document.getElementById('hdr-school-name').textContent = `${state.cms.schoolName} // e-HADIR`;
+      document.getElementById('hdr-school-code').textContent = state.cms.schoolCode;
+      document.getElementById('staff-pol-in').textContent = state.cms.officialTimeIn;
+      document.getElementById('staff-pol-out').textContent = state.cms.officialTimeOut;
+      document.getElementById('staff-cms-title').textContent = state.cms.announcementTitle;
+      document.getElementById('staff-cms-body').textContent = state.cms.announcementBody;
+      document.getElementById('staff-cms-date').textContent = `KEMASKINI: ${state.cms.announcementDate}`;
+      const polSum = document.getElementById('cms-pol-summary');
+      if (polSum) polSum.textContent = 'POLISI SEMASA — PG: ' + formatTime12(state.cms.officialTimeIn) + ' – ' + formatTime12(state.cms.officialTimeOut) + ' • PTG: ' + formatTime12(state.cms.officialTimeInPTG || '12:30') + ' – ' + formatTime12(state.cms.officialTimeOutPTG || '18:30');
+    }
+
+
+    function submitStaffIncident(e) {
+      e.preventDefault();
+      const cat = document.getElementById('rep-cat').value;
+      const detail = document.getElementById('rep-detail').value.trim();
+      const u = state.users.find(x => x.id === state.activeStaffId);
+      logTelemetry('STAFF_INCIDENT', cat, 'ERROR', '[' + (u ? u.id : '?') + '] ' + detail);
+      e.target.reset();
+      toast('Laporan dihantar ke konsol Dev. Sila catat masa laporan untuk rujukan AKP/Dev.');
+    }
+
+    function submitAdminIncident(e) {
+      e.preventDefault();
+      const cat = document.getElementById('inc-cat').value;
+      const detail = document.getElementById('inc-detail').value.trim();
+      logTelemetry('ADMIN_INCIDENT', cat, 'ERROR', detail);
+      e.target.reset();
+      toast('Tiket insiden berjaya dihantar ke Konsol Dev.');
+    }
+
+    // --- DEV FULL-SUITE LOGIC ---
+    function switchDevTab(tab) {
+      ['telemetry', 'backend', 'diag'].forEach(t => {
+        document.getElementById('devpanel-' + t).classList.add('hidden');
+        document.getElementById('devtab-' + t).classList.toggle('on', t === tab);
+      });
+      document.getElementById('devpanel-' + tab).classList.remove('hidden');
+      if (tab === 'telemetry') renderDevTelemetry();
+      if (tab === 'diag') renderDiagnostics();
+    }
+
+    function logTelemetry(category, eventName, outcome, details) {
+      const entry = {
+        logId: 'LOG-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+        timestamp: new Date().toISOString(),
+        actor: state.workspace.toUpperCase(),
+        category,
+        eventName,
+        outcome,
+        details,
+        userAgent: navigator.userAgent
+      };
+      state.telemetry.unshift(entry);
+      saveLocalStore();
+      if (state.workspace === 'dev') { renderDevTelemetry(); renderSystemDashboard(); renderDevRoleDashboards(); }
+      if (category !== 'SYNC' && state.gasUrl && state.idToken && !window._telSyncing) {
+        window._telSyncing = true;
+        callGAS('RECORD_TELEMETRY', { category, eventName, outcome, details })
+          .catch(() => { /* kegagalan senyap: log tempatan kekal sebagai bukti */ })
+          .finally(() => { window._telSyncing = false; });
+      }
+    }
+
+    function setDevFilter(f) {
+      state.devFilter = f;
+      ['ALL', 'SUCCESS', 'DENIED', 'ERROR'].forEach(k => {
+        document.getElementById('devf-' + k).classList.toggle('on', k === f);
+      });
+      renderDevTelemetry();
+    }
+
+    function renderDevTelemetry() {
+      const q = (document.getElementById('dev-search').value || '').toLowerCase();
+      let ok = 0, denied = 0, err = 0;
+      state.telemetry.forEach(l => {
+        if (l.outcome === 'SUCCESS') ok++;
+        else if (l.outcome === 'DENIED') denied++;
+        else if (l.outcome === 'ERROR') err++;
+      });
+
+      document.getElementById('dev-kpi-total').textContent = state.telemetry.length;
+      document.getElementById('dev-kpi-ok').textContent = ok;
+      document.getElementById('dev-kpi-denied').textContent = denied;
+      document.getElementById('dev-kpi-err').textContent = err;
+
+      const filtered = state.telemetry.filter(l => {
+        const mF = state.devFilter === 'ALL' || l.outcome === state.devFilter;
+        const mQ = !q || l.eventName.toLowerCase().includes(q) || l.details.toLowerCase().includes(q) || l.category.toLowerCase().includes(q);
+        return mF && mQ;
+      });
+
+      const tbody = document.getElementById('dev-logs-tbody');
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="4" class="mut" style="text-align:center;padding:24px;">Tiada strim telemetri sepadan.</td></tr>`;
+        return;
+      }
+
+      window._devFiltered = filtered;
+      tbody.innerHTML = filtered.map((l, idx) => `
+        <tr style="cursor:pointer;" onclick="inspectDevLog(${idx})">
+          <td class="mono mut" style="font-size:11px;white-space:nowrap;">${formatClock12(new Date(l.timestamp))}</td>
+          <td class="mono" style="font-size:11px;">${esc(l.actor)}</td>
+          <td>
+            <div class="mono" style="font-size:11px;font-weight:700;">${esc(l.eventName)}</div>
+            <div class="mut" style="font-size:11px;">${esc(l.details).slice(0, 60)}</div>
+          </td>
+          <td><span class="bdg ${l.outcome === 'SUCCESS' ? 'ok' : l.outcome === 'DENIED' ? 'warn' : 'err'}">${esc(l.outcome)}</span></td>
+        </tr>
+      `).join('');
+    }
+
+    function inspectDevLog(idx) {
+      const item = (window._devFiltered || [])[idx];
+      if (!item) return;
+      document.getElementById('dev-json-view').textContent = JSON.stringify(item, null, 2);
+    }
+
+    function simulateIntrusionTest() {
+      logTelemetry(
+        'SECURITY_ALERT',
+        'UNAUTHORIZED_GMAIL_ACCESS_ATTEMPT',
+        'DENIED',
+        'Cubaan log masuk akaun luar tidak berdaftar (akaun.luar@gmail.com) disekat oleh RBAC.'
+      );
+      toast('Simulasi sekatan akses Gmail luar direkodkan.');
+    }
+
+    async function pullRemoteTelemetry() {
+      if (!state.gasUrl) return toast('URL GAS belum ditetapkan. Memaparkan log tempatan.', true);
+      try {
+        const remoteLogs = await callGAS('FETCH_TELEMETRY');
+        if (Array.isArray(remoteLogs)) {
+          state.telemetry = remoteLogs.map(l => ({
+            logId: l.logId || ('LOG-' + Date.now()), timestamp: l.timestamp || new Date().toISOString(),
+            actor: l.actorEmail || l.actor || l.actorRole || 'GAS', category: l.category || 'REMOTE',
+            eventName: l.eventName || '-', outcome: l.outcome || 'SUCCESS', details: String(l.details || ''), userAgent: ''
+          }));
+          saveLocalStore();
+          renderDevTelemetry();
+          toast('Strim telemetri Google Sheets berjaya ditarik.');
+        }
+      } catch (err) {
+        toast(err.message, true);
+      }
+    }
+
+    function startDevPolling() {
+      if (state.pollTimer) clearInterval(state.pollTimer);
+      state.pollTimer = setInterval(() => {
+        if (state.workspace === 'dev' && state.gasUrl && state.idToken) {
+          pullRemoteTelemetry();
+        }
+      }, 12000);
+    }
+
+function renderDiagnostics() {
+      document.getElementById('diag-proto').textContent = location.protocol.toUpperCase();
+      document.getElementById('diag-sw').textContent = state.swStatus;
+      const bytes = new Blob([JSON.stringify(state.users)]).size;
+      document.getElementById('diag-staff-bytes').textContent = (bytes / 1024).toFixed(1) + ' KB';
+
+      document.getElementById('diag-dump').textContent = JSON.stringify({
+        schoolCode: state.cms.schoolCode,
+        totalUsersLoaded: state.users.length,
+        guruCount: state.users.filter(u => u.category === 'GURU').length,
+        akpCount: state.users.filter(u => u.category === 'AKP').length,
+        sesiPG: state.users.filter(u => u.session === 'PG').length,
+        sesiPTG: state.users.filter(u => u.session === 'PTG').length,
+        ppkiCount: state.users.filter(u => u.ppki).length,
+        attendanceRecordsCount: state.attendance.length,
+        pendingSyncCount: state.attendance.filter(a => a.synced === false).length,
+        telemetryEventsCount: state.telemetry.length,
+        gasEndpointConfigured: Boolean(state.gasUrl),
+        oauthClientIdConfigured: Boolean(state.clientId),
+        polisiPG: formatTime12(state.cms.officialTimeIn) + ' - ' + formatTime12(state.cms.officialTimeOut),
+        polisiPTG: formatTime12(state.cms.officialTimeInPTG || '12:30') + ' - ' + formatTime12(state.cms.officialTimeOutPTG || '18:30'),
+        serviceWorker: state.swStatus,
+        storageBytes: {
+          users: (localStorage.getItem(KEYS.USERS) || '').length,
+          attendance: (localStorage.getItem(KEYS.ATTENDANCE) || '').length,
+          cms: (localStorage.getItem(KEYS.CMS) || '').length,
+          telemetry: (localStorage.getItem(KEYS.TELEMETRY) || '').length
+        }
+      }, null, 2);
+    }
+
+    function resetAllLocalState() {
+      localStorage.removeItem(KEYS.ATTENDANCE);
+      localStorage.removeItem(KEYS.TELEMETRY);
+      state.attendance = [];
+      state.telemetry = [];
+      saveLocalStore();
+      renderDiagnostics();
+      toast('Rekod kehadiran & log telemetri tempatan ditetapkan semula.');
+      if (state.workspace === 'staff') renderStaffView();
+      if (state.workspace === 'admin') renderAdminMonitor();
+      if (state.workspace === 'dev') renderDevTelemetry();
+    }
+
+    // --- CODE.GS SOURCE (blok teks penuh di atas — sama dengan fail Code.gs) ---
+    function getCodeGsText() {
+      const el = document.getElementById('codegs-plain');
+      return ((el && el.textContent) || '').replace(/^\n+/, '').replace(/\s+$/, '') + '\n';
+    }
+    function renderCodeGsSource() {
+      document.getElementById('codegs-source').textContent = getCodeGsText();
+    }
+    function copyCodeGs() {
+      navigator.clipboard.writeText(getCodeGsText()).catch(() => {});
+      toast('Kod Code.gs disalin ke papan keratan.');
+    }
+    function downloadCodeGs() {
+      triggerDownload(getCodeGsText(), 'Code.gs', 'text/javascript;charset=utf-8;');
+    }
+
+
+    let _qrLibLoading = false;
+    function renderQRPoster() {
+      const token = state.cms.qrToken || 'JUGRA-2026-A1';
+      const base = location.href.split('#')[0].split('?')[0];
+      const url = base + '?t=' + encodeURIComponent(token) + '&id=' + encodeURIComponent(state.activeStaffId || '');
+      const urlEl = document.getElementById('qr-url-text');
+      const tokEl = document.getElementById('qr-token-text');
+      const box = document.getElementById('qr-canvas-box');
+      if (urlEl) urlEl.textContent = url;
+      if (tokEl) tokEl.textContent = token;
+      if (!box) return;
+      box.innerHTML = '';
+      const draw = () => {
+        if (window.QRCode) {
+          try { new QRCode(box, { text: url, width: 180, height: 180, colorDark: '#000000', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.M }); return true; }
+          catch (e) { /* jatuh ke fallback teks */ }
+        }
+        return false;
+      };
+      if (draw()) return;
+      if (!_qrLibLoading) {
+        _qrLibLoading = true;
+        const s = document.createElement('script');
+        s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js';
+        s.onload = () => { _qrLibLoading = false; if (!draw()) box.innerHTML = '<span class="mono" style="font-size:12px;color:#333;">Tiada sambungan untuk penjanaan QR.<br/>URL penuh di bawah boleh dikongsi/dicetak.</span>'; };
+        s.onerror = () => { _qrLibLoading = false; box.innerHTML = '<span class="mono" style="font-size:12px;color:#333;">Pustaka QR tidak dapat dimuatkan (offline).<br/>URL penuh di bawah boleh dikongsi/dicetak.</span>'; };
+        document.head.appendChild(s);
+      }
+      box.innerHTML = '<span class="mono mut" style="font-size:12px;color:#333;">Menjana QR…</span>';
+    }
+
+    function regenerateQRToken(oldToken) {
+      const current = oldToken || state.cms.qrToken || 'JUGRA-2026-A1';
+      const suffix = Math.random().toString(36).slice(2, 6).toUpperCase();
+      state.cms.qrToken = 'JUGRA-2026-' + suffix;
+      saveLocalStore();
+      logTelemetry('ADMIN_CMS', 'REGENERATE_QR_TOKEN', 'SUCCESS', 'Token QR baharu dijana (menggantikan ' + current + ')');
+      toast('Token QR baharu: ' + state.cms.qrToken + ' — poster lama tidak lagi sah.');
+      renderQRPoster();
+    }
+
+    function printQRPoster() {
+      renderQRPoster();
+      setTimeout(() => window.print(), 350);
+    }
+
+    function initQrParams() {
+      const params = new URLSearchParams(location.search);
+      const id = params.get('id');
+      const t = params.get('t');
+      let bannerText = '';
+      if (id && state.users.some(u => u.id === id)) {
+        state.activeStaffId = id;
+        bannerText += 'ID terpilih praset dari QR: ' + id + '. ';
+      }
+      if (t) {
+        bannerText += (t === (state.cms.qrToken || 'JUGRA-2026-A1'))
+          ? 'Token QR sah.'
+          : 'AMARAN: token QR tidak sepadan dengan token semasa — poster mungkin lama.';
+      }
+      if (bannerText) {
+        const banner = document.getElementById('qr-banner');
+        const text = document.getElementById('qr-banner-text');
+        if (banner && text) { text.textContent = bannerText; banner.classList.remove('hidden'); }
+      }
+    }
+
+    function initHashRoute() {
+      const map = { '#view-staff': 'staff', '#view-admin': 'admin', '#view-dev': 'dev', '#view-auth': 'auth' };
+      const target = map[location.hash];
+      if (target && target !== 'auth') enterWorkspace(target);
+    }
+
+    function registerServiceWorker() {
+      if (!('serviceWorker' in navigator)) { state.swStatus = 'TIDAK DISOKONG'; return; }
+      if (location.protocol === 'file:') { state.swStatus = 'N/A (file:// — perlukan HTTP(S))'; return; }
+      navigator.serviceWorker.register('sw.js')
+        .then(() => { state.swStatus = 'BERDAFTAR'; })
+        .catch(() => { state.swStatus = 'GAGAL — hoskan melalui HTTP(S)'; });
+    }
+
+
+
+    function calDotClassFor(status) {
+      if (status === 'Lewat') return ' warn';
+      if (status === 'Tidak Hadir (Tidak Bersebab)') return ' err';
+      if (['Urusan Rasmi', 'Kursus / Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab'].includes(status)) return ' info';
+      return status === 'Hadir' ? '' : ' err';
+    }
+
+    function renderAllTakwim() { renderTakwim('staff'); renderTakwim('admin'); }
+
+    function renderTakwim(ctx) {
+      const grid = document.getElementById(ctx + '-cal-grid');
+      if (!grid) return;
+      const todayD = new Date(); todayD.setHours(0, 0, 0, 0);
+      const todayISO = isoOfDate(todayD);
+      if (!state.calMonth) state.calMonth = new Date(todayD.getFullYear(), todayD.getMonth(), 1);
+      const y = state.calMonth.getFullYear(), m = state.calMonth.getMonth();
+      const titleEl = document.getElementById(ctx + '-cal-title');
+      if (titleEl) titleEl.textContent = MONTHS_MS[m] + ' ' + y;
+      const selected = ctx === 'admin'
+        ? ((document.getElementById('adm-filter-date') || {}).value || todayISO)
+        : (state.selectedCalDate || todayISO);
+      const first = new Date(y, m, 1);
+      const start = new Date(y, m, 1 - ((first.getDay() + 6) % 7));
+      let cells = '';
+      DAYS_MS_MON.forEach(dn => { cells += '<div class="cal-head">' + dn + '</div>'; });
+      for (let i = 0; i < 42; i++) {
+        const d = new Date(start.getFullYear(), start.getMonth(), start.getDate() + i);
+        const ds = isoOfDate(d);
+        let dot = '';
+        if (ctx === 'staff') {
+          const rec = state.attendance.find(a => a.staffId === state.activeStaffId && a.date === ds);
+          if (rec) dot = '<span><span class="cal-dot' + calDotClassFor(rec.status) + '"></span></span>';
+        } else if (state.attendance.some(a => a.date === ds)) {
+          dot = '<span><span class="cal-dot info"></span></span>';
+        }
+        const cls = 'cal-cell' + (d.getMonth() !== m ? ' out' : '') + (ds === todayISO ? ' today' : '') + (ds === selected ? ' sel' : '');
+        cells += '<button type="button" class="' + cls + '" onclick="takwimPick(\'' + ds + '\',\'' + ctx + '\')" aria-label="' + ds + '"><span class="cal-num">' + d.getDate() + '</span>' + dot + '</button>';
+      }
+      grid.innerHTML = cells;
+      if (ctx === 'staff') {
+        const el = document.getElementById('staff-cal-detail');
+        if (el) {
+          const rec = state.attendance.find(a => a.staffId === state.activeStaffId && a.date === selected);
+          el.textContent = formatDateLong(selected) + ' — ' + (rec
+            ? ('Masuk ' + formatTime12(rec.checkIn) + ' • Keluar ' + formatTime12(rec.checkOut) + ' • ' + rec.status + (rec.remark ? ' • ' + rec.remark : ''))
+            : 'Tiada rekod kehadiran pada tarikh ini.');
+        }
+      } else {
+        const el = document.getElementById('admin-cal-note');
+        if (el) {
+          const n = state.attendance.filter(a => a.date === selected).length;
+          el.textContent = 'Tarikh laporan: ' + formatDateLong(selected) + ' (' + selected + ') • ' + n + ' rekod tempatan. Klik mana-mana tarikh untuk tukar laporan monitor.';
+        }
+      }
+    }
+
+    function takwimNav(delta, ctx) {
+      const now = new Date();
+      const base = state.calMonth || new Date(now.getFullYear(), now.getMonth(), 1);
+      state.calMonth = new Date(base.getFullYear(), base.getMonth() + delta, 1);
+      renderAllTakwim();
+    }
+
+    function takwimToday(ctx) {
+      const now = new Date();
+      state.calMonth = new Date(now.getFullYear(), now.getMonth(), 1);
+      state.selectedCalDate = isoOfDate(now);
+      if (ctx === 'admin') {
+        const el = document.getElementById('adm-filter-date');
+        if (el) el.value = state.selectedCalDate;
+        renderAdminMonitor();
+      } else {
+        const ld = document.getElementById('leave-date');
+        if (ld) ld.value = state.selectedCalDate;
+      }
+      renderAllTakwim();
+    }
+
+    function takwimPick(ds, ctx) {
+      state.selectedCalDate = ds;
+      const d = new Date(ds + 'T00:00:00');
+      state.calMonth = new Date(d.getFullYear(), d.getMonth(), 1);
+      if (ctx === 'admin') {
+        const el = document.getElementById('adm-filter-date');
+        if (el) el.value = ds;
+        renderAdminMonitor();
+      } else {
+        const ld = document.getElementById('leave-date');
+        if (ld) ld.value = ds;
+      }
+      renderAllTakwim();
+    }
+
+
+
+    function sysLevelMeta(level) {
+      if (level === 'ok') return ['OK', 'ok'];
+      if (level === 'warn') return ['AMARAN', 'warn'];
+      if (level === 'err') return ['ERROR', 'err'];
+      return ['IDLE', 'idle'];
+    }
+    function sysCard(name, level, metric, detail, action) {
+      const meta = sysLevelMeta(level);
+      let h = '<div class="sys-card"><div class="sys-name"><span class="sys-dot ' + meta[1] + '"></span>' + esc(name) + '</div>';
+      h += '<div class="sys-status st-' + meta[1] + '">' + meta[0] + '</div>';
+      if (metric) h += '<div class="sys-metric">' + esc(metric) + '</div>';
+      if (detail) h += '<div class="sys-detail">' + esc(detail) + '</div>';
+      if (action) h += '<button type="button" onclick="' + action + '">BUKA FUNGSI →</button>';
+      return h + '</div>';
+    }
+
+    function renderSystemDashboard() {
+      const grid = document.getElementById('sys-indicators');
+      if (!grid) return;
+      const checks = [];
+
+      // Frontend & data induk
+      if (state.users.length === 130) checks.push(['Aplikasi Frontend', 'ok', '130 warga G001–G116 + A001–A014 dimuatkan']);
+      else if (state.users.length > 0) checks.push(['Aplikasi Frontend', 'warn', state.users.length + ' warga dimuatkan — bukan 130']);
+      else checks.push(['Aplikasi Frontend', 'err', 'Tiada data warga dimuatkan']);
+
+      // Jam masa nyata
+      const clockEl = document.getElementById('live-clock');
+      const clockTxt = clockEl ? clockEl.textContent.trim() : '';
+      if (/(AM|PM)$/.test(clockTxt)) checks.push(['Jam Masa Nyata 12-jam', 'ok', clockTxt + ' • ' + formatDateLong(new Date())]);
+      else checks.push(['Jam Masa Nyata 12-jam', 'err', 'Jam masa nyata tidak berformat AM/PM']);
+
+      // Google Apps Script backend
+      if (state.gasUrl && state.idToken) checks.push(['Backend GAS / Sheets', 'ok', 'Terhubung — sync aktif apabila log masuk Gmail']);
+      else if (state.gasUrl) checks.push(['Backend GAS / Sheets', 'warn', 'URL GAS dikonfigurasi — belum log masuk, sync ditangguhkan']);
+      else checks.push(['Backend GAS / Sheets', 'idle', 'Mod tempatan — URL GAS belum dikonfigurasi di [⚙ KONFIG GAS/OAUTH]']);
+
+      // Google OAuth
+      if (state.clientId && state.gasUrl) checks.push(['Google OAuth 2.0', 'ok', 'Client ID dikonfigurasi']);
+      else if (state.clientId || state.gasUrl) checks.push(['Google OAuth 2.0', 'warn', 'Konfigurasi OAuth/GAS tidak lengkap']);
+      else checks.push(['Google OAuth 2.0', 'idle', 'Belum dikonfigurasi — portal tempatan digunakan']);
+
+      // Storan tempatan
+      let storageLevel = 'ok', storageDetail = 'Boleh ditulis';
+      try {
+        localStorage.setItem('ehadir_probe', '1');
+        localStorage.removeItem('ehadir_probe');
+        const bytes = Object.keys(KEYS).reduce((s, k) => s + ((localStorage.getItem(KEYS[k]) || '').length), 0);
+        storageDetail = 'localStorage sihat • data tempatan ≈' + Math.round(bytes / 1024) + ' KB';
+      } catch (e) { storageLevel = 'err'; storageDetail = 'localStorage tidak boleh ditulis: ' + e.message; }
+      checks.push(['Storan Tempatan', storageLevel, storageDetail]);
+
+      // PWA / Service Worker
+      if (state.swStatus === 'BERDAFTAR') checks.push(['PWA / Service Worker', 'ok', 'Service Worker berdaftar — boleh pasang sebagai app']);
+      else if (state.swStatus.indexOf('N/A') === 0) checks.push(['PWA / Service Worker', 'warn', 'Perlukan HTTP(S) — buka melalui start.bat/server.py, bukan file://']);
+      else if (state.swStatus.indexOf('GAGAL') === 0) checks.push(['PWA / Service Worker', 'err', 'Pendaftaran Service Worker gagal']);
+      else if (state.swStatus === 'TIDAK DISOKONG') checks.push(['PWA / Service Worker', 'warn', 'Pelayar ini tidak menyokong Service Worker']);
+      else checks.push(['PWA / Service Worker', 'idle', 'Status: ' + state.swStatus]);
+
+      // CMS sekolah
+      if (state.cms.schoolName && state.cms.schoolCode) {
+        checks.push(['CMS Sekolah', 'ok', state.cms.schoolCode + ' • PG ' + formatTime12(state.cms.officialTimeIn) + '–' + formatTime12(state.cms.officialTimeOut) + ' • PTG ' + formatTime12(state.cms.officialTimeInPTG || '12:30') + '–' + formatTime12(state.cms.officialTimeOutPTG || '18:30')]);
+      } else checks.push(['CMS Sekolah', 'err', 'Identiti sekolah tidak lengkap dalam CMS']);
+
+      // Rekod kehadiran & sync
+      const pending = state.attendance.filter(a => a.synced === false).length;
+      if (pending > 0) checks.push(['Penyegerakan Rekod', 'warn', pending + ' rekod belum sync ke GAS (tersimpan tempatan)']);
+      else if (state.attendance.length > 0) checks.push(['Penyegerakan Rekod', 'ok', state.attendance.length + ' rekod kehadiran tempatan']);
+      else checks.push(['Penyegerakan Rekod', 'idle', 'Belum ada rekod kehadiran — portal sedia digunakan']);
+
+      // Telemetri
+      const tErr = state.telemetry.filter(l => l.outcome === 'ERROR').length;
+      const tDenied = state.telemetry.filter(l => l.outcome === 'DENIED').length;
+      if (tErr > 0) checks.push(['Telemetri & Audit', 'warn', tErr + ' error direkod — semak Telemetry Stream di bawah']);
+      else if (tDenied > 0) checks.push(['Telemetri & Audit', 'warn', tDenied + ' cubaan akses luar disekat (DENIED)']);
+      else if (state.telemetry.length > 0) checks.push(['Telemetri & Audit', 'ok', state.telemetry.length + ' peristiwa direkod, tiada error']);
+      else checks.push(['Telemetri & Audit', 'idle', 'Belum ada peristiwa telemetri']);
+
+      // Takwim
+      const calCells = document.querySelectorAll('#staff-cal-grid .cal-cell').length;
+      if (calCells === 42) checks.push(['Takwim & Kalendar', 'ok', 'Kalendar ' + MONTHS_MS[new Date().getMonth()] + ' ' + new Date().getFullYear() + ' dirender (42 sel)']);
+      else checks.push(['Takwim & Kalendar', 'warn', 'Grid takwim belum lengkap (' + calCells + '/42 sel)']);
+
+      grid.innerHTML = checks.map(c => sysCard(c[0], c[1], '', c[2])).join('');
+
+      const nOk = checks.filter(c => c[1] === 'ok').length;
+      const nWarn = checks.filter(c => c[1] === 'warn').length;
+      const nErr = checks.filter(c => c[1] === 'err').length;
+      const nIdle = checks.filter(c => c[1] === 'idle').length;
+      const badge = document.getElementById('sys-overview-badge');
+      if (badge) {
+        if (nErr > 0) { badge.textContent = '🔴 ADA RALAT — SEMAK DI BAWAH'; badge.className = 'bdg err'; }
+        else if (nWarn > 0) { badge.textContent = '🟠 PERLU PERHATIAN'; badge.className = 'bdg warn'; }
+        else { badge.textContent = '🟢 SISTEM BERFUNGSI' + (state.gasUrl ? '' : ' (MOD TEMPATAN)'); badge.className = 'bdg ok'; }
+      }
+      const last = document.getElementById('sys-lastcheck');
+      if (last) last.textContent = 'Semakan terakhir: ' + formatDateLong(new Date()) + ', ' + formatClock12(new Date()) + ' • OK ' + nOk + ' • AMARAN ' + nWarn + ' • ERROR ' + nErr + ' • IDLE ' + nIdle;
+      return checks;
+    }
+
+    function devJump(ws, tab) {
+      enterWorkspace(ws);
+      if (ws === 'admin' && tab) switchAdminTab(tab);
+    }
+
+    function renderDevRoleDashboards() {
+      const today = getTodayISO();
+      const dayRecs = state.attendance.filter(a => a.date === today);
+      const byStatus = s => dayRecs.filter(a => a.status === s).length;
+      const specialStatuses = ['Urusan Rasmi', 'Kursus / Bengkel', 'CRK', 'Cuti Sakit (MC)', 'Cuti Bersebab'];
+      const nSpecialToday = dayRecs.filter(a => specialStatuses.includes(a.status)).length;
+
+      // --- Dashboard Section AKP / Pentadbir ---
+      const admEl = document.getElementById('dev-admin-dash');
+      if (admEl) {
+        const mapped = state.users.filter(u => (u.email || '').includes('@')).length;
+        const incidents = state.telemetry.filter(l => l.category === 'ADMIN_INCIDENT').length;
+        const lastExport = state.telemetry.find(l => l.eventName === 'EXPORT_ATTENDANCE_CSV');
+        const cards = [
+          sysCard('Pemantauan Harian', dayRecs.length ? 'ok' : 'idle', dayRecs.length + ' rekod hari ini',
+            'Hadir ' + byStatus('Hadir') + ' • Lewat ' + byStatus('Lewat') + ' • Khas ' + nSpecialToday + ' • Belum ' + Math.max(0, state.users.length - dayRecs.length) + ' (' + formatDateLong(today) + ')',
+            "devJump('admin','monitor')"),
+          sysCard('Direktori Gmail (130)', mapped === state.users.length ? 'ok' : (mapped > 0 ? 'warn' : 'idle'), mapped + '/' + state.users.length + ' Gmail dipetakan',
+            mapped === state.users.length ? 'Semua warga mempunyai Gmail berdaftar' : (state.users.length - mapped) + ' warga belum mempunyai Gmail — isi di tab Direktori',
+            "devJump('admin','directory')"),
+          sysCard('CMS Portal Sekolah', (state.cms.schoolName && state.cms.schoolCode) ? 'ok' : 'err', state.cms.schoolCode || '-',
+            esc(state.cms.schoolName) + ' • PG ' + formatTime12(state.cms.officialTimeIn) + '–' + formatTime12(state.cms.officialTimeOut) + ' • PTG ' + formatTime12(state.cms.officialTimeInPTG || '12:30') + '–' + formatTime12(state.cms.officialTimeOutPTG || '18:30'),
+            "devJump('admin','cms')"),
+          sysCard('Buletin Pengumuman', state.cms.announcementTitle ? 'ok' : 'idle', state.cms.announcementTitle ? 'DITERBITKAN' : 'TIADA BULETIN',
+            state.cms.announcementTitle ? (state.cms.announcementTitle + ' (' + (state.cms.announcementDate || '-') + ')') : 'Belum ada pengumuman diterbitkan ke portal guru',
+            "devJump('admin','cms')"),
+          sysCard('Eksport / Import CSV', lastExport ? 'ok' : 'idle', lastExport ? 'PERNAH DIEKSPORT' : 'SEDIA DIGUNAKAN',
+            lastExport ? ('Terakhir: ' + formatClock12(new Date(lastExport.timestamp)) + ' — ' + lastExport.details) : 'Eksport laporan & import pukal Gmail belum digunakan sesi ini',
+            "devJump('admin','monitor')"),
+          sysCard('Lapor Insiden ke Dev', incidents > 0 ? 'warn' : 'ok', incidents + ' tiket insiden',
+            incidents > 0 ? 'Ada tiket insiden direkod — semak Telemetry Stream' : 'Tiada insiden direkodkan pentadbir',
+            "devJump('admin','incident')")
+        ];
+        admEl.innerHTML = cards.join('');
+      }
+
+      // --- Dashboard Section Staff / Guru ---
+      const staffEl = document.getElementById('dev-staff-dash');
+      if (staffEl) {
+        const active = state.users.find(u => u.id === state.activeStaffId) || state.users[0];
+        const pol = active ? sessionPolicy(active) : null;
+        const nIn = dayRecs.filter(a => a.checkIn).length;
+        const nOut = dayRecs.filter(a => a.checkOut).length;
+        const nSpecialAll = state.attendance.filter(a => specialStatuses.includes(a.status)).length;
+        const calCells = document.querySelectorAll('#staff-cal-grid .cal-cell').length;
+        const cards = [
+          sysCard('Terminal Masa Nyata', document.getElementById('live-clock') && /(AM|PM)$/.test(document.getElementById('live-clock').textContent.trim()) ? 'ok' : 'err',
+            formatClock12(new Date()), formatDateLong(new Date()) + ' • Polisi aktif: ' + (pol ? formatTime12(pol.in) + ' – ' + formatTime12(pol.out) : '-'),
+            "devJump('staff','')"),
+          sysCard('Daftar Masuk / Keluar', dayRecs.length ? 'ok' : 'idle', nIn + ' masuk • ' + nOut + ' keluar',
+            'Rekod hari ini (' + today + '): Hadir ' + byStatus('Hadir') + ' • Lewat ' + byStatus('Lewat'),
+            "devJump('staff','')"),
+          sysCard('Status Khas Guru', (nSpecialToday || nSpecialAll) ? 'ok' : 'idle', nSpecialAll + ' rekod khas',
+            'Hari ini ' + nSpecialToday + ' (Urusan Rasmi / Kursus / CRK / MC) daripada jumlah keseluruhan',
+            "devJump('staff','')"),
+          sysCard('Log Peribadi Aktif', active ? 'ok' : 'err', active ? active.id : '-',
+            active ? (active.name + ' • Sesi ' + (active.ppki ? 'PPKI (PG)' : active.session)) : 'Tiada staff aktif dipilih',
+            "devJump('staff','')"),
+          sysCard('Buletin di Portal Guru', state.cms.announcementTitle ? 'ok' : 'idle', state.cms.announcementTitle ? 'DIPAPARKAN' : 'TIADA',
+            state.cms.announcementTitle ? state.cms.announcementTitle : 'Portal guru belum menerima pengumuman CMS',
+            "devJump('staff','')"),
+          sysCard('Takwim & QR Portal Guru', calCells === 42 ? 'ok' : 'warn', state.selectedCalDate || today,
+            formatDateLong(state.selectedCalDate || today) + ' • Takwim ' + MONTHS_MS[new Date().getMonth()] + ' ' + new Date().getFullYear() + ' • Token QR: ' + (state.cms.qrToken || '-'),
+            "devJump('staff','')")
+        ];
+        staffEl.innerHTML = cards.join('');
+      }
+    }
+
+
+    // --- INFRASTRUCTURE CONFIG MODAL ---
+    function openModal(id) {
+      if (id === 'modal-config') {
+        document.getElementById('cfg-client-id').value = state.clientId;
+        document.getElementById('cfg-gas-url').value = state.gasUrl;
+      }
+      document.getElementById(id).classList.add('open');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+    }
+    function saveInfraConfig(e) {
+      e.preventDefault();
+      state.clientId = document.getElementById('cfg-client-id').value.trim();
+      state.gasUrl = document.getElementById('cfg-gas-url').value.trim();
+      localStorage.setItem(KEYS.CLIENT_ID, state.clientId);
+      localStorage.setItem(KEYS.GAS_URL, state.gasUrl);
+      updateInfraUI();
+      initGoogleOAuth();
+      closeModal('modal-config');
+      toast('Konfigurasi Google Cloud & Apps Script disimpan.');
+    }
+    function clearInfraConfig() {
+      localStorage.removeItem(KEYS.CLIENT_ID);
+      localStorage.removeItem(KEYS.GAS_URL);
+      state.clientId = '';
+      state.gasUrl = '';
+      updateInfraUI();
+      initGoogleOAuth();
+      closeModal('modal-config');
+      toast('Konfigurasi dipadamkan.');
+    }
+    function updateInfraUI() {
+      const dot = document.getElementById('gas-dot');
+      const txt = document.getElementById('gas-status-text');
+      if (state.clientId && state.gasUrl) {
+        dot.className = 'dot live';
+        txt.textContent = 'BACKEND: GOOGLE SHEETS + OAUTH 2.0 AKTIF';
+      } else {
+        dot.className = 'dot';
+        txt.textContent = 'BACKEND: MOD TEMPATAN (130 WARGA SMK JUGRA AKTIF)';
+      }
+    }
+
+    // --- HELPERS ---
+    function startClock() {
+      const tick = () => {
+        const now = new Date();
+        const c = document.getElementById('live-clock');
+        const d = document.getElementById('live-date');
+        if (c) c.textContent = formatClock12(now);
+        if (d) d.textContent = formatDateLong(now).toUpperCase();
+      };
+      tick();
+      setInterval(tick, 1000);
+    }
+    function getTodayISO() {
+      const d = new Date();
+      return new Date(d.getTime() - d.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    }
+    function getNowHHMM() {
+      return new Date().toTimeString().slice(0, 5);
+    }
+    function renderStatusBadge(st) {
+      const cls = st === 'Hadir' ? 'ok' : st === 'Lewat' ? 'warn' : (st === 'Belum Direkod' || st === 'Tidak Hadir (Tidak Bersebab)') ? 'err' : 'info';
+      return `<span class="bdg ${cls}">${esc(st)}</span>`;
+    }
+    function triggerDownload(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+    function esc(s) {
+      if (s === null || s === undefined) return '';
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+    function toast(msg, isErr = false) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'toast' + (isErr ? ' err' : '');
+      el.innerHTML = `<span>${esc(msg)}</span><span style="cursor:pointer;" onclick="this.parentElement.remove()">[X]</span>`;
+      box.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 4000);
+    }
+  </script>
+</body>
+</html>

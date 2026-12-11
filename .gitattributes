@@ -1,0 +1,8 @@
+# Baris baharu konsisten merentas Windows/Linux:
+# .bat kekal CRLF untuk cmd.exe, fail teks lain LF, binari tidak disentuh.
+* text=auto eol=lf
+*.bat text eol=crlf
+*.sh text eol=lf
+*.pdf binary
+*.png binary
+*.ico binary

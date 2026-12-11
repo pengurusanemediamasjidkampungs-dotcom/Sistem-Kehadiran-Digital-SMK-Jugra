@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Pengguna e-Hadir SMK Jugra (BEA1066)</title>
+<style>
+  :root{--navy:#0f2537;--blue:#1e3a8a;--gold:#d97706;--ink:#17202a;--mut:#5b6b7a;--line:#cbd5e1;--bg:#f4f6f8;--ok:#15803d;--warn:#d97706;--err:#dc2626;--info:#2563eb;--idle:#3f3f3f}
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.55}
+  .page{max-width:980px;margin:0 auto;padding:28px 18px 70px}
+  a{color:var(--blue)}
+  code,.mono{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+  .cover{background:linear-gradient(150deg,var(--navy),var(--blue) 60%,#1d4ed8);color:#fff;padding:44px 34px 36px;border-bottom:8px solid var(--gold)}
+  .cover .kicker{letter-spacing:.18em;text-transform:uppercase;color:#fcd34d;font-size:12px;font-weight:700}
+  .cover h1{font-size:42px;line-height:1.08;margin:10px 0 8px;letter-spacing:-.02em}
+  .cover p{color:#dbeafe;max-width:640px;margin:0}
+  .cover-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .pill{border:1px solid rgba(255,255,255,.4);padding:5px 11px;border-radius:999px;font-size:12px;font-family:var(--mono,monospace)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 3px rgba(15,37,55,.06)}
+  h2{font-size:26px;margin:6px 0 4px;color:var(--navy);letter-spacing:-.01em}
+  h2 .no{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--navy);color:#fcd34d;font-size:18px;margin-right:8px;vertical-align:middle}
+  h3{font-size:17px;margin:18px 0 6px;color:var(--navy)}
+  .lead{color:var(--mut);margin-top:0}
+  .toc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+  .toc a{display:block;background:#fff;border:1px solid var(--line);border-left:5px solid var(--gold);border-radius:10px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+  .toc a b{color:var(--navy)}
+  .flow{display:flex;flex-wrap:wrap;align-items:stretch;gap:0;margin:14px 0}
+  .step{flex:1 1 140px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:10px 12px;position:relative}
+  .step b{display:block;color:var(--navy);font-size:13px;margin-bottom:3px}
+  .step span{font-size:12.5px;color:#334155}
+  .step:not(:last-child)::after{content:"➔";position:absolute;right:-13px;top:42%;z-index:2;background:var(--gold);color:#fff;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-size:12px}
+  .flow .step:not(:last-child){margin-right:14px}
+  .phones{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:14px 0}
+  @media(max-width:700px){.phones{grid-template-columns:1fr}.cover h1{font-size:32px}}
+  .phone{border:3px solid #1f2937;border-radius:26px;padding:12px;background:#fff;min-height:250px}
+  .phone .notch{width:90px;height:6px;border-radius:3px;background:#1f2937;margin:0 auto 10px}
+  .phone .bar{background:var(--navy);color:#fff;border-radius:10px;padding:8px 10px;font-size:12px;font-weight:700;margin-bottom:10px}
+  .phone .row{display:flex;justify-content:space-between;align-items:center;padding:8px 6px;border-bottom:1px dashed var(--line);font-size:13px}
+  .btn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;margin-top:10px}
+  .btn.alt{background:var(--gold);color:#111}
+  .clockmock{text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:#f8fafc}
+  .clockmock .t{font-family:ui-monospace,monospace;font-size:30px;font-weight:800;color:var(--navy)}
+  .cal7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:11px;text-align:center}
+  .cal7 div{padding:5px 0;border:1px solid #e2e8f0;border-radius:5px}
+  .cal7 .hd{border:0;color:var(--mut);font-weight:700}
+  .cal7 .today{background:var(--navy);color:#fcd34d;font-weight:800}
+  .cal7 .dotok::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin:2px auto 0}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;margin:12px 0}
+  th{background:var(--navy);color:#fff;text-align:left;padding:9px 10px;font-size:12px;text-transform:uppercase;letter-spacing:.03em}
+  td{border-bottom:1px solid var(--line);padding:9px 10px;vertical-align:top}
+  tr:nth-child(even) td{background:#f8fafc}
+  .bdg{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;border:1.5px solid}
+  .b-ok{color:var(--ok);border-color:var(--ok)} .b-warn{color:var(--warn);border-color:var(--warn)} .b-err{color:var(--err);border-color:var(--err)} .b-info{color:var(--info);border-color:var(--info)} .b-idle{color:var(--idle);border-color:var(--idle)}
+  .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:middle;border:1px solid #999}
+  .d-ok{background:#22c55e}.d-warn{background:#f59e0b}.d-err{background:#ef4444}.d-idle{background:#262626}
+  .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin:12px 0}
+  .minicard{border:1.5px solid var(--line);border-radius:12px;padding:12px;background:#fff}
+  .minicard b.nm{font-size:12px;text-transform:uppercase;color:var(--mut);display:block}
+  .minicard .metric{font-family:ui-monospace,monospace;font-weight:800;font-size:16px;color:var(--navy);margin:4px 0}
+  .minicard p{margin:0;font-size:12.5px;color:var(--mut)}
+  .tabrow{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+  .tabrow span{font-family:ui-monospace,monospace;font-size:11px;border:1.5px solid var(--navy);border-radius:8px;padding:6px 10px;background:#fff}
+  .tabrow span.on{background:var(--navy);color:#fcd34d;font-weight:800}
+  .check{list-style:none;padding:0;margin:8px 0}
+  .check li{padding:8px 10px 8px 14px;border:1px solid var(--line);border-radius:10px;margin-bottom:7px;background:#fff}
+  .check li::before{content:"☐ ";font-size:17px;color:var(--gold);font-weight:800}
+  .warnbox{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .errbox{background:#fef2f2;border:1.5px solid #f87171;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .okbox{background:#f0fdf4;border:1.5px solid #4ade80;border-radius:12px;padding:14px 16px;margin:14px 0}
+  .arch{width:100%;height:auto;display:block}
+  .small{font-size:12.5px;color:var(--mut)}
+  .timeline{border-left:4px solid var(--gold);margin:14px 0 14px 8px;padding-left:18px}
+  .timeline div{position:relative;padding:6px 0 12px}
+  .timeline div::before{content:"";position:absolute;left:-27px;top:12px;width:14px;height:14px;border-radius:50%;background:var(--gold);border:2.5px solid #fff;box-shadow:0 0 0 1.5px var(--gold)}
+  .timeline b{color:var(--navy)}
+  @media print{
+    body{background:#fff}.page{max-width:none;padding:0}
+    .card{box-shadow:none;break-inside:avoid}
+    section{break-inside:avoid-page}
+    a{color:var(--ink);text-decoration:none}
+    @page{margin:14mm 12mm}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ================= COVER ================= -->
+  <div class="cover">
+    <div class="kicker">SMK Jugra · BEA1066 · Banting, Selangor</div>
+    <h1>Manual Pengguna<br>e-Hadir SMK Jugra</h1>
+    <p>Panduan bergambar untuk tiga peranan — <b>AKP/Pentadbir</b>, <b>Staff/Guru</b> dan <b>Dev</b>: daripada terima pautan WhatsApp, pasang PWA, kegunaan harian, pemantauan, token pengesahan, hingga laporan ke Dev.</p>
+    <div class="cover-meta">
+      <span class="pill">130 WARGA · G001–G116 + A001–A014</span>
+      <span class="pill">3 RUANG KERJA · 1 SISTEM</span>
+      <span class="pill">DATA INDUK 3 NOV 2026</span>
+      <span class="pill">PWA · GOOGLE SHEETS</span>
+    </div>
+  </div>
+
+  <!-- ================= PETA SISTEM ================= -->
+  <section class="card" id="peta">
+    <h2>Peta Sistem — 3 Ruang Kerja dalam Satu PWA</h2>
+    <p class="lead">Satu pautan aplikasi dibuka ikut peranan Gmail pengguna. Sila guna manual mengikut peranan anda.</p>
+    <svg class="arch" viewBox="0 0 920 310" role="img" aria-label="Rajah seni bina sistem">
+      <defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 Z" fill="#0f2537"/></marker></defs>
+      <!-- Telefon -->
+      <rect x="10" y="70" width="170" height="170" rx="18" fill="#ffffff" stroke="#0f2537" stroke-width="3"/>
+      <rect x="10" y="70" width="170" height="34" rx="16" fill="#0f2537"/>
+      <text x="95" y="92" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="bold">e-Hadir Jugra</text>
+      <text x="95" y="135" text-anchor="middle" fill="#17202a" font-size="13" font-weight="bold">Telefon Warga</text>
+      <text x="95" y="162" text-anchor="middle" fill="#5b6b7a" font-size="12">PWA (ikon skrin utama)</text>
+      <text x="95" y="182" text-anchor="middle" fill="#5b6b7a" font-size="12">Chrome / Safari</text>
+      <text x="95" y="212" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">Daftar Masuk · Keluar</text>
+      <!-- Hos -->
+      <rect x="250" y="70" width="180" height="170" rx="14" fill="#eff6ff" stroke="#2563eb" stroke-width="2.5"/>
+      <text x="340" y="108" text-anchor="middle" fill="#0f2537" font-size="15" font-weight="bold">Hos HTTPS</text>
+      <text x="340" y="140" text-anchor="middle" fill="#334155" font-size="12.5">index.html + sw.js</text>
+      <text x="340" y="164" text-anchor="middle" fill="#334155" font-size="12.5">manifest · ikon PWA</text>
+      <text x="340" y="200" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">Pautan WhatsApp pergi sini</text>
+      <!-- GAS -->
+      <rect x="500" y="70" width="180" height="170" rx="14" fill="#fffbeb" stroke="#d97706" stroke-width="2.5"/>
+      <text x="590" y="108" text-anchor="middle" fill="#0f2537" font-size="15" font-weight="bold">Apps Script</text>
+      <text x="590" y="140" text-anchor="middle" fill="#334155" font-size="12.5">Code.gs · JWT Google</text>
+      <text x="590" y="164" text-anchor="middle" fill="#334155" font-size="12.5">RBAC · Telemetri</text>
+      <text x="590" y="200" text-anchor="middle" fill="#d97706" font-size="12" font-weight="bold">Sahkan Gmail + Peranan</text>
+      <!-- Sheets -->
+      <rect x="745" y="70" width="165" height="170" rx="14" fill="#f0fdf4" stroke="#15803d" stroke-width="2.5"/>
+      <text x="827" y="108" text-anchor="middle" fill="#0f2537" font-size="15" font-weight="bold">Google Sheets</text>
+      <text x="827" y="142" text-anchor="middle" fill="#334155" font-size="12">Users · Attendance</text>
+      <text x="827" y="166" text-anchor="middle" fill="#334155" font-size="12">CMS_Config</text>
+      <text x="827" y="190" text-anchor="middle" fill="#334155" font-size="12">TelemetryLogs</text>
+      <text x="827" y="218" text-anchor="middle" fill="#15803d" font-size="12" font-weight="bold">Sumber kebenaran</text>
+      <line x1="184" y1="155" x2="240" y2="155" stroke="#0f2537" stroke-width="2.5" marker-end="url(#arr)"/>
+      <line x1="434" y1="155" x2="490" y2="155" stroke="#0f2537" stroke-width="2.5" marker-end="url(#arr)"/>
+      <line x1="684" y1="155" x2="735" y2="155" stroke="#0f2537" stroke-width="2.5" marker-end="url(#arr)"/>
+      <text x="460" y="285" text-anchor="middle" fill="#5b6b7a" font-size="13">Google OAuth Token → Backend semak Gmail dalam tab <tspan font-weight="bold">Users</tspan> → buka ruang kerja ikut peranan (teacher / admin / developer)</text>
+      <text x="460" y="30" text-anchor="middle" fill="#0f2537" font-size="14" font-weight="bold">Pautan WhatsApp → Pasang PWA → Log Masuk Gmail → Guna Mengikut Peranan</text>
+    </svg>
+    <div class="grid3">
+      <div class="minicard"><b class="nm">Ruang Kerja 01 · Staff/Guru</b><div class="metric">Daftar Masuk/Keluar</div><p>Terminal masa nyata AM/PM, status khas, log peribadi, Takwim, buletin sekolah.</p></div>
+      <div class="minicard"><b class="nm">Ruang Kerja 02 · AKP/Pentadbir</b><div class="metric">Pantau Semua 130 Warga</div><p>Pemantauan harian, direktori Gmail, CMS, poster QR, lapor insiden.</p></div>
+      <div class="minicard"><b class="nm">Ruang Kerja 03 · Dev</b><div class="metric">Pantau Kesihatan Sistem</div><p>General Dashboard, section Admin &amp; Staff, telemetri, Code.gs, diagnostik.</p></div>
+    </div>
+    <h3>Isi kandungan manual ini</h3>
+    <div class="toc">
+      <a href="#akp"><b>1 · AKP / Pentadbir</b><br><span class="small">Pasang PWA → setup Gmail/ID → pantau &amp; klasifikasikan setiap hari → CMS &amp; QR → lapor insiden</span></a>
+      <a href="#staff"><b>2 · Staff / Guru</b><br><span class="small">Pautan WhatsApp → install → log masuk → rutin harian → Takwim → lapor masalah ke Dev</span></a>
+      <a href="#dev"><b>3 · Dev</b><br><span class="small">General Dashboard (hijau/oren/merah/hitam) → section Admin &amp; Staff → telemetri → deploy Code.gs → diagnostik</span></a>
+      <a href="#lampiran"><b>Lampiran</b><br><span class="small">Token &amp; keselamatan · penyelesaian masalah · senarai semak pelancaran rasmi</span></a>
+    </div>
+  </section>
+
+  <!-- ================= 1 AKP ================= -->
+  <section class="card" id="akp">
+    <h2><span class="no">1</span>AKP / Pentadbir — Panduan Penggunaan</h2>
+    <p class="lead">Peranan anda: memastikan **kesemua 116 guru + 14 AKP** direkodkan setiap hari — hadir tepat masa, lewat, ada urusan rasmi, cuti bersebab, atau tidak hadir tanpa sebab yang disahkan melalui proses sekolah.</p>
+
+    <h3>1.1 Aliran dari pautan WhatsApp hingga boleh memantau</h3>
+    <div class="flow">
+      <div class="step"><b>1 · Terima pautan</b><span>URL <b>HTTPS</b> sistem daripada Dev/AKP utama melalui WhatsApp. Buka dalam <b>Chrome/Safari</b>, bukan kekal dalam WhatsApp.</span></div>
+      <div class="step"><b>2 · Pasang PWA</b><span>Android: ⋮ → <i>Install app</i>. iPhone: Safari <i>Share → Add to Home Screen</i>.</span></div>
+      <div class="step"><b>3 · Log masuk Gmail</b><span>Pilih Gmail yang telah dipetakan kepada ID anda. Peranan <code>admin</code> membuka portal ini.</span></div>
+      <div class="step"><b>4 · Semak dashboard</b><span>Dev → General Dashboard: penanda GAS/OAuth hijau, Direktori menunjukkan pemetaan Gmail.</span></div>
+      <div class="step"><b>5 · Pantau harian</b><span>Guna garis masa 1.3 setiap hari persekolahan.</span></div>
+    </div>
+    <div class="warnbox"><b>⚠️ Amaran pautan tempatan:</b> pautan <code>http://127.0.0.1:8000</code> hanya berfungsi pada komputer yang menjalankan <code>start.bat</code>. Telefon lain tidak boleh membukanya dan PWA tidak akan dipasang. Untuk warga, sistem mesti dihoskan pada URL <b>HTTPS</b> sekolah.</div>
+
+    <div class="phones">
+      <div class="phone">
+        <div class="notch"></div><div class="bar">ANDROID · CHROME — Pasang PWA</div>
+        <div class="row"><span>1. Buka pautan HTTPS dalam Chrome</span><b>›</b></div>
+        <div class="row"><span>2. Ketik menu <b>⋮</b> di kanan atas</span><b>⋮</b></div>
+        <div class="row"><span>3. Pilih <b>Install app</b> / <b>Add to Home screen</b></span><b>＋</b></div>
+        <div class="row"><span>4. Ketik <b>Install</b> — ikon “e-Hadir Jugra” muncul di skrin utama</span><b class="bdg b-ok">OK</b></div>
+        <span class="btn alt">Contoh menu Chrome</span>
+      </div>
+      <div class="phone">
+        <div class="notch"></div><div class="bar">IPHONE · SAFARI — Tambah ke Skrin Utama</div>
+        <div class="row"><span>1. Buka pautan dalam Safari</span><b>›</b></div>
+        <div class="row"><span>2. Ketik butang <b>Share ↑</b></span><b>↑</b></div>
+        <div class="row"><span>3. Pilih <b>Add to Home Screen</b></span><b>＋</b></div>
+        <div class="row"><span>4. Ketik <b>Add</b> — buka app daripada ikon selepas itu</span><b class="bdg b-ok">OK</b></div>
+        <span class="btn alt">Safari tidak papar prompt automatik</span>
+      </div>
+    </div>
+
+    <h3>1.2 Empat tab kerja anda</h3>
+    <div class="tabrow">
+      <span class="on">01 PEMANTAUAN HARIAN</span><span>02 DIREKTORI GMAIL (130)</span><span>03 CMS PORTAL SEKOLAH</span><span>04 LAPOR INSIDEN KE DEV</span>
+    </div>
+    <table>
+      <tr><th style="width:22%">Tab &amp; butang penting</th><th>Fungsi — apa yang anda lakukan</th></tr>
+      <tr><td><b>01 Pemantauan Harian</b><br>KPI · Pecahan Status · Trend 7 Hari · Takwim<br><code>UBAH</code> · <code>EKSPORT CSV</code></td><td>Pantau kesemua 130 warga pada tarikh dipilih: Hadir tepat, Lewat, Urusan/Cuti, Belum Hadir. Tapis mengikut kategori/sesi (Guru/AKP/PG/PTG/PPKI), status dan carian; klik tarikh pada <b>Takwim</b> untuk tukar tarikh laporan; guna <b>UBAH</b> untuk sahkan status seseorang dengan catatan audit; <b>EKSPORT CSV</b> mengikut penapis untuk arkib.</td></tr>
+      <tr><td><b>02 Direktori Gmail (130)</b><br><code>EDIT</code> · <code>SIMPAN KE DIREKTORI</code><br><code>IMPORT CSV PUKAL</code> · <code>MUAT TURUN TEMPLAT</code></td><td>Petakan ID <code>G001–G116/A001–A014</code> kepada Gmail + peranan (<code>teacher</code>/<code>admin</code>/<code>developer</code>). Satu suntingan individu, tampal CSV pukal (<code>ID,EMAIL,NAMA,ROLE,JAWATAN</code>) atau pilih fail .csv, dan muat turun templat Users untuk Google Sheets.</td></tr>
+      <tr><td><b>03 CMS Portal Sekolah</b><br><code>SIMPAN TETAPAN CMS</code><br><code>TERBITKAN PENGUMUMAN</code><br>Poster QR · <code>CETAK POSTER</code></td><td>Tetapkan nama/kod sekolah (SMK Jugra / BEA1066), masa PG &amp; PTG (12-jam dipaparkan), terbitkan buletin ke portal guru, dan cetak <b>Poster QR Daftar Kehadiran</b> untuk pagar sekolah. Jana token baharu jika poster lama disalahgunakan.</td></tr>
+      <tr><td><b>04 Lapor Insiden ke Dev</b><br><code>HANTAR KE KONSOL DEVELOPER</code></td><td>Hantar tiket teknikal/audit kepada Dev: kelewatan sync, isu Gmail guru, permintaan audit rekod, atau cadangan. Nyatakan nama/ID terlibat, masa dan mesej ralat — Dev akan nampak dalam Telemetry Stream.</td></tr>
+    </table>
+
+    <h3>1.3 Garis masa pemantauan setiap hari</h3>
+    <div class="timeline">
+      <div><b>Sebelum waktu masuk sesi</b> — buka app, sahkan tarikh pada Takwim ialah hari ini dan tiada ralat pada General Dashboard (Dev). Semak buletin CMS yang perlu dipaparkan.</div>
+      <div><b>Selepas waktu masuk PG (07:30 AM) dan PTG mengikut CMS</b> — tapis <b>Belum Direkod</b>. Hubungi setiap nama (telefon/WhatsApp). Ramai yang “belum” ialah terlupa daftar, bukan ponteng — sahkan dahulu sebelum melabel.</div>
+      <div><b>Klasifikasikan setiap kes melalui UBAH</b> dengan catatan sebab (jadual 1.4). Tanpa catatan sebab, rekod tidak lengkap untuk audit.</div>
+      <div><b>Akhir sesi</b> — semak semula: Hadir tetapi belum Daftar Keluar, dan yang masih Belum Direkod. Selesaikan atau klasifikasikan sebelum hari ditutup.</div>
+      <div><b>Mingguan/bulanan</b> — EKSPORT CSV untuk arkib rasmi; semak Trend 7 Hari untuk masalah berulang (contohnya guru sama lewat berulang untuk perhatian pentadbiran).</div>
+    </div>
+
+    <h3>1.4 Klasifikasi status — guna yang mana?</h3>
+    <table>
+      <tr><th>Status dalam sistem</th><th>Bila digunakan</th><th>Catatan audit yang perlu ditulis</th></tr>
+      <tr><td><span class="bdg b-ok">Hadir</span></td><td>Daftar masuk sebelum/sama waktu sesi (PG 07:30 AM; PTG ikut CMS), atau disahkan hadir oleh pentadbir.</td><td>Jika disahkan manual: sebab (cth. “terminal gagal, disahkan guru loceng”).</td></tr>
+      <tr><td><span class="bdg b-warn">Lewat</span></td><td>Daftar masuk selepas waktu sesi.</td><td>Sebab kelewatan jika dinyatakan.</td></tr>
+      <tr><td><span class="bdg b-info">Urusan Rasmi / Kursus / Bengkel</span></td><td>Tiada di sekolah kerana urusan rasmi, mesyuarat PPD/JPN/KPM, kursus/bengkel yang diarahkan.</td><td>Tempat, penganjur dan rujukan surat arahan.</td></tr>
+      <tr><td><span class="bdg b-info">CRK / Cuti Sakit (MC)</span></td><td>Cuti rehat khas atau cuti sakit yang diluluskan/disyorkan doktor.</td><td>Tarikh mula/tamat dan status kelulusan.</td></tr>
+      <tr><td><span class="bdg b-info">Cuti Bersebab</span></td><td>Tidak hadir kerana sebab yang diluluskan pentadbir (contohnya kecemasan keluarga yang dibenarkan).</td><td>Sebab ringkas dan pegawai yang meluluskan.</td></tr>
+      <tr><td><span class="bdg b-err">Tidak Hadir (Tidak Bersebab)</span></td><td>Tidak hadir <b>tanpa makluman/sebab</b> selepas cubaan menghubungi dan mengikut proses sekolah. <b>Jangan tanda terburu-buru</b> — label ini berimplikasi tatatertib/HR.</td><td>Masa cubaan hubungi, kaedah, dan tindakan susulan pentadbiran.</td></tr>
+      <tr><td><span class="bdg b-err">Belum Direkod</span></td><td>Belum ada rekod pada tarikh dipilih — status sementara sebelum disiasat, bukan penalti muktamad.</td><td>— (selesaikan pada hari yang sama).</td></tr>
+    </table>
+    <div class="okbox"><b>✓ Senarai semak tutup hari:</b> semua nama sama ada Hadir/Lewat (masuk &amp; keluar), atau sudah diklasifikasikan Urusan/Kursus/Cuti Bersebab/MC/CRK/Tidak Bersebab dengan catatan. KPI “BELUM HADIR / TIDAK HADIR” disasarkan sifar selepas susulan.</div>
+
+    <h3>1.5 Urus Gmail &amp; kata laluan staf</h3>
+    <p>Pentadbir <b>tidak menetapkan kata laluan</b> staf. Setiap staf menggunakan kata laluan Gmail Google mereka sendiri (+2-Step Verification). Tugas pentadbir hanya memetakan <code>ID → Gmail → peranan</code> di tab 02. Jangan minta atau simpan kata laluan sesiapa. Lupa kata laluan Google: pemilik reset di <code>accounts.google.com/signin/recovery</code> (atau pentadbir Google Workspace sekolah untuk domain sekolah).</p>
+  </section>
+
+  <!-- ================= 2 STAFF ================= -->
+  <section class="card" id="staff">
+    <h2><span class="no">2</span>Staff / Guru — Panduan Penggunaan</h2>
+    <p class="lead">Peranan anda: merekodkan kehadiran diri sendiri dengan tepat setiap hari — dalam beberapa saat, terus daripada ikon PWA di telefon.</p>
+
+    <h3>2.1 Aliran harian anda</h3>
+    <div class="flow">
+      <div class="step"><b>1 · Terima pautan</b><span>Pautan HTTPS daripada AKP melalui WhatsApp. Buka dalam pelayar.</span></div>
+      <div class="step"><b>2 · Pasang PWA</b><span>Simpan ikon “e-Hadir Jugra” di skrin utama (rajah telefon 1.1).</span></div>
+      <div class="step"><b>3 · Log masuk</b><span>Gmail berdaftar sekolah (mod rasmi) — sistem kenal ID anda automatik.</span></div>
+      <div class="step"><b>4 · Daftar Masuk</b><span>Imbas QR pagar (pilihan) → <b>DAFTAR MASUK</b> pada waktu tiba.</span></div>
+      <div class="step"><b>5 · Daftar Keluar</b><span><b>DAFTAR KELUAR</b> semasa pulang → semak Takwim/log sebelum tutup app.</span></div>
+    </div>
+
+    <div class="phones">
+      <div class="phone" style="max-width:520px;margin:0 auto">
+        <div class="notch"></div><div class="bar">PORTAL STAFF — Lukisan skrin sebenar</div>
+        <div class="clockmock">
+          <div class="t" id="mock-clock">--:--:--</div>
+          <div id="mock-date" style="font-size:13px;color:var(--mut)">Memuatkan tarikh…</div>
+          <div class="mono" style="font-size:11px;margin-top:5px">POLISI ANDA: MASUK <b id="mock-pol">07:30 AM</b> · KELUAR <b>02:30 PM</b></div>
+        </div>
+        <div class="row"><span><b>BULETIN RASMI (CMS)</b><br><span class="small">Pengumuman pentadbir muncul di sini.</span></span><span class="bdg b-err">TERKINI</span></div>
+        <div class="row"><span>Catatan / lokasi bertugas</span><span class="small">pilihan</span></div>
+        <div style="display:flex;gap:8px;margin-top:6px">
+          <span class="btn" style="flex:1;text-align:center">→ DAFTAR MASUK</span>
+          <span class="btn alt" style="flex:1;text-align:center;background:#e5e7eb">← DAFTAR KELUAR</span>
+        </div>
+        <p class="small" style="margin-top:10px">Status dikira automatik ikut sesi anda: PG/PPKI guna 07:30 AM; sesi PTG guna masa PTG yang ditetapkan CMS (contohnya 12:30 PM).</p>
+      </div>
+      <div class="phone">
+        <div class="notch"></div><div class="bar">TAKWIM KEHADIRAN ANDA</div>
+        <div id="mock-cal-title" style="text-align:center;font-weight:800;color:var(--navy);margin-bottom:8px">—</div>
+        <div class="cal7" id="mock-cal"></div>
+        <p class="small">■ Hari ini &nbsp; <span style="color:var(--ok)">●</span> Hadir &nbsp; <span style="color:var(--warn)">●</span> Lewat &nbsp; <span style="color:var(--info)">●</span> Cuti/Urusan<br>Klik mana-mana tarikh untuk lihat rekod pada hari itu.</p>
+      </div>
+    </div>
+
+    <h3>2.2 Fungsi-fungsi portal guru mengikut nama skrinnya</h3>
+    <table>
+      <tr><th style="width:26%">Fungsi</th><th>Cara guna</th></tr>
+      <tr><td><b>BULETIN RASMI SEKOLAH (CMS)</b></td><td>Baca pengumuman pentadbir di bahagian atas portal. Tiada tindakan diperlukan.</td></tr>
+      <tr><td><b>IDENTITI STAFF / GURU AKTIF</b></td><td>Dalam mod rasmi, identiti ikut Gmail yang dilog masuk. Dalam mod ujian tempatan sahaja, pilih nama/ID sendiri — jangan pilih nama orang lain dalam ujian rasmi.</td></tr>
+      <tr><td><b>TERMINAL DAFTAR MASUK / KELUAR</b></td><td>Jam 12-jam AM/PM + tarikh penuh BM. Klik <b>DAFTAR MASUK</b> semasa tiba (status Hadir/Lewat auto) dan <b>DAFTAR KELUAR</b> semasa pulang. Butang akan dilumpuhkan ikut status hari ini. Catatan lokasi ialah pilihan.</td></tr>
+      <tr><td><b>MAKLUMAN CUTI / URUSAN RASMI</b></td><td>Jika berada di luar kerana urusan rasmi, kursus/bengkel, CRK atau MC: pilih tarikh + kategori + rujukan/lokasi, kemudian <b>HANTAR REKOD STATUS KHAS</b>. Jangan daftar masuk untuk hari berkenaan.</td></tr>
+      <tr><td><b>TAKWIM KEHADIRAN</b></td><td>Kalendar bulan semasa: navigasi <b>BULAN LEPAS / HARI INI / BULAN DEPAN</b>. Klik tarikh — butiran rekod hari itu dipaparkan dan tarikh borang status khas diisi. Titik warna = status anda.</td></tr>
+      <tr><td><b>LOG KEHADIRAN PERIBADI</b></td><td>Senarai rekod anda sahaja (data peribadi diasingkan). Semak sebelum pulang untuk memastikan masuk &amp; keluar lengkap.</td></tr>
+      <tr><td><b>LAPOR MASALAH KE DEV</b></td><td>Untuk masalah teknikal sahaja (borang di bawah). Kesalahan rekod kehadiran sendiri — maklumkan AKP juga supaya boleh disahkan melalui UBAH dengan catatan audit.</td></tr>
+    </table>
+
+    <h3>2.3 Situasi biasa — apa yang perlu dibuat</h3>
+    <table>
+      <tr><th>Situasi</th><th>Tindakan anda</th></tr>
+      <tr><td>Lupa klik Daftar Masuk, teringat 10 minit kemudian</td><td>Klik Daftar Masuk sekarang (status Lewat mungkin terpapar) dan maklumkan AKP dengan sebab — AKP boleh membetulkan melalui UBAH jika disahkan hadir bertugas. Jangan biarkan hari itu “Belum Direkod”.</td></tr>
+      <tr><td>Lupa Daftar Keluar</td><td>Maklumkan AKP pada keesokan paginya/feedback hari sama. AKP akan sahkan masa keluar dengan catatan. Rekod keluar tidak boleh direka sendiri kemudian hari tanpa pengesahan.</td></tr>
+      <tr><td>Salah tekan / tersalah kategori</td><td>Hubungi AKP — pembetulan dibuat melalui UBAH supaya ada jejak audit. Nyatakan tarikh, jam dan status yang betul.</td></tr>
+      <tr><td>Di luar sekolah atas urusan rasmi/kursus</td><td>Guna borang Status Khas (jangan Daftar Masuk). AKP akan mengesahkan.</td></tr>
+      <tr><td>Bercuti / MC / kecemasan</td><td>Maklumkan pentadbir mengikut peraturan sekolah; Status Khas direkodkan untuk hari berkenaan. AKP mengklasifikasikan sebagai CRK/MC/Cuti Bersebab.</td></tr>
+      <tr><td>Log masuk Google tamat / minta log masuk semula</td><td>Normal — token Google sah ≈1 jam sesi. Log masuk semula dengan Gmail berdaftar yang sama. Rekod lama dalam Sheets tidak terjejas (mod rasmi).</td></tr>
+      <tr><td>Telefon rosak / tukar telefon</td><td>Pasang semula PWA pada telefon baharu dan log masuk Gmail sama (mod rasmi). Data tempatan telefon lama tidak diperlukan.</td></tr>
+    </table>
+
+    <h3>2.4 Cara lapor masalah ke Dev (dari portal guru)</h3>
+    <div class="flow">
+      <div class="step"><b>1 · Skrol ke bawah</b><span>Di Portal Guru, bahagian paling bawah: <b>LAPOR MASALAH KE DEV</b>.</span></div>
+      <div class="step"><b>2 · Pilih kategori</b><span>Masalah Daftar Masuk/Keluar, Log Masuk Gmail, Rekod Tidak Muncul Pada Admin, Audit Rekod, atau Cadangan.</span></div>
+      <div class="step"><b>3 · Terangkan spesifik</b><span>Masa kejadian, apa yang ditekan, mesej ralat skrin — contohnya “07:42 AM klik Daftar Masuk, mesej …”.</span></div>
+      <div class="step"><b>4 · Hantar + maklum AKP</b><span>Klik <b>HANTAR LAPORAN KE DEV</b>, dan WhatsApp AKP tangkap layar supaya tindakan pantas. Dalam mod tempatan laporan hanya pada telefon anda sehingga diserahkan.</span></div>
+    </div>
+    <div class="warnbox"><b>Nota:** borang ini untuk isu teknikal. Isu kehadiran peribadi (lupa daftar, tersalah masa) — laluan utamanya ialah AKP/Pentadbir melalui <b>UBAH</b>, supaya rekod rasmi kekal dengan jejak audit.</div>
+  </section>
+
+  <!-- ================= 3 DEV ================= -->
+  <section class="card" id="dev">
+    <h2><span class="no">3</span>Dev — Panduan Konsol &amp; Pemantauan Sistem</h2>
+    <p class="lead">Dev Console disusun tiga tingkat: <b>General Dashboard</b> paling atas, diikuti <b>Section Khas AKP/Pentadbir</b>, kemudian <b>Section Khas Staff/Guru</b>. Tab Telemetri/Backend/Diagnostik kekal di bawahnya.</p>
+
+    <h3>3.1 General Dashboard — sistem warna indikator</h3>
+    <div class="grid3">
+      <div class="minicard"><span class="dot d-ok"></span><b>HIJAU — OK</b><p>Fungsi berjalan normal mengikut keadaan sebenar (cth. GAS terhubung + sudah log masuk).</p></div>
+      <div class="minicard"><span class="dot d-warn"></span><b>OREN — AMARAN</b><p>Perlu perhatian: konfigurasi separa, rekod belum sync, error telemetri, atau PWA perlukan HTTP(S).</p></div>
+      <div class="minicard"><span class="dot d-err"></span><b>MERAH — ERROR</b><p>Ralat sebenar: storan gagal, SW gagal daftar, data induk tidak lengkap.</p></div>
+      <div class="minicard"><span class="dot d-idle"></span><b>HITAM — IDLE</b><p>Belum aktif / belum digunakan / tidak dikonfigurasi dengan sengaja (mod tempatan tanpa GAS). Ini <b>bukan</b> kegagalan — ia bermakna fungsi belum dihidupkan atau belum digunakan sesi ini.</p></div>
+    </div>
+    <table>
+      <tr><th>Indikator (dijana automatik)</th><th>Contoh hijau</th><th>Contoh oren / merah / hitam</th></tr>
+      <tr><td>Aplikasi Frontend</td><td>130 warga dimuatkan</td><td>Sederhana = oren · Tiada data = merah</td></tr>
+      <tr><td>Jam Masa Nyata 12-jam</td><td>Format AM/PM terpapar</td><td>Format salah = merah</td></tr>
+      <tr><td>Backend GAS / Sheets</td><td>URL GAS + log masuk aktif</td><td>URL sahaja = oren · Tiada GAS = hitam (mod tempatan)</td></tr>
+      <tr><td>Google OAuth 2.0</td><td>Client ID + URL dikonfigurasi</td><td>Separa = oren · Tiada = hitam</td></tr>
+      <tr><td>Storan Tempatan</td><td>Boleh ditulis, saiz dipaparkan</td><td>Gagal tulis = merah</td></tr>
+      <tr><td>PWA / Service Worker</td><td>BERDAFTAR</td><td>file:// = oren · Gagal daftar = merah</td></tr>
+      <tr><td>CMS Sekolah</td><td>Nama/kod + masa PG/PTG lengkap</td><td>Tidak lengkap = merah</td></tr>
+      <tr><td>Penyegerakan Rekod</td><td>Tiada pending sync</td><td>Pending sync = oren · Tiada rekod lagi = hitam IDLE</td></tr>
+      <tr><td>Telemetri &amp; Audit</td><td>Peristiwa direkod, tiada error</td><td>ERROR/DENIED = oren · Tiada peristiwa = hitam IDLE</td></tr>
+      <tr><td>Takwim &amp; Kalendar</td><td>Grid bulan lengkap (42 sel)</td><td>Belum lengkap = oren</td></tr>
+    </table>
+    <p class="small">Badge keseluruhan (contohnya <b>🟠 PERLU PERHATIAN</b>) meringkaskan bilangan OK/Amaran/Error/Idle pada semakan terakhir. Dashboard disemak semula setiap 5 saat dan setiap peristiwa telemetri baharu.</p>
+
+    <h3>3.2 Dua section peranan — dashboard di setiap section</h3>
+    <div class="grid3">
+      <div class="minicard"><b class="nm">Section AKP/Pentadbir — Pemantauan Harian</b><div class="metric" id="mock-adm-metric">— rekod hari ini</div><p>Hadir · Lewat · Khas · Belum — ikut data monitor semasa.</p></div>
+      <div class="minicard"><b class="nm">Section AKP/Pentadbir — Direktori Gmail</b><div class="metric">x/130 dipetakan</div><p>Hijau jika lengkap; oren jika separa; hitam jika belum ada Gmail diisi.</p></div>
+      <div class="minicard"><b class="nm">Section AKP/Pentadbir — CMS &amp; Buletin</b><div class="metric">BEA1066</div><p>Masa PG/PTG 12-jam dan status pengumuman terkini.</p></div>
+      <div class="minicard"><b class="nm">Section Staff/Guru — Terminal</b><div class="metric" id="mock-staff-clock">--:-- AM</div><p>Jam AM/PM berfungsi + polisi sesi pengguna aktif.</p></div>
+      <div class="minicard"><b class="nm">Section Staff/Guru — Masuk/Keluar &amp; Khas</b><div class="metric">Masuk · Keluar · Khas</div><p>Kiraan hari ini daripada rekod kehadiran tempatan/GAS.</p></div>
+      <div class="minicard"><b class="nm">Section Staff/Guru — Log Aktif, Buletin, Takwim &amp; QR</b><div class="metric">ID aktif terpapar</div><p>Pengguna portal dipilih, buletin CMS, bulan takwim dan token QR semasa.</p></div>
+    </div>
+    <p>Setiap kad mempunyai butang <b>BUKA FUNGSI →</b> yang membawa Dev terus kepada portal/tab berkenaan untuk tindakan lanjut. Warna kad mengikut peraturan sama (hijau OK · oren amaran · merah error · hitam idle).</p>
+
+    <h3>3.3 Tab-tab Dev</h3>
+    <div class="tabrow"><span class="on">01 TELEMETRY &amp; INTRUSION STREAM</span><span>02 BACKEND CODE.GS &amp; SCHEMA</span><span>03 DIAGNOSTIK PWA &amp; STORAN</span></div>
+    <table>
+      <tr><th>Tab</th><th>Apa yang Dev buat di sini</th></tr>
+      <tr><td><b>01 Telemetry &amp; Intrusion Stream</b></td><td>Strim peristiwa SUCCESS/DENIED/ERROR (tapis &amp; carian). <b>UJI SEKATAN GMAIL LUAR</b> mensimulasikan cubaan Gmail tidak berdaftar → direkod <b>DENIED</b>. <b>TARIK GAS LOG</b> menarik 250 log terkini daripada <code>TelemetryLogs</code>. Klik mana-mana baris untuk memeriksa payload JSON penuh di <b>JSON PAYLOAD INSPECTOR</b>. Laporan Staff (“Lapor Masalah ke Dev”) dan admin (“Lapor Insiden”) muncul di sini.</td></tr>
+      <tr><td><b>02 Backend Code.gs &amp; Schema</b></td><td>Kod `Code.gs` penuh yang sama dengan fail dalam folder FINAL — <b>SALIN</b> atau <b>MUAT TURUN</b>. Inilah kod untuk di-deploy ke Google Sheets (aliran 3.4).</td></tr>
+      <tr><td><b>03 Diagnostik PWA &amp; Storan</b></td><td>Protokol semasa, status pendaftaran Service Worker sebenar, saiz data warga, dump JSON (kiraan PG/PTG/PPKI/AKP, pending sync, saiz setiap kunci localStorage, polisi PG/PTG). <b>SET SEMULA DATA</b> memadam rekod kehadiran &amp; telemetri tempatan sahaja — data induk 130 warga tidak dipadam.</td></tr>
+    </table>
+
+    <h3>3.4 Aliran deploy backend (sekali sahaja)</h3>
+    <div class="flow">
+      <div class="step"><b>1 · Cipta Sheet</b><span>Import <code>Users_SEED_130.csv</code> sebagai tab <code>Users</code>.</span></div>
+      <div class="step"><b>2 · Tampal Code.gs</b><span>Extensions → Apps Script → tampal fail <code>Code.gs</code> → simpan.</span></div>
+      <div class="step"><b>3 · Initialize</b><span>Jalankan <code>initializeDatabase</code> — tab Attendance/CMS_Config/TelemetryLogs dicipta.</span></div>
+      <div class="step"><b>4 · Deploy Web App</b><span><i>Execute as: Me · Who has access: Anyone</i> — pengesahan dibuat kod melalui token Google.</span></div>
+      <div class="step"><b>5 · OAuth</b><span>Cipta Web Client ID di Google Cloud; tambah origin HTTPS (dan <code>127.0.0.1:8000</code> untuk ujian).</span></div>
+      <div class="step"><b>6 · Konfigurasi portal</b><span><code>[⚙ KONFIG GAS/OAUTH]</code> isi Client ID + URL /exec → log masuk Gmail → sahkan pemetaan ID di Direktori.</span></div>
+    </div>
+    <div class="errbox"><b>Peringatan mod tempatan:</b> tanpa langkah 1–6, setiap peranti menyimpan data sendiri dalam <code>localStorage</code> dan sesiapa boleh menukar identiti. Mod tempatan adalah untuk ujian sahaja — kehadiran rasmi mesti melalui mod GAS+OAuth di atas.</div>
+  </section>
+
+  <!-- ================= LAMPIRAN ================= -->
+  <section class="card" id="lampiran">
+    <h2><span class="no">＋</span>Lampiran — Token, Masalah &amp; Pelancaran</h2>
+
+    <h3>A. Token &amp; keselamatan ringkas</h3>
+    <table>
+      <tr><th>Token</th><th>Apa dia</th><th>Wajib?</th></tr>
+      <tr><td><b>Google ID Token</b></td><td>Bukti identiti Gmail (≈1 jam, sessionStorage). Backend sahkan dengan Google → semak tab Users → tentu peranan.</td><td>Wajib dalam mod rasmi GAS. Tidak perlu untuk install PWA / mod tempatan.</td></tr>
+      <tr><td><b>Token QR poster</b></td><td>Parameter <code>?t=…&amp;id=…</code> pada poster pagar. Dalam mod tempatan disemak pelayar sama ada poster baharu.</td><td>Pilihan. Bukan bukti identiti dan bukan bukti kehadiran di pagar (fasa lokasi/selfie akan datang).</td></tr>
+      <tr><td><b>Kata laluan Google</b></td><td>Dikelola pemilik akaun di Google (+2FA). Sistem tidak menyimpan kata laluan sesiapa.</td><td>Setiap pengguna urus sendiri. Pentadbir tidak boleh reset Gmail peribadi staf.</td></tr>
+    </table>
+
+    <h3>B. Penyelesaian masalah cepat</h3>
+    <table>
+      <tr><th>Gejala</th><th>Punca berkemungkinan &amp; tindakan</th></tr>
+      <tr><td>Butang log masuk Google tidak muncul</td><td>Belum isi <code>[⚙ KONFIG GAS/OAUTH]</code>, atau dibuka melalui <code>file://</code>. Hoskan melalui <code>start.bat</code>/HTTPS.</td></tr>
+      <tr><td>PWA tidak boleh dipasang (tiada prompt)</td><td>Bukan konteks selamat: guna HTTPS atau <code>127.0.0.1</code>. Pada iPhone gunakan Safari → Share → Add to Home Screen secara manual.</td></tr>
+      <tr><td>“Akses ditolak — Gmail tidak berdaftar”</td><td>Email belum dipetakan dalam Direktori/Users. Admin isi Gmail untuk ID berkenaan, kemudian log masuk semula. Cubaan direkod DENIED dalam telemetri.</td></tr>
+      <tr><td>Rekod guru tidak muncul pada Admin</td><td>Peranti guru dalam mod tempatan, atau belum sync (GAS belum dikonfigurasi/token tamat). Semak General Dashboard → Penyegerakan Rekod; guru log masuk semula.</td></tr>
+      <tr><td>Ditanda Lewat luar jangkaan (PTG)</td><td>Waktu PTG dalam CMS belum disahkan/ditetapkan dengan waktu rasmi sesi petang sekolah.</td></tr>
+      <tr><td>Diagnostik SW menunjukkan N/A</td><td>Dibuka sebagai <code>file://</code>. Jalankan melalui <code>start.bat</code> / <code>python3 server.py</code>.</td></tr>
+    </table>
+
+    <h3>C. Senarai semak pelancaran rasmi 130 warga</h3>
+    <ul class="check">
+      <li>Sistem dihoskan pada URL <b>HTTPS</b> yang boleh dibuka telefon warga (bukan 127.0.0.1).</li>
+      <li>Google Sheet + <code>Code.gs</code> di-deploy; tab <code>Users/Attendance/CMS_Config/TelemetryLogs</code> tersedia.</li>
+      <li>OAuth Client ID dicipta dan origin HTTPS ditambah; konfigurasi disimpan dalam portal.</li>
+      <li>Gmail kesemua <b>130 ID (G001–G116, A001–A014)</b> diisi dan tiada pendua.</li>
+      <li>Peranan disemak: admin untuk pentadbir, developer hanya akaun Dev yang dipercayai.</li>
+      <li>Waktu rasmi <b>PTG disahkan</b> dan ditetapkan dalam CMS (PG kekal 07:30 AM).</li>
+      <li>Poster QR baharu dicetak dan ditampal di pagar; token lama diganti.</li>
+      <li>Ujian akhir: Pengetua (admin), seorang guru PG, seorang guru PTG, seorang AKP, dan akaun Dev log masuk melalui PWA telefon sebenar.</li>
+      <li>AKP/Pentadbir komited dengan rutin susulan harian (1.3) dan staf telah menerima pautan install melalui WhatsApp.</li>
+    </ul>
+    <p class="small">Manual ini merujuk nama skrin dan butang sebenar dalam <code>index.html</code> versi FINAL folder ini. Data induk: <i>Senarai Nama Guru dan AKP Berakhir 3 Nov 2026</i> (116 Guru + 14 AKP). Masa dipaparkan 12-jam AM/PM; data storan/CSV kekal HH:mm 24-jam untuk pengiraan dan keserasian Excel.</p>
+  </section>
+</div>
+
+<script>
+  // Lukisan hidup manual: jam mock + takwim bulan semasa (bukan data sistem)
+  (function(){
+    var MONTHS=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+    var H=['Is','Se','Ra','Kh','Ju','Sa','Ah'];
+    function p2(n){return String(n).padStart(2,'0')}
+    function tick(){
+      var d=new Date(), h=d.getHours();
+      var t=p2(h%12||12)+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())+' '+(h>=12?'PM':'AM');
+      var days=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+      var ds=days[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear();
+      var c=document.getElementById('mock-clock'); if(c)c.textContent=t;
+      var dt=document.getElementById('mock-date'); if(dt)dt.textContent=ds;
+      var sc=document.getElementById('mock-staff-clock'); if(sc)sc.textContent=t;
+      var am=document.getElementById('mock-adm-metric'); if(am)am.textContent='— rekod hari ini';
+    }
+    tick(); setInterval(tick,1000);
+    var cal=document.getElementById('mock-cal'), title=document.getElementById('mock-cal-title');
+    if(cal){
+      var now=new Date(), y=now.getFullYear(), m=now.getMonth();
+      if(title)title.textContent=MONTHS[m]+' '+y;
+      var html=H.map(function(x){return '<div class="hd">'+x+'</div>'}).join('');
+      var first=new Date(y,m,1), off=(first.getDay()+6)%7, start=new Date(y,m,1-off);
+      for(var i=0;i<42;i++){
+        var d=new Date(start.getFullYear(),start.getMonth(),start.getDate()+i);
+        var cls=d.getDate()===now.getDate()&&d.getMonth()===m?'today':'';
+        var dot=(d.getDate()%4===0&&d.getMonth()===m)?' dotok':'';
+        html+='<div class="'+cls+dot+'">'+d.getDate()+'</div>';
+      }
+      cal.innerHTML=html;
+    }
+  })();
+</script>
+</body>
+</html>

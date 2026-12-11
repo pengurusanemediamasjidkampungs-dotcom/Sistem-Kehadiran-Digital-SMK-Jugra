@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ms"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manual Guru e-Hadir SMK Jugra</title><style>
+:root{--navy:#0f2537;--blue:#1e3a8a;--gold:#d97706;--ink:#17202a;--mut:#5b6b7a;--line:#cbd5e1;--bg:#f4f6f8;--ok:#15803d;--warn:#d97706;--err:#dc2626;--info:#2563eb;--idle:#3f3f3f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14.5px;line-height:1.55}
+.page{max-width:960px;margin:0 auto;padding:26px 16px 60px}
+code,.mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+.cover{background:linear-gradient(150deg,var(--navy),var(--blue) 62%,#1d4ed8);color:#fff;padding:38px 32px 30px;border-bottom:8px solid var(--gold)}
+.cover .kicker{letter-spacing:.16em;text-transform:uppercase;color:#fcd34d;font-size:11.5px;font-weight:700}
+.cover h1{font-size:36px;line-height:1.1;margin:8px 0}
+.cover p{color:#dbeafe;margin:0;max-width:660px}
+.pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.pill{border:1px solid rgba(255,255,255,.45);border-radius:999px;padding:4px 10px;font-size:11.5px;font-family:ui-monospace,monospace}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:16px 0;box-shadow:0 1px 3px rgba(15,37,55,.06)}
+h2{font-size:22px;color:var(--navy);margin:4px 0 4px}
+h2 .no{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;border-radius:9px;background:var(--navy);color:#fcd34d;font-size:16px;margin-right:7px;vertical-align:middle}
+h3{font-size:16px;color:var(--navy);margin:16px 0 5px}
+.lead{color:var(--mut);margin-top:0}
+.flow{display:flex;flex-wrap:wrap;gap:14px;margin:12px 0}
+.step{flex:1 1 150px;background:#eff6ff;border:1.5px solid #bfdbfe;border-radius:12px;padding:9px 11px;position:relative}
+.step b{display:block;color:var(--navy);font-size:12.5px;margin-bottom:2px}
+.step span{font-size:12px;color:#334155}
+.step:not(:last-child)::after{content:"➔";position:absolute;right:-19px;top:40%;z-index:2;background:var(--gold);color:#fff;width:23px;height:23px;border-radius:50%;display:grid;place-items:center;font-size:11px}
+table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0}
+th{background:var(--navy);color:#fff;text-align:left;padding:8px 9px;font-size:11.5px;text-transform:uppercase}
+td{border-bottom:1px solid var(--line);padding:8px 9px;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+.bdg{display:inline-block;padding:1px 7px;border-radius:999px;font-size:11px;font-weight:800;border:1.5px solid;white-space:nowrap}
+.b-ok{color:var(--ok);border-color:var(--ok)}.b-warn{color:var(--warn);border-color:var(--warn)}.b-err{color:var(--err);border-color:var(--err)}.b-info{color:var(--info);border-color:var(--info)}.b-idle{color:var(--idle);border-color:var(--idle)}
+.dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;border:1px solid #999;vertical-align:middle}
+.d-ok{background:#22c55e}.d-warn{background:#f59e0b}.d-err{background:#ef4444}.d-idle{background:#262626}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:11px;margin:11px 0}
+.minicard{border:1.5px solid var(--line);border-radius:12px;padding:11px;background:#fff}
+.minicard .nm{font-size:11px;text-transform:uppercase;color:var(--mut);display:block;font-weight:700}
+.minicard .metric{font-family:ui-monospace,monospace;font-weight:800;font-size:15px;color:var(--navy);margin:3px 0}
+.minicard p{margin:0;font-size:12.5px;color:var(--mut)}
+.phones{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+@media(max-width:700px){.phones{grid-template-columns:1fr}}
+.phone{border:3px solid #1f2937;border-radius:24px;padding:11px;background:#fff}
+.phone .bar{background:var(--navy);color:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;margin-bottom:8px}
+.phone .row{display:flex;justify-content:space-between;gap:8px;padding:7px 5px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.clockmock{text-align:center;border:1.5px solid var(--line);border-radius:12px;padding:10px;margin-bottom:9px;background:#f8fafc}
+.clockmock .t{font-family:ui-monospace,monospace;font-size:28px;font-weight:800;color:var(--navy)}
+.cal7{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;font-size:11px;text-align:center}
+.cal7 div{padding:5px 0;border:1px solid #e2e8f0;border-radius:5px}
+.cal7 .hd{border:0;color:var(--mut);font-weight:700}
+.cal7 .today{background:var(--navy);color:#fcd34d;font-weight:800}
+.cal7 .dotok::after{content:"";display:block;width:6px;height:6px;border-radius:50%;background:var(--ok);margin:2px auto 0}
+.btn{display:inline-block;background:var(--navy);color:#fff;border-radius:8px;padding:6px 11px;font-size:12px;font-weight:700;margin-top:8px}
+.btn.alt{background:#e5e7eb;color:#111}
+.timeline{border-left:4px solid var(--gold);margin:12px 0 12px 8px;padding-left:17px}
+.timeline div{position:relative;padding:5px 0 10px}
+.timeline div::before{content:"";position:absolute;left:-26px;top:11px;width:13px;height:13px;border-radius:50%;background:var(--gold);border:2px solid #fff;box-shadow:0 0 0 1.5px var(--gold)}
+.timeline b{color:var(--navy)}
+.check{list-style:none;padding:0;margin:8px 0}
+.check li{padding:7px 10px 7px 12px;border:1px solid var(--line);border-radius:10px;margin-bottom:6px;background:#fff;font-size:13.5px}
+.check li::before{content:"☐ ";font-size:16px;color:var(--gold);font-weight:800}
+.warnbox{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:12px 15px;margin:12px 0;font-size:13.5px}
+.errbox{background:#fef2f2;border:1.5px solid #f87171;border-radius:12px;padding:12px 15px;margin:12px 0;font-size:13.5px}
+.okbox{background:#f0fdf4;border:1.5px solid #4ade80;border-radius:12px;padding:12px 15px;margin:12px 0;font-size:13.5px}
+.infobox{background:#eff6ff;border:1.5px solid #93c5fd;border-radius:12px;padding:12px 15px;margin:12px 0;font-size:13.5px}
+.small{font-size:12px;color:var(--mut)}
+.arch{width:100%;height:auto;display:block}
+@media print{body{background:#fff}.page{max-width:none;padding:0}.card{box-shadow:none;break-inside:avoid}section{break-inside:avoid-page}@page{margin:13mm 11mm}}
+</style></head>
+<body><div class="page"><div class="cover"><div class="kicker">SMK Jugra · BEA1066 · Manual Pengguna</div><h1>Manual Guru e-Hadir SMK Jugra</h1><p>Panduan guru G001–G116: sesi PG/PTG/PPKI, rutin Daftar Masuk/Keluar, status khas, Takwim, log peribadi dan lapor masalah ke Dev.</p><div class="pills"><span class="pill">GURU G001–G116</span><span class="pill">PG · PTG · PPKI</span><span class="pill">HARIAN PENUH</span></div></div>
+<section class="card"><h2><span class="no">G</span>Profil anda — Guru SMK Jugra</h2>
+<p class="lead">116 guru (G001–G116). ID anda diberikan pentadbir dan dipetakan kepada Gmail anda dalam Direktori Gmail.</p>
+<table><tr><th>Sesi anda</th><th>Bilangan guru</th><th>Polisi masa (contoh semasa)</th></tr><tr><td>PG (sesi pagi)</td><td>75</td><td>Masuk <b>07:30 AM</b> · Pulang <b>02:30 PM</b></td></tr><tr><td>PTG (sesi petang)</td><td>41</td><td>Masuk/Pulang ikut CMS PTG — kini lalai <b>12:30 PM–06:30 PM</b>, <b>sahkan dengan pentadbir</b></td></tr><tr><td>PPKI</td><td>12 (kesemuanya sesi PG)</td><td>Flag PPKI dalam sesi PG — ikut masa PG</td></tr></table>
+<p>Status <b>Hadir/Lewat</b> dikira automatik apabila anda Daftar Masuk, berdasarkan sesi <i>anda</i> — guru PTG tidak dinilai dengan 07:30 AM.</p>
+</section>
+<h3>Pasang PWA daripada pautan WhatsApp</h3>
+<div class="flow"><div class="step"><b>1 · Terima pautan</b><span>Pautan <b>HTTPS</b> sistem daripada AKP/Pentadbir melalui WhatsApp.</span></div><div class="step"><b>2 · Buka dalam pelayar</b><span>Jika dibuka dalam WhatsApp, pilih <b>Buka dalam Chrome/Safari</b> dahulu.</span></div><div class="step"><b>3 · Install app</b><span>Android: ⋮ → Install app. iPhone: Share → Add to Home Screen.</span></div><div class="step"><b>4 · Guna ikon</b><span>Buka “e-Hadir Jugra” daripada skrin utama setiap hari — pautan WhatsApp tidak perlu disimpan semula.</span></div></div>
+<div class="phones">
+<div class="phone"><div class="bar">ANDROID · CHROME — Pasang PWA</div>
+<div class="row"><span>1. Buka pautan HTTPS dalam Chrome</span><b>›</b></div>
+<div class="row"><span>2. Ketik menu <b>⋮</b> kanan atas</span><b>⋮</b></div>
+<div class="row"><span>3. Pilih <b>Install app</b> / <b>Add to Home screen</b></span><b>＋</b></div>
+<div class="row"><span>4. Ketik <b>Install</b> — ikon “e-Hadir Jugra” di skrin utama</span><span class="bdg b-ok">SELESAI</span></div></div>
+<div class="phone"><div class="bar">IPHONE · SAFARI — Tambah ke Skrin Utama</div>
+<div class="row"><span>1. Buka pautan dalam Safari</span><b>›</b></div>
+<div class="row"><span>2. Ketik <b>Share ↑</b></span><b>↑</b></div>
+<div class="row"><span>3. Pilih <b>Add to Home Screen → Add</b></span><b>＋</b></div>
+<div class="row"><span>4. Buka app daripada ikon selepas itu</span><span class="bdg b-ok">SELESAI</span></div></div></div>
+<div class="warnbox"><b>⚠️ Pautan <code>127.0.0.1:8000</code> hanya untuk ujian di PC (`start.bat`).</b> Telefon lain tidak boleh memasang PWA daripadanya — kegunaan rasmi memerlukan URL HTTPS sekolah.<b>Guru PTG:</b> semak polisi PTG anda pada terminal selepas log masuk; ia dipaparkan dalam format AM/PM mengikut sesi anda.</div>
+<h3>Log masuk: ID bukan kata laluan</h3>
+<p>Setiap warga mempunyai <b>ID unik</b> — Guru <code>G001–G116</code>, AKP <code>A001–A014</code> — tetapi ID bukan kata laluan dan tidak digunakan untuk log masuk rasmi.</p>
+<table><tr><th>Mod</th><th>Cara masuk</th><th>Keselamatan</th></tr><tr><td><b>Rasmi (GAS + Google OAuth)</b></td><td>Tekan log masuk Google → pilih <b>Gmail yang dipetakan pentadbir kepada ID anda</b> → portal terbuka ikut peranan (<code>teacher/admin/developer</code>). Kata laluan Gmail diurus Google (+2FA), bukan disimpan sistem.</td><td>Selamat untuk rekod rasmi. Token Google tamat ≈1 jam sesi — log masuk semula bila diminta.</td></tr><tr><td><b>Ujian tempatan sahaja</b> (`start.bat`)</td><td>Buka Ruang Kerja → pilih nama/ID sendiri daripada senarai. Tiada password.</td><td>Sesiapa boleh memilih ID sesiapa. Data hanya pada peranti itu — <b>bukan rekod rasmi</b>.</td></tr><tr><td><b>Pautan QR poster</b> <code>?id=G014&amp;t=…</code></td><td>ID terpilih automatik dan token poster disemak. Tetap perlu log masuk Gmail dalam mod rasmi.</td><td>QR ialah kemudahan pra-pilih, bukan bukti identiti.</td></tr></table>
+<div class="warnbox"><b>Kata laluan:</b> pentadbir tidak menetapkan atau menyimpan kata laluan Google sesiapa. Staf mengurus password + 2-Step Verification sendiri di <code>myaccount.google.com/security</code>. Jangan kongsi password melalui WhatsApp.</div>
+<section class="card"><h2><span class="no">☀</span>Rutin harian guru</h2>
+<p class="lead">Lima langkah setiap hari persekolahan.</p>
+<div class="timeline"><div><b>Tiba di sekolah</b> — Imbas QR poster di pagar (pilihan) → app terbuka → semak nama/ID dan jam AM/PM.</div><div><b>Daftar Masuk</b> — Klik <b>DAFTAR MASUK</b> semasa tiba (catatan lokasi tiada wajib). Status Hadir/Lewat terpapar automatik.</div><div><b>Di luar kerana tugas rasmi</b> — Jangan Daftar Masuk. Hantar borang <b>Status Khas</b> dengan tarikh, kategori dan rujukan (mesyuarat PPD/JPN/KPM, kursus/bengkel, dan seumpamanya).</div><div><b>Daftar Keluar</b> — Klik <b>DAFTAR KELUAR</b> semasa pulang — ikut sesi anda (PG/PTG).</div><div><b>Semakan 10 saat</b> — Buka <b>Takwim</b>: titik hijau/kuning hari ini dan log peribadi menunjukkan Masuk &amp; Keluar lengkap sebelum tutup app.</div></div>
+<div class="phones">
+<div class="phone"><div class="bar">PORTAL STAFF — Terminal &amp; Takwim</div>
+<div class="clockmock"><div class="t" id="mock-clock">--:--:--</div>
+<div id="mock-date" style="font-size:12px;color:var(--mut)">Memuatkan tarikh…</div>
+<div class="mono" style="font-size:11px;margin-top:4px">POLISI: MASUK <b>07:30 AM</b> · KELUAR <b>02:30 PM</b> (ikut sesi)</div></div>
+<div class="row"><span><b>DAFTAR MASUK</b> — semasa tiba</span><span class="bdg b-ok">Hadir/Lewat auto</span></div>
+<div class="row"><span><b>DAFTAR KELUAR</b> — semasa pulang</span><span class="bdg b-info">Punch-out</span></div>
+<div class="mock-cal-title" style="text-align:center;font-weight:800;color:var(--navy);margin:10px 0 6px">—</div>
+<div class="cal7 mock-cal"></div>
+<p class="small">■ Hari ini · titik hijau Hadir · kuning Lewat · biru Cuti/Urusan. Klik tarikh untuk butiran hari itu.</p></div></div>
+</section>
+<h3>Maksud status kehadiran</h3>
+<table><tr><th>Status</th><th>Maksud</th><th>Catatan</th></tr><tr><td><span class='bdg b-ok'>Hadir</span></td><td>Masuk sebelum/sama waktu sesi, atau disahkan pentadbir.</td><td>—</td></tr><tr><td><span class='bdg b-warn'>Lewat</span></td><td>Masuk selepas waktu sesi (PG 07:30 AM; PTG ikut CMS).</td><td>Sebab kelewatan jika dinyatakan.</td></tr><tr><td><span class='bdg b-info'>Urusan Rasmi / Kursus / Bengkel</span></td><td>Di luar sekolah kerana arahan rasmi/mesyuarat/kursus.</td><td>Tempat, penganjur, rujukan surat.</td></tr><tr><td><span class='bdg b-info'>CRK / Cuti Sakit (MC)</span></td><td>Cuti rehat khas / cuti sakit yang diluluskan.</td><td>Kelulusan &amp; tempoh.</td></tr><tr><td><span class='bdg b-info'>Cuti Bersebab</span></td><td>Tidak hadir kerana sebab yang diluluskan pentadbir (kecemasan dsb.).</td><td>Sebab + pegawai meluluskan.</td></tr><tr><td><span class='bdg b-err'>Tidak Hadir (Tidak Bersebab)</span></td><td>Tanpa makluman/sebab selepas cubaan menghubungi mengikut proses sekolah. <b>Hanya pentadbir</b> menanda ini.</td><td>Masa/kaedah cubaan hubungi + tindakan susulan.</td></tr><tr><td><span class='bdg b-err'>Belum Direkod</span></td><td>Belum ada rekod pada tarikh itu — status sementara untuk disusuli, bukan hukuman muktamad.</td><td>Selesaikan hari yang sama.</td></tr></table>
+<section class="card"><h2><span class="no">✎</span>Status khas, takwim &amp; log peribadi</h2>
+<table><tr><th>Fungsi (nama skrin)</th><th>Cara guru menggunakannya</th></tr><tr><td><b>MAKLUMAN CUTI / URUSAN RASMI</b></td><td>Tarikh + kategori (Urusan Rasmi/Mesyuarat, Kursus/Bengkel, CRK, Cuti Sakit) + butiran rujukan/lokasi. Diperlukan untuk hari di luar sekolah; AKP/Pentadbir akan mengesahkan/UBAH jika perlu.</td></tr><tr><td><b>TAKWIM KEHADIRAN</b></td><td>Navigasi bulan; klik tarikh untuk lihat rekod anda hari itu. Tarikh yang sama mengisi borang status khas. Hijau=Hadir, kuning=Lewat, biru=Cuti/Urusan.</td></tr><tr><td><b>LOG KEHADIRAN PERIBADI</b></td><td>Hanya rekod anda. Guna untuk semak pola lewat/lupa punch sebelum pentadbir menyusuli.</td></tr><tr><td><b>BULETIN RASMI SEKOLAH (CMS)</b></td><td>Pengumuman pentadbir di bahagian atas portal — baca setiap pagi.</td></tr></table>
+</section>
+<section class="card"><h2><span class="no">?</span>Situasi guru — tindakan segera</h2>
+<table><tr><th>Situasi</th><th>Tindakan guru</th></tr><tr><td>Terlupa Daftar Masuk, teringat kemudian</td><td>Daftar Masuk serta-merta (mungkin Lewat) + maklumkan sebab kepada AKP. Jangan biarkan hari itu kosong.</td></tr><tr><td>Terlupa Daftar Keluar</td><td>Maklumkan AKP hari yang sama/esoknya. Pembetulan masa dibuat pentadbir melalui UBAH dengan catatan — bukan direka semula oleh guru.</td></tr><tr><td>Punch di luar kerana mesyuarat/kursus</td><td>Jangan punch hadir. Hantar Status Khas dengan rujukan; pentadbir sahkan.</td></tr><tr><td>Sistem/GPS gagal atau lewat merekod kerana sistem</td><td>WhatsApp Pengetua serta-merta (lihat bawah) + tangkap layar ralat. Tunggu pengesahan sebelum dikira hadir.</td></tr><tr><td>Tersalah tekan kategori/status</td><td>Maklumkan AKP dengan tarikh/jam/status betul untuk pembetulan beraudit.</td></tr></table>
+</section>
+<h3>Jika gagal punch / sistem gagal berfungsi: WhatsApp Pengetua (interim)</h3>
+<p>Selagi pengesanan wajah belum diintegrasikan, pengganti kepada pengesahan automatik ialah pengesahan manusia: <b>staf wajib WhatsApp/hubungi Pengetua pada masa kejadian</b> — bukan menunggu hujung hari, dan bukan mengesahkan diri sendiri.</p>
+<div class="flow"><div class="step"><b>1 · WhatsApp Pengetua serta-merta</b><span>“Saya [Nama], ID [Gxxx], sesi [PG/PTG]. Masa cuba punch: […]. Sebab: [GPS/sistem gagal — sertakan tangkap layar]. Mohon pengesahan kehadiran.”</span></div><div class="step"><b>2 · Tunggu balasan sahkan</b><span>Mesej sahaja belum dikira hadir; perlu balasan pengesahan Pengetua.</span></div><div class="step"><b>3 · Pentadbir rekodkan</b><span>Pengetua/AKP merekod dalam Monitor melalui <b>UBAH</b> dengan catatan <code>[Disahkan Pengetua via WhatsApp &lt;masa&gt; — sebab]</code>.</span></div><div class="step"><b>4 · Status kekal jujur</b><span>Tanpa balasan: kekal Belum Direkod/Perlu Semakan dan disusuli AKP.</span></div></div>
+<div class="infobox">Staf yang berjaya punch Lewat melalui sistem yang berfungsi <b>tidak perlu</b> WhatsApp semata-mata kerana berstatus Lewat. Aturan ini untuk kegagalan punch/pengesahan — termasuk lewat merekod <b>kerana sistem gagal</b>.</div>
+<section class="card"><h2><span class="no">⚑</span>Lapor masalah teknikal ke Dev</h2>
+<div class="flow"><div class="step"><b>1 · Portal Guru bahagian bawah</b><span>Buka <b>LAPOR MASALAH KE DEV</b> di bawah Portal Staff.</span></div><div class="step"><b>2 · Pilih kategori</b><span>Masalah Daftar Masuk/Keluar, Log Masuk Gmail, Rekod Tidak Muncul Pada Admin, Audit Rekod atau Cadangan.</span></div><div class="step"><b>3 · Nyatakan spesifik</b><span>Masa, tindakan dilakukan, mesej ralat — jangan hanya tulis “tidak boleh”.</span></div><div class="step"><b>4 · Hantar + WhatsApp AKP</b><span>Klik <b>HANTAR LAPORAN KE DEV</b> dan hantar tangkap layar kepada AKP untuk tindakan pantas.</span></div></div>
+</section>
+<h3>Masalah lazim &amp; tindakan pertama</h3>
+<table><tr><th>Gejala</th><th>Tindakan</th></tr><tr><td>Log masuk Google diminta semula</td><td>Normal — token tamat ≈1 jam sesi. Log masuk semula dengan Gmail berdaftar yang sama.</td></tr><tr><td>“Gmail tidak berdaftar / akses ditolak”</td><td>Email belum dipetakan kepada ID anda. Minta AKP/Pentadbir semak Direktori Gmail (tab 02), kemudian log masuk semula.</td></tr><tr><td>PWA tidak boleh dipasang</td><td>Guna pautan HTTPS (bukan 127.0.0.1 dari telefon lain) dan pelayar Chrome/Safari. iPhone: Share → Add to Home Screen secara manual.</td></tr><tr><td>Punch masuk/keluar gagal, sistem ralat</td><td>Tangkap layar mesej ralat + WhatsApp Pengetua (interim) dan maklumkan AKP. Jangan cuba berulang tanpa catat masa.</td></tr><tr><td>Rekod tidak muncul pada Admin</td><td>Semak sama ada mod GAS aktif dan anda telah log masuk Gmail betul. Jika masih gagal, lapor melalui borang masalah portal.</td></tr><tr><td>Tukar telefon</td><td>Pasang semula PWA dan log masuk Gmail sama (mod rasmi). Rekod rasmi kekal dalam Google Sheets.</td></tr></table>
+<section class="card"><h2><span class="no">✓</span>Senarai semak guru</h2>
+<ul class="check"><li>Pagi: log masuk Gmail betul, Daftar Masuk selesai, status Hadir/Lewat seperti jangkaan</li><li>Hari urusan luar: Status Khas dihantar dengan rujukan — tiada Daftar Masuk palsu</li><li>Petang: Daftar Keluar selesai; Takwim/log hari ini lengkap</li><li>Setiap minggu: semak Takwim untuk pola lewat/lupa dan betulkan tabiat punch</li></ul>
+</section>
+<div class="warnbox"><b>Belum dilaksanakan (pelan, bukan fungsi semasa):</b> pengesanan lokasi/geofence, selfie/pengimbasan wajah, dan auto punch-out (pelan: tamat sesi + 1 jam). Jangan anggap sistem semasa mengesahkan kedudukan fizikal — pengesahan interim ialah log masuk Gmail + pengesahan Pengetua melalui WhatsApp apabila punch gagal. Rujuk <code>plan-integrasi-pengesanan-lokasi.md</code> dan <code>plan-integrasi-pengimbasan-wajah.md</code>.</div>
+<p class="small">e-Hadir SMK Jugra (BEA1066) · Data induk 3 Nov 2026 (116 Guru + 14 AKP) · Paparan masa 12-jam AM/PM; data storan/CSV kekal HH:mm 24-jam · Fungsi lokasi &amp; pengimbasan wajah ditanda <b>belum dilaksanakan</b> di mana berkenaan.</p>
+</div>
+<script>
+(function(){var M=['Januari','Februari','Mac','April','Mei','Jun','Julai','Ogos','September','Oktober','November','Disember'];
+var HD=['Is','Se','Ra','Kh','Ju','Sa','Ah'],DAYS=['Ahad','Isnin','Selasa','Rabu','Khamis','Jumaat','Sabtu'];
+function p2(n){return String(n).padStart(2,'0')}
+function tick(){var d=new Date(),h=d.getHours(),t=p2(h%12||12)+':'+p2(d.getMinutes())+':'+p2(d.getSeconds())+' '+(h>=12?'PM':'AM');
+var c=document.getElementById('mock-clock');if(c)c.textContent=t;
+var e=document.getElementById('mock-clock2');if(e)e.textContent=t;
+var dt=document.getElementById('mock-date');if(dt)dt.textContent=DAYS[d.getDay()]+', '+d.getDate()+' '+M[d.getMonth()]+' '+d.getFullYear();}
+tick();setInterval(tick,1000);
+document.querySelectorAll('.mock-cal').forEach(function(cal){var now=new Date(),y=now.getFullYear(),m=now.getMonth();
+var t=cal.parentElement.querySelector('.mock-cal-title');if(t)t.textContent=M[m]+' '+y;
+var html=HD.map(function(x){return '<div class="hd">'+x+'</div>'}).join('');
+var f=new Date(y,m,1),s=new Date(y,m,1-((f.getDay()+6)%7));
+for(var i=0;i<42;i++){var d=new Date(s.getFullYear(),s.getMonth(),s.getDate()+i);
+var cl=(d.getDate()===now.getDate()&&d.getMonth()===m)?'today':'',dot=(d.getDate()%4===0&&d.getMonth()===m)?' dotok':'';
+html+='<div class="'+cl+dot+'">'+d.getDate()+'</div>';}cal.innerHTML=html;});
+})();
+</script></body></html>

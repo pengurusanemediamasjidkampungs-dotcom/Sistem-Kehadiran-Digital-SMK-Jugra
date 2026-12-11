@@ -1,0 +1,439 @@
+/* e-Hadir SMK Jugra — theme.css (diekstrak automatik daripada index.html oleh build_final.py)
+   Tema: GELAP (default) / CERAH / MERAH via [data-theme]. Sifar rangka kerja CSS luaran. */
+/* ==========================================================================
+       LIGHTWEIGHT BRUTALIST DESIGN SYSTEM (BASED ON theme.css)
+       Zero External CSS Frameworks • Sub-millisecond Paint • 3 Theme Modes
+       ========================================================================== */
+    :root {
+      --bg: #000000;
+      --sf: #0d0d0d;
+      --sf2: #141414;
+      --fg: #f2efe6;
+      --mut: #8a877e;
+      --line: #262522;
+      --acc: #ff3b30;
+      --ok: #30d158;
+      --warn: #ffd60a;
+      --info: #0a84ff;
+      --f: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    :root[data-theme="light"] {
+      --bg: #f1efe8;
+      --sf: #e6e3d9;
+      --sf2: #dcd8cc;
+      --fg: #111111;
+      --mut: #57554e;
+      --line: #c9c5b8;
+      --acc: #d3201a;
+      --ok: #1b8a38;
+      --warn: #b27b00;
+      --info: #005bb5;
+    }
+    :root[data-theme="red"] {
+      --bg: #000000;
+      --sf: #0b0000;
+      --sf2: #160202;
+      --fg: #ff3b30;
+      --mut: #a02a22;
+      --line: #3a0a08;
+      --acc: #ff6a5e;
+      --ok: #ff9f0a;
+      --warn: #ffd60a;
+      --info: #ff453a;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; border-radius: 0 !important; }
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.5 var(--sans);
+      overflow-x: hidden;
+      min-height: 100vh;
+    }
+    .mono { font-family: var(--f); }
+    .mut { color: var(--mut); }
+    .acc { color: var(--acc); }
+    .ok { color: var(--ok); }
+    .warn { color: var(--warn); }
+    .info { color: var(--info); }
+
+    /* Form & Interactive Primitives */
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: var(--sf);
+      border: 1px solid var(--line);
+      padding: 8px 12px;
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--fg);
+    }
+    button {
+      cursor: pointer;
+      font-family: var(--f);
+      font-size: 12px;
+      letter-spacing: 0.02em;
+      transition: background 0.12s, color 0.12s, border-color 0.12s;
+    }
+    button:hover:not(:disabled), button.on {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+    }
+    button.primary {
+      background: var(--fg);
+      color: var(--bg);
+      border-color: var(--fg);
+      font-weight: 700;
+    }
+    button.primary:hover:not(:disabled) {
+      background: var(--acc);
+      border-color: var(--acc);
+      color: #fff;
+    }
+    button.danger {
+      border-color: var(--acc);
+      color: var(--acc);
+    }
+    button.danger:hover:not(:disabled) {
+      background: var(--acc);
+      color: #fff;
+    }
+    button:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+    :focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; }
+
+    /* Layout Container */
+    .w { max-width: 1120px; margin: 0 auto; padding: 0 16px 64px; }
+    .w-narrow { max-width: 780px; margin: 0 auto; }
+
+    /* Top Header */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+    .br {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .mk {
+      width: 28px;
+      height: 28px;
+      background: var(--fg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .mk i {
+      display: block;
+      width: 14px;
+      height: 14px;
+      background: var(--bg);
+      clip-path: polygon(35% 0,65% 0,65% 35%,100% 35%,100% 65%,65% 65%,65% 100%,35% 100%,35% 65%,0 65%,0 35%,35% 35%);
+    }
+    .ct { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; }
+    .ct button { padding: 5px 9px; font-size: 11px; }
+
+    /* Status & Role Switcher Strip */
+    .sys-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 12px;
+      background: var(--sf);
+      border: 1px solid var(--line);
+      border-top: none;
+      font-family: var(--f);
+      font-size: 11px;
+      flex-wrap: wrap;
+    }
+    .dot {
+      display: inline-block;
+      width: 7px;
+      height: 7px;
+      background: var(--warn);
+      margin-right: 6px;
+    }
+    .dot.live { background: var(--ok); }
+    .dot.err { background: var(--acc); }
+
+    /* Typography & Headings */
+    h1 {
+      font-size: clamp(28px, 6vw, 48px);
+      line-height: 1.05;
+      letter-spacing: -0.04em;
+      margin: 24px 0 8px;
+      font-weight: 700;
+    }
+    h2 {
+      font-size: 18px;
+      letter-spacing: -0.02em;
+      margin: 24px 0 8px;
+      font-weight: 700;
+      text-transform: uppercase;
+      font-family: var(--f);
+    }
+    h3 {
+      font-size: 13px;
+      font-family: var(--f);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--mut);
+      margin-bottom: 10px;
+    }
+    .sub { color: var(--mut); font-size: 15px; margin-bottom: 20px; }
+
+    /* Brutalist Stat Grid (.st) */
+    .st {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      margin-bottom: 20px;
+    }
+    .st > div {
+      padding: 14px 16px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      background: var(--sf);
+    }
+    .st b {
+      display: block;
+      font-size: 28px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 700;
+      font-family: var(--f);
+      margin-top: 4px;
+    }
+    .st span {
+      color: var(--mut);
+      font-size: 11px;
+      font-family: var(--f);
+      text-transform: uppercase;
+    }
+
+    /* Cards & Boxes */
+    .box {
+      background: var(--sf);
+      border: 1px solid var(--line);
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    .box-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+      flex-wrap: wrap;
+    }
+
+    /* Grids */
+    .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    @media (max-width: 768px) {
+      .g2, .g3 { grid-template-columns: 1fr; }
+    }
+
+    /* Tab Navigation */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 10px;
+      margin: 18px 0;
+      flex-wrap: wrap;
+    }
+
+    /* Tables */
+    .tbl-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      background: var(--sf);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    th {
+      font-family: var(--f);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--mut);
+      background: var(--sf2);
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      white-space: nowrap;
+    }
+    td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: middle;
+    }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: var(--sf2); }
+
+    /* Badges */
+    .bdg {
+      display: inline-block;
+      padding: 2px 6px;
+      font-family: var(--f);
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border: 1px solid var(--line);
+      background: var(--bg);
+    }
+    .bdg.ok { border-color: var(--ok); color: var(--ok); }
+    .bdg.warn { border-color: var(--warn); color: var(--warn); }
+    .bdg.err { border-color: var(--acc); color: var(--acc); }
+    .bdg.info { border-color: var(--info); color: var(--info); }
+
+    /* Form Field Groups */
+    .fld { margin-bottom: 12px; }
+    .fld label {
+      display: block;
+      font-family: var(--f);
+      font-size: 11px;
+      text-transform: uppercase;
+      color: var(--mut);
+      margin-bottom: 5px;
+    }
+    .fld input, .fld select, .fld textarea { width: 100%; }
+
+    /* Terminal / Dev Console */
+    pre.term {
+      background: var(--bg);
+      border: 1px solid var(--line);
+      padding: 12px;
+      font-family: var(--f);
+      font-size: 12px;
+      line-height: 1.5;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-all;
+      max-height: 420px;
+      overflow-y: auto;
+    }
+
+    /* Modal */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 90;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-card {
+      background: var(--bg);
+      border: 1px solid var(--fg);
+      max-width: 560px;
+      width: 100%;
+      padding: 20px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    /* Toast */
+    #toast-box {
+      position: fixed;
+      bottom: 16px;
+      right: 16px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-width: 360px;
+      width: calc(100% - 32px);
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      background: var(--fg);
+      color: var(--bg);
+      border: 1px solid var(--line);
+      padding: 10px 14px;
+      font-family: var(--f);
+      font-size: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .toast.err { background: var(--acc); color: #fff; border-color: var(--acc); }
+
+    .hidden { display: none !important; }
+    /* Bar pecahan status (Admin) */
+    .bar-row { display: grid; grid-template-columns: 118px 1fr 52px; gap: 8px; align-items: center; font-family: var(--f); font-size: 11px; margin: 5px 0; }
+    .bar-track { height: 10px; border: 1px solid var(--line); background: var(--bg); }
+    .bar-fill { height: 100%; background: var(--ok); }
+    .bar-fill.warn { background: var(--warn); }
+    .bar-fill.info { background: var(--info); }
+    .bar-fill.err { background: var(--acc); }
+    /* Poster QR boleh cetak (daripada SKGD asal) */
+    #printable-qr-poster { text-align: center; }
+    #qr-canvas-box { display: flex; justify-content: center; align-items: center; min-height: 190px; padding: 12px; border: 1px dashed var(--line); background: #ffffff; margin: 10px 0; }
+    #qr-canvas-box img, #qr-canvas-box canvas { margin: 0 auto; }
+    @media print {
+      body * { visibility: hidden; }
+      #printable-qr-poster, #printable-qr-poster * { visibility: visible; }
+      #printable-qr-poster { position: absolute; left: 0; top: 0; width: 100%; border: 2px solid #000 !important; background: #fff !important; color: #000 !important; }
+    }
+    /* Takwim (kalendar bulanan) */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin: 10px 0; }
+    .cal-head { font-family: var(--f); font-size: 10px; text-align: center; color: var(--mut); padding: 4px 0; text-transform: uppercase; }
+    .cal-cell { min-height: 52px; padding: 6px 4px; text-align: left; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; background: var(--bg); }
+    .cal-cell .cal-num { font-family: var(--f); font-size: 13px; font-weight: 700; }
+    .cal-cell.out { opacity: 0.38; }
+    .cal-cell.today { border-color: var(--fg); box-shadow: inset 0 0 0 1px var(--fg); }
+    .cal-cell.sel { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+    .cal-cell.sel .cal-dot { border-color: var(--bg); }
+    .cal-dot { width: 8px; height: 8px; display: inline-block; background: var(--ok); border: 1px solid var(--line); }
+    .cal-dot.warn { background: var(--warn); }
+    .cal-dot.info { background: var(--info); }
+    .cal-dot.err { background: var(--acc); }
+    .cal-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f); font-size: 10px; color: var(--mut); }
+    @media (max-width: 560px) { .cal-cell { min-height: 44px; } .cal-cell .cal-num { font-size: 12px; } }
+    /* Dev: General Dashboard + dashboard section AKP/Pentadbir & Staff/Guru */
+    .sys-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 10px; margin-top: 10px; }
+    .sys-card { border: 1px solid var(--line); background: var(--bg); padding: 10px 12px; }
+    .sys-name { font-family: var(--f); font-size: 11px; text-transform: uppercase; color: var(--mut); margin-bottom: 4px; }
+    .sys-dot { width: 10px; height: 10px; display: inline-block; margin-right: 6px; background: #3a3a36; border: 1px solid var(--line); vertical-align: middle; }
+    .sys-dot.ok { background: var(--ok); }
+    .sys-dot.warn { background: var(--warn); }
+    .sys-dot.err { background: var(--acc); }
+    .sys-dot.idle { background: #3a3a36; }
+    .sys-status { font-family: var(--f); font-weight: 700; font-size: 13px; margin: 2px 0; }
+    .st-ok { color: var(--ok); } .st-warn { color: var(--warn); } .st-err { color: var(--acc); } .st-idle { color: var(--mut); }
+    .sys-metric { font-family: var(--f); font-weight: 700; font-size: 15px; margin: 4px 0 2px; word-break: break-word; }
+    .sys-detail { font-size: 11px; color: var(--mut); line-height: 1.5; }
+    .sys-card button { margin-top: 8px; width: 100%; }
+    .sys-legend { display: flex; gap: 14px; flex-wrap: wrap; font-family: var(--f); font-size: 10px; color: var(--mut); margin-top: 10px; }

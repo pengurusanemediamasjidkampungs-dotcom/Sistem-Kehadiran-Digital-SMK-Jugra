@@ -1,0 +1,26 @@
+# Token & konfigurasi tempatan — JANGAN sekali-kali commit
+.env
+.env.local
+
+# Eksport perbualan OpenCode bertimestamp (transkrip penuh & JSON mentah).
+# Simpan di luar repo; buang corak ini jika benar-benar mahu mengarkibkannya dalam Git.
+[0-9][0-9]-[0-9][0-9]-[0-9][0-9] *.md
+[0-9][0-9]-[0-9][0-9]-[0-9][0-9] *.json
+
+# Cache Python & Node
+__pycache__/
+*.pyc
+node_modules/
+
+# Log & fail sementara
+*.log
+*.tmp
+*.bak
+*~
+
+# Sistem pengendalian & editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
