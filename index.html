@@ -538,7 +538,7 @@
       </div>
 
       <!-- Direct Workspace Access (Untuk Semakan Struktur & Operasi Pantas) -->
-      <div class="box">
+      <div class="box" id="direct-access-box">
         <div class="box-head">
           <strong class="mono">02 // AKSES TERUS RUANG KERJA (3 MODUL TERAS)</strong>
           <span class="bdg">130 REKOD RASMI DIMUATKAN</span>
@@ -2128,7 +2128,7 @@ function handleFetchTelemetry(ss) {
       if (!canAccessWorkspace(ws)) {
         logTelemetry('SECURITY_ALERT', 'ENTER_WORKSPACE_DENIED', 'DENIED', 'Peranan ' + state.verifiedRole + ' cuba membuka ruang kerja ' + ws);
         toast('Akses ditolak: peranan anda tidak dibenarkan membuka ruang kerja ' + ws.toUpperCase() + '.', true);
-        ws = defaultWorkspaceForRole();
+        ws = (!state.verifiedRole && isProductionMode()) ? 'auth' : defaultWorkspaceForRole();
       }
       state.workspace = ws;
       applyRoleWorkspaceGates();
@@ -2307,20 +2307,25 @@ function handleFetchTelemetry(ss) {
       if (state.verifiedRole === 'developer') return 'dev';
       return 'staff';
     }
+    function isProductionMode() { return !!(state.gasUrl || state.gasUrlAdmin); }
     function canAccessWorkspace(ws) {
-      if (!state.verifiedRole) return true;
+      if (ws === 'auth') return true;
+      if (!state.verifiedRole) return !isProductionMode();
       if (state.verifiedRole === 'developer') return true;
       if (state.verifiedRole === 'admin') return ws === 'staff' || ws === 'admin';
       return ws === 'staff'; // teacher
     }
     function applyRoleWorkspaceGates() {
+      const productionUnlocked = isProductionMode() && !state.verifiedRole;
       document.querySelectorAll('button[onclick*="enterWorkspace"]').forEach(btn => {
         const m = (btn.getAttribute('onclick') || '').match(/enterWorkspace\('(\w+)'\)/);
         if (!m) return;
-        const hide = !!state.verifiedRole && !canAccessWorkspace(m[1]);
+        const hide = productionUnlocked ? (m[1] !== 'auth') : (!!state.verifiedRole && !canAccessWorkspace(m[1]));
         btn.classList.toggle('hidden', hide);
         btn.disabled = hide;
       });
+      const directBox = document.getElementById('direct-access-box');
+      if (directBox) directBox.classList.toggle('hidden', productionUnlocked);
     }
 
     function sessionPolicy(u) {

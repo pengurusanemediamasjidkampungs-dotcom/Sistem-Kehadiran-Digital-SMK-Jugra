@@ -2021,6 +2021,50 @@ def main():
 '''
     html = rep(html, "    async function submitAdminOverride(e) {", delete_js + "    async function submitAdminOverride(e) {", "ovr-delete-fn")
 
+    # ---------- 20. Production lock: URL GAS dikonfigurasi -> wajib log masuk Gmail sebelum mana-mana ruang kerja ----------
+    html = rep(html,
+               '      <div class="box">\n'
+               '        <div class="box-head">\n'
+               '          <strong class="mono">02 // AKSES TERUS RUANG KERJA (3 MODUL TERAS)</strong>',
+               '      <div class="box" id="direct-access-box">\n'
+               '        <div class="box-head">\n'
+               '          <strong class="mono">02 // AKSES TERUS RUANG KERJA (3 MODUL TERAS)</strong>',
+               "direct-access-box-id")
+    html = rep(html,
+               "    function canAccessWorkspace(ws) {\n"
+               "      if (!state.verifiedRole) return true;",
+               "    function isProductionMode() { return !!(state.gasUrl || state.gasUrlAdmin); }\n"
+               "    function canAccessWorkspace(ws) {\n"
+               "      if (ws === 'auth') return true;\n"
+               "      if (!state.verifiedRole) return !isProductionMode();",
+               "production-lock-can-access")
+    html = rep(html, "        ws = defaultWorkspaceForRole();",
+               "        ws = (!state.verifiedRole && isProductionMode()) ? 'auth' : defaultWorkspaceForRole();",
+               "production-lock-redirect-auth")
+    html = rep(html,
+               "    function applyRoleWorkspaceGates() {\n"
+               "      document.querySelectorAll('button[onclick*=\"enterWorkspace\"]').forEach(btn => {\n"
+               "        const m = (btn.getAttribute('onclick') || '').match(/enterWorkspace\\('(\\w+)'\\)/);\n"
+               "        if (!m) return;\n"
+               "        const hide = !!state.verifiedRole && !canAccessWorkspace(m[1]);\n"
+               "        btn.classList.toggle('hidden', hide);\n"
+               "        btn.disabled = hide;\n"
+               "      });\n"
+               "    }",
+               "    function applyRoleWorkspaceGates() {\n"
+               "      const productionUnlocked = isProductionMode() && !state.verifiedRole;\n"
+               "      document.querySelectorAll('button[onclick*=\"enterWorkspace\"]').forEach(btn => {\n"
+               "        const m = (btn.getAttribute('onclick') || '').match(/enterWorkspace\\('(\\w+)'\\)/);\n"
+               "        if (!m) return;\n"
+               "        const hide = productionUnlocked ? (m[1] !== 'auth') : (!!state.verifiedRole && !canAccessWorkspace(m[1]));\n"
+               "        btn.classList.toggle('hidden', hide);\n"
+               "        btn.disabled = hide;\n"
+               "      });\n"
+               "      const directBox = document.getElementById('direct-access-box');\n"
+               "      if (directBox) directBox.classList.toggle('hidden', productionUnlocked);\n"
+               "    }",
+               "production-lock-gates")
+
     # ---------- 15. Logo rasmi SMK Jugra dalam PWA ----------
     html = rep(html, '<link rel="manifest" href="manifest.webmanifest" />',
                '<link rel="manifest" href="manifest.webmanifest" />\n'

@@ -644,7 +644,7 @@ def manual_developer():
           ("table", ["Aspek", "Kedudukan semasa"],
            [["Kata laluan", "Tidak disimpan dalam app/Sheets. Pengesahan Google + 2FA pemilik akaun ialah kawalan utama. Jangan minta password staf melalui WhatsApp."],
             ["Token", "ID Token dalam sessionStorage (hilang apabila tab ditutup). QR token bukan bukti identiti."],
-            ["Mod tempatan", "Tiada pengesahan identiti — sesiapa boleh memilih ID dan membuka Admin/Dev. Gunakan hanya untuk ujian tempatan. <b>Gerbang peranan hadapan hanya berkuat kuasa selepas log masuk GAS disahkan</b> (<code>teacher</code>→Staff sahaja; <code>admin</code>→Staff+Admin; <code>developer</code>→semua) dan cubaan_workspace ditolak direkodkan; penguatkuasaan data sebenar ialah RBAC backend."],
+            ["Mod tempatan", "Tiada pengesahan identiti — sesiapa boleh memilih ID dan membuka Admin/Dev. Gunakan hanya untuk ujian tempatan. <b>Gerbang peranan hadapan hanya berkuat kuasa selepas log masuk GAS disahkan</b> (<code>teacher</code>→Staff sahaja; <code>admin</code>→Staff+Admin; <code>developer</code>→semua) dan cubaan membuka ruang kerja ditolak direkodkan. <b>Production lock:</b> jika URL GAS telah dikonfigurasi pada peranti, semua pautan hash ruang kerja tanpa log masuk disekat ke skrin pengesahan dan kotak Akses Terus disembunyikan. Penguatkuasaan data sebenar ialah RBAC backend."],
             ["Skala Sheets", "Cukup untuk ±260 rekod/hari; pantau lock serentak waktu puncak, saiz Attendance dan kuota Apps Script."],
             ["Push notification", "Tiada. Pemantauan bersifat tarik (pentadbir membuka dashboard)."],
             ["iOS PWA", "Add to Home Screen melalui Safari; tiada install prompt automatik dan had API pelayar Safari berbanding Android Chrome."]]),

@@ -349,7 +349,12 @@ kawasan sekolah. Fasa seterusnya memerlukan keputusan sekolah terlebih dahulu:
 > `teacher` hanya boleh membuka Portal Staff, `admin` boleh membuka Staff + Pentadbir/AKP
 > (tetapi **bukan** Dev), dan `developer` sahaja boleh membuka Dev Console; butang ruang
 > kerja yang tidak dibenarkan disembunyikan dan cubaan membukanya direkodkan DENIED.
-> Penguatkuasaan data sebenar tetap di backend `Code.gs` (RBAC mengikut peranan token).
+> **Production lock:** apabila URL GAS dikonfigurasi pada peranti, pautan hash/tukar
+> ruang kerja tanpa log masuk Gmail yang disahkan juga disekat ke skrin pengesahan
+> (kotak “Akses Terus” disembunyikan) — pautan `#view-staff/#view-admin/#view-dev`
+> pada hos awam seperti GitHub Pages dengan itu hanya berfungsi selepas log masuk
+> mengikut peranan. Penguatkuasaan data sebenar tetap di backend `Code.gs`
+> (RBAC mengikut peranan token); hash URL sahaja bukan kawalan keselamatan.
 
 ## Push ke GitHub Sekali Klik (`push.bat` + PAT classic dalam `.env`)
 
